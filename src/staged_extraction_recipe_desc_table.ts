@@ -41,6 +41,7 @@ import { ToolRequirement as __ToolRequirement } from "./tool_requirement_type";
 import { ExperienceStackF32 as __ExperienceStackF32 } from "./experience_stack_f_32_type";
 import { PlaceableSelfBuffChance as __PlaceableSelfBuffChance } from "./placeable_self_buff_chance_type";
 import { EmpirePermission as __EmpirePermission } from "./empire_permission_type";
+import { ExtractionBuffRequirement as __ExtractionBuffRequirement } from "./extraction_buff_requirement_type";
 
 import { type EventContext, type Reducer, RemoteReducers, RemoteTables } from ".";
 

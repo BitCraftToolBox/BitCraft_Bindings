@@ -49,6 +49,7 @@ export type ItemDesc = {
   rarity: __Rarity,
   compendiumEntry: boolean,
   itemListId: number,
+  cannotListOnMarketplace: boolean,
 };
 
 /**
@@ -75,6 +76,7 @@ export namespace ItemDesc {
       new ProductTypeElement("rarity", __Rarity.getTypeScriptAlgebraicType()),
       new ProductTypeElement("compendiumEntry", AlgebraicType.createBoolType()),
       new ProductTypeElement("itemListId", AlgebraicType.createI32Type()),
+      new ProductTypeElement("cannotListOnMarketplace", AlgebraicType.createBoolType()),
     ]);
   }
 

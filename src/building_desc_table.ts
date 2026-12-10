@@ -36,6 +36,7 @@ import { BuildingDesc } from "./building_desc_type";
 import { BuildingFunction as __BuildingFunction } from "./building_function_type";
 import { FootprintTile as __FootprintTile } from "./footprint_tile_type";
 import { BuildingInteractionLevel as __BuildingInteractionLevel } from "./building_interaction_level_type";
+import { InfrastructureFuel as __InfrastructureFuel } from "./infrastructure_fuel_type";
 
 import { type EventContext, type Reducer, RemoteReducers, RemoteTables } from ".";
 

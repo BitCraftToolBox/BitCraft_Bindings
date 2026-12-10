@@ -64,6 +64,7 @@ export namespace BuildingCategory {
   export type PremiumBuilding = { tag: "PremiumBuilding" };
   export type OneWayWaystone = { tag: "OneWayWaystone" };
   export type RegionalBank = { tag: "RegionalBank" };
+  export type Infrastructure = { tag: "Infrastructure" };
 
   // Helper functions for constructing each variant of the tagged union.
   // ```
@@ -98,6 +99,7 @@ export namespace BuildingCategory {
   export const PremiumBuilding = { tag: "PremiumBuilding" };
   export const OneWayWaystone = { tag: "OneWayWaystone" };
   export const RegionalBank = { tag: "RegionalBank" };
+  export const Infrastructure = { tag: "Infrastructure" };
 
   export function getTypeScriptAlgebraicType(): AlgebraicType {
     return AlgebraicType.createSumType([
@@ -128,6 +130,7 @@ export namespace BuildingCategory {
       new SumTypeVariant("PremiumBuilding", AlgebraicType.createProductType([])),
       new SumTypeVariant("OneWayWaystone", AlgebraicType.createProductType([])),
       new SumTypeVariant("RegionalBank", AlgebraicType.createProductType([])),
+      new SumTypeVariant("Infrastructure", AlgebraicType.createProductType([])),
     ]);
   }
 
@@ -142,7 +145,7 @@ export namespace BuildingCategory {
 }
 
 // The tagged union or sum type for the algebraic type `BuildingCategory`.
-export type BuildingCategory = BuildingCategory.Storage | BuildingCategory.Crafting | BuildingCategory.Residential | BuildingCategory.TownHall | BuildingCategory.Wall | BuildingCategory.TradingPost | BuildingCategory.Ornamental | BuildingCategory.AncientRuins | BuildingCategory.ClaimTotem | BuildingCategory.TerrraformingBase | BuildingCategory.Barter | BuildingCategory.Portal | BuildingCategory.RentTerminal | BuildingCategory.Watchtower | BuildingCategory.EmpireFoundry | BuildingCategory.Sign | BuildingCategory.Gate | BuildingCategory.Bed | BuildingCategory.Waystone | BuildingCategory.Bank | BuildingCategory.Elevator | BuildingCategory.TownMarket | BuildingCategory.RecoveryChest | BuildingCategory.PlayerHousing | BuildingCategory.PremiumBuilding | BuildingCategory.OneWayWaystone | BuildingCategory.RegionalBank;
+export type BuildingCategory = BuildingCategory.Storage | BuildingCategory.Crafting | BuildingCategory.Residential | BuildingCategory.TownHall | BuildingCategory.Wall | BuildingCategory.TradingPost | BuildingCategory.Ornamental | BuildingCategory.AncientRuins | BuildingCategory.ClaimTotem | BuildingCategory.TerrraformingBase | BuildingCategory.Barter | BuildingCategory.Portal | BuildingCategory.RentTerminal | BuildingCategory.Watchtower | BuildingCategory.EmpireFoundry | BuildingCategory.Sign | BuildingCategory.Gate | BuildingCategory.Bed | BuildingCategory.Waystone | BuildingCategory.Bank | BuildingCategory.Elevator | BuildingCategory.TownMarket | BuildingCategory.RecoveryChest | BuildingCategory.PlayerHousing | BuildingCategory.PremiumBuilding | BuildingCategory.OneWayWaystone | BuildingCategory.RegionalBank | BuildingCategory.Infrastructure;
 
 export default BuildingCategory;
 

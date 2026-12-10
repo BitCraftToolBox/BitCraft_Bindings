@@ -1186,6 +1186,8 @@ import { HexiteExchangeEntryDescTableHandle } from "./hexite_exchange_entry_desc
 export { HexiteExchangeEntryDescTableHandle };
 import { IdentityRoleTableHandle } from "./identity_role_table.ts";
 export { IdentityRoleTableHandle };
+import { InfrastructureFuelStateTableHandle } from "./infrastructure_fuel_state_table.ts";
+export { InfrastructureFuelStateTableHandle };
 import { InterModuleMessageTableHandle } from "./inter_module_message_table.ts";
 export { InterModuleMessageTableHandle };
 import { InterModuleMessageCounterTableHandle } from "./inter_module_message_counter_table.ts";
@@ -2254,6 +2256,8 @@ import { ExtractOutcomeState } from "./extract_outcome_state_type.ts";
 export { ExtractOutcomeState };
 import { ExtractOutcomeStateV2 } from "./extract_outcome_state_v_2_type.ts";
 export { ExtractOutcomeStateV2 };
+import { ExtractionBuffRequirement } from "./extraction_buff_requirement_type.ts";
+export { ExtractionBuffRequirement };
 import { ExtractionRecipeDesc } from "./extraction_recipe_desc_type.ts";
 export { ExtractionRecipeDesc };
 import { ExtractionSpawnedPlaceable } from "./extraction_spawned_placeable_type.ts";
@@ -2308,6 +2312,10 @@ import { IdentityRole } from "./identity_role_type.ts";
 export { IdentityRole };
 import { IdentityRoleOp } from "./identity_role_op_type.ts";
 export { IdentityRoleOp };
+import { InfrastructureFuel } from "./infrastructure_fuel_type.ts";
+export { InfrastructureFuel };
+import { InfrastructureFuelState } from "./infrastructure_fuel_state_type.ts";
+export { InfrastructureFuelState };
 import { InputItemStack } from "./input_item_stack_type.ts";
 export { InputItemStack };
 import { InterModuleMessage } from "./inter_module_message_type.ts";
@@ -4222,6 +4230,15 @@ const REMOTE_MODULE = {
       primaryKeyInfo: {
         colName: "identity",
         colType: IdentityRole.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_fuel_state: {
+      tableName: "infrastructure_fuel_state",
+      rowType: InfrastructureFuelState.getTypeScriptAlgebraicType(),
+      primaryKey: "entityId",
+      primaryKeyInfo: {
+        colName: "entityId",
+        colType: InfrastructureFuelState.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
       },
     },
     inter_module_message: {
@@ -18572,6 +18589,10 @@ export class RemoteTables {
 
   get identityRole(): IdentityRoleTableHandle {
     return new IdentityRoleTableHandle(this.connection.clientCache.getOrCreateTable<IdentityRole>(REMOTE_MODULE.tables.identity_role));
+  }
+
+  get infrastructureFuelState(): InfrastructureFuelStateTableHandle {
+    return new InfrastructureFuelStateTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureFuelState>(REMOTE_MODULE.tables.infrastructure_fuel_state));
   }
 
   get interModuleMessage(): InterModuleMessageTableHandle {

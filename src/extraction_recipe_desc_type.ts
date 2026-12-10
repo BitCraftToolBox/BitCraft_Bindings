@@ -40,6 +40,7 @@ import { ToolRequirement as __ToolRequirement } from "./tool_requirement_type";
 import { ExperienceStackF32 as __ExperienceStackF32 } from "./experience_stack_f_32_type";
 import { PlaceableSelfBuffChance as __PlaceableSelfBuffChance } from "./placeable_self_buff_chance_type";
 import { EmpirePermission as __EmpirePermission } from "./empire_permission_type";
+import { ExtractionBuffRequirement as __ExtractionBuffRequirement } from "./extraction_buff_requirement_type";
 
 export type ExtractionRecipeDesc = {
   id: number,
@@ -66,6 +67,7 @@ export type ExtractionRecipeDesc = {
   empirePermissionRequired: __EmpirePermission | undefined,
   spawnedPlaceables: __ExtractionSpawnedPlaceable[] | undefined,
   selfBuffs: __PlaceableSelfBuffChance[] | undefined,
+  requiredBuffs: __ExtractionBuffRequirement[] | undefined,
 };
 
 /**
@@ -102,6 +104,7 @@ export namespace ExtractionRecipeDesc {
       new ProductTypeElement("empirePermissionRequired", AlgebraicType.createOptionType(__EmpirePermission.getTypeScriptAlgebraicType())),
       new ProductTypeElement("spawnedPlaceables", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__ExtractionSpawnedPlaceable.getTypeScriptAlgebraicType()))),
       new ProductTypeElement("selfBuffs", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__PlaceableSelfBuffChance.getTypeScriptAlgebraicType()))),
+      new ProductTypeElement("requiredBuffs", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__ExtractionBuffRequirement.getTypeScriptAlgebraicType()))),
     ]);
   }
 
