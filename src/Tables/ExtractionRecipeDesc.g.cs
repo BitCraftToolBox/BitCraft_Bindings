@@ -84,6 +84,7 @@ namespace BitCraftGlobal.Types
         public global::SpacetimeDB.Col<ExtractionRecipeDesc, EmpirePermission> EmpirePermissionRequired { get; }
         public global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<ExtractionSpawnedPlaceable>> SpawnedPlaceables { get; }
         public global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<PlaceableSelfBuffChance>> SelfBuffs { get; }
+        public global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<ExtractionBuffRequirement>> RequiredBuffs { get; }
 
         public ExtractionRecipeDescCols(string tableName)
         {
@@ -111,6 +112,7 @@ namespace BitCraftGlobal.Types
             EmpirePermissionRequired = new global::SpacetimeDB.Col<ExtractionRecipeDesc, EmpirePermission>(tableName, "empire_permission_required");
             SpawnedPlaceables = new global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<ExtractionSpawnedPlaceable>>(tableName, "spawned_placeables");
             SelfBuffs = new global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<PlaceableSelfBuffChance>>(tableName, "self_buffs");
+            RequiredBuffs = new global::SpacetimeDB.Col<ExtractionRecipeDesc, System.Collections.Generic.List<ExtractionBuffRequirement>>(tableName, "required_buffs");
         }
     }
 
