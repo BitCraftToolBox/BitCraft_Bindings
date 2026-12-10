@@ -66,6 +66,10 @@ export type PlaceablePlacementDesc = {
   recipePerformanceId: number,
   selfBuffs: __PlaceableSelfBuffChance[] | undefined,
   acceptablePavements: number[] | undefined,
+  acceptableRiverPlatforms: number[] | undefined,
+  massPlaceable: boolean,
+  massPlaceLevelRequirements: __LevelRequirement[] | undefined,
+  massPlaceRequiredKnowledges: number[] | undefined,
 };
 
 /**
@@ -105,6 +109,10 @@ export namespace PlaceablePlacementDesc {
       new ProductTypeElement("recipePerformanceId", AlgebraicType.createI32Type()),
       new ProductTypeElement("selfBuffs", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__PlaceableSelfBuffChance.getTypeScriptAlgebraicType()))),
       new ProductTypeElement("acceptablePavements", AlgebraicType.createOptionType(AlgebraicType.createArrayType(AlgebraicType.createI32Type()))),
+      new ProductTypeElement("acceptableRiverPlatforms", AlgebraicType.createOptionType(AlgebraicType.createArrayType(AlgebraicType.createI32Type()))),
+      new ProductTypeElement("massPlaceable", AlgebraicType.createBoolType()),
+      new ProductTypeElement("massPlaceLevelRequirements", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__LevelRequirement.getTypeScriptAlgebraicType()))),
+      new ProductTypeElement("massPlaceRequiredKnowledges", AlgebraicType.createOptionType(AlgebraicType.createArrayType(AlgebraicType.createI32Type()))),
     ]);
   }
 

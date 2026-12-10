@@ -35,6 +35,7 @@ import {
 import { BuildingFunction as __BuildingFunction } from "./building_function_type";
 import { FootprintTile as __FootprintTile } from "./footprint_tile_type";
 import { BuildingInteractionLevel as __BuildingInteractionLevel } from "./building_interaction_level_type";
+import { InfrastructureFuel as __InfrastructureFuel } from "./infrastructure_fuel_type";
 
 export type BuildingDesc = {
   id: number,
@@ -60,6 +61,12 @@ export type BuildingDesc = {
   isRuins: boolean,
   notDeconstructible: boolean,
   destroyOnUnclaim: boolean,
+  infrastructureRadius: number,
+  infrastructurePlaceableInteractionIds: number[] | undefined,
+  infrastructureMaxFuel: number,
+  infrastructureFuelDrainPerHour: number,
+  infrastructureFuels: __InfrastructureFuel[] | undefined,
+  infrastructureFuelLabel: string,
 };
 
 /**
@@ -95,6 +102,12 @@ export namespace BuildingDesc {
       new ProductTypeElement("isRuins", AlgebraicType.createBoolType()),
       new ProductTypeElement("notDeconstructible", AlgebraicType.createBoolType()),
       new ProductTypeElement("destroyOnUnclaim", AlgebraicType.createBoolType()),
+      new ProductTypeElement("infrastructureRadius", AlgebraicType.createI32Type()),
+      new ProductTypeElement("infrastructurePlaceableInteractionIds", AlgebraicType.createOptionType(AlgebraicType.createArrayType(AlgebraicType.createI32Type()))),
+      new ProductTypeElement("infrastructureMaxFuel", AlgebraicType.createF32Type()),
+      new ProductTypeElement("infrastructureFuelDrainPerHour", AlgebraicType.createF32Type()),
+      new ProductTypeElement("infrastructureFuels", AlgebraicType.createOptionType(AlgebraicType.createArrayType(__InfrastructureFuel.getTypeScriptAlgebraicType()))),
+      new ProductTypeElement("infrastructureFuelLabel", AlgebraicType.createStringType()),
     ]);
   }
 

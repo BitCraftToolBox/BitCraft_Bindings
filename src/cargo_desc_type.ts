@@ -60,6 +60,7 @@ export type CargoDesc = {
   notPickupable: boolean,
   cannotStoreInBuildings: boolean,
   cannotStoreInDeployables: boolean,
+  cannotListOnMarketplace: boolean,
 };
 
 /**
@@ -97,6 +98,7 @@ export namespace CargoDesc {
       new ProductTypeElement("notPickupable", AlgebraicType.createBoolType()),
       new ProductTypeElement("cannotStoreInBuildings", AlgebraicType.createBoolType()),
       new ProductTypeElement("cannotStoreInDeployables", AlgebraicType.createBoolType()),
+      new ProductTypeElement("cannotListOnMarketplace", AlgebraicType.createBoolType()),
     ]);
   }
 

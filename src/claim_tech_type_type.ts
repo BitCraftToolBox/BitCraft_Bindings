@@ -64,6 +64,7 @@ export namespace ClaimTechType {
   export type DestinationWaystones = { tag: "DestinationWaystones" };
   export type StarterTech = { tag: "StarterTech" };
   export type RegionalBank = { tag: "RegionalBank" };
+  export type IrrigationTech = { tag: "IrrigationTech" };
 
   // Helper functions for constructing each variant of the tagged union.
   // ```
@@ -98,6 +99,7 @@ export namespace ClaimTechType {
   export const DestinationWaystones = { tag: "DestinationWaystones" };
   export const StarterTech = { tag: "StarterTech" };
   export const RegionalBank = { tag: "RegionalBank" };
+  export const IrrigationTech = { tag: "IrrigationTech" };
 
   export function getTypeScriptAlgebraicType(): AlgebraicType {
     return AlgebraicType.createSumType([
@@ -128,6 +130,7 @@ export namespace ClaimTechType {
       new SumTypeVariant("DestinationWaystones", AlgebraicType.createProductType([])),
       new SumTypeVariant("StarterTech", AlgebraicType.createProductType([])),
       new SumTypeVariant("RegionalBank", AlgebraicType.createProductType([])),
+      new SumTypeVariant("IrrigationTech", AlgebraicType.createProductType([])),
     ]);
   }
 
@@ -142,7 +145,7 @@ export namespace ClaimTechType {
 }
 
 // The tagged union or sum type for the algebraic type `ClaimTechType`.
-export type ClaimTechType = ClaimTechType.Undefined | ClaimTechType.TierUpgrade | ClaimTechType.MemberCount | ClaimTechType.MaxSupplies | ClaimTechType.ClaimArea | ClaimTechType.Settlement | ClaimTechType.Forestry | ClaimTechType.Carpentry | ClaimTechType.Masonry | ClaimTechType.Mining | ClaimTechType.Smithing | ClaimTechType.Scholar | ClaimTechType.Leatherworking | ClaimTechType.Hunting | ClaimTechType.Tailoring | ClaimTechType.Farming | ClaimTechType.Fishing | ClaimTechType.Foraging | ClaimTechType.Empire | ClaimTechType.TownBank | ClaimTechType.LargeHouse | ClaimTechType.TownMarket | ClaimTechType.Homestead | ClaimTechType.OneWayWaystones | ClaimTechType.DestinationWaystones | ClaimTechType.StarterTech | ClaimTechType.RegionalBank;
+export type ClaimTechType = ClaimTechType.Undefined | ClaimTechType.TierUpgrade | ClaimTechType.MemberCount | ClaimTechType.MaxSupplies | ClaimTechType.ClaimArea | ClaimTechType.Settlement | ClaimTechType.Forestry | ClaimTechType.Carpentry | ClaimTechType.Masonry | ClaimTechType.Mining | ClaimTechType.Smithing | ClaimTechType.Scholar | ClaimTechType.Leatherworking | ClaimTechType.Hunting | ClaimTechType.Tailoring | ClaimTechType.Farming | ClaimTechType.Fishing | ClaimTechType.Foraging | ClaimTechType.Empire | ClaimTechType.TownBank | ClaimTechType.LargeHouse | ClaimTechType.TownMarket | ClaimTechType.Homestead | ClaimTechType.OneWayWaystones | ClaimTechType.DestinationWaystones | ClaimTechType.StarterTech | ClaimTechType.RegionalBank | ClaimTechType.IrrigationTech;
 
 export default ClaimTechType;
 

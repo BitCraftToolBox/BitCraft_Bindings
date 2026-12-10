@@ -1004,6 +1004,10 @@ import { ImportWorldRegionNameState } from "./import_world_region_name_state_red
 export { ImportWorldRegionNameState };
 import { ImportWorldRegionState } from "./import_world_region_state_reducer.ts";
 export { ImportWorldRegionState };
+import { InfrastructureBatch } from "./infrastructure_batch_reducer.ts";
+export { InfrastructureBatch };
+import { InfrastructureRefuel } from "./infrastructure_refuel_reducer.ts";
+export { InfrastructureRefuel };
 import { InitRegionInfo } from "./init_region_info_reducer.ts";
 export { InitRegionInfo };
 import { InsertDeveloperIdentity } from "./insert_developer_identity_reducer.ts";
@@ -1132,6 +1136,10 @@ import { PlaceableInteract } from "./placeable_interact_reducer.ts";
 export { PlaceableInteract };
 import { PlaceableInteractStart } from "./placeable_interact_start_reducer.ts";
 export { PlaceableInteractStart };
+import { PlaceableMassPlace } from "./placeable_mass_place_reducer.ts";
+export { PlaceableMassPlace };
+import { PlaceableMassPlaceStart } from "./placeable_mass_place_start_reducer.ts";
+export { PlaceableMassPlaceStart };
 import { PlaceablePlace } from "./placeable_place_reducer.ts";
 export { PlaceablePlace };
 import { PlaceablePlaceStart } from "./placeable_place_start_reducer.ts";
@@ -1904,6 +1912,8 @@ import { EnemyStateTableHandle } from "./enemy_state_table.ts";
 export { EnemyStateTableHandle };
 import { EntityAttackStartEventTableHandle } from "./entity_attack_start_event_table.ts";
 export { EntityAttackStartEventTableHandle };
+import { EnvironmentDamageEventTableHandle } from "./environment_damage_event_table.ts";
+export { EnvironmentDamageEventTableHandle };
 import { EnvironmentDebuffDescTableHandle } from "./environment_debuff_desc_table.ts";
 export { EnvironmentDebuffDescTableHandle };
 import { EnvironmentDebuffLoopTimerTableHandle } from "./environment_debuff_loop_timer_table.ts";
@@ -1964,6 +1974,22 @@ import { HideDeployableTimerTableHandle } from "./hide_deployable_timer_table.ts
 export { HideDeployableTimerTableHandle };
 import { IdentityRoleTableHandle } from "./identity_role_table.ts";
 export { IdentityRoleTableHandle };
+import { InfrastructureBatchMetricsTableHandle } from "./infrastructure_batch_metrics_table.ts";
+export { InfrastructureBatchMetricsTableHandle };
+import { InfrastructureBatchTimerTableHandle } from "./infrastructure_batch_timer_table.ts";
+export { InfrastructureBatchTimerTableHandle };
+import { InfrastructureCoverageTableHandle } from "./infrastructure_coverage_table.ts";
+export { InfrastructureCoverageTableHandle };
+import { InfrastructureFuelStateTableHandle } from "./infrastructure_fuel_state_table.ts";
+export { InfrastructureFuelStateTableHandle };
+import { InfrastructureIndexStateTableHandle } from "./infrastructure_index_state_table.ts";
+export { InfrastructureIndexStateTableHandle };
+import { InfrastructurePendingTableHandle } from "./infrastructure_pending_table.ts";
+export { InfrastructurePendingTableHandle };
+import { InfrastructureRuleTableHandle } from "./infrastructure_rule_table.ts";
+export { InfrastructureRuleTableHandle };
+import { InfrastructureScanJobTableHandle } from "./infrastructure_scan_job_table.ts";
+export { InfrastructureScanJobTableHandle };
 import { InterModuleMessageTableHandle } from "./inter_module_message_table.ts";
 export { InterModuleMessageTableHandle };
 import { InterModuleMessageCounterTableHandle } from "./inter_module_message_counter_table.ts";
@@ -2958,6 +2984,8 @@ import { CombatState } from "./combat_state_type.ts";
 export { CombatState };
 import { CommonRng } from "./common_rng_type.ts";
 export { CommonRng };
+import { CompendiumResourceBiome } from "./compendium_resource_biome_type.ts";
+export { CompendiumResourceBiome };
 import { CompletionCondition } from "./completion_condition_type.ts";
 export { CompletionCondition };
 import { Config } from "./config_type.ts";
@@ -3194,6 +3222,8 @@ import { EntityAttackStartEvent } from "./entity_attack_start_event_type.ts";
 export { EntityAttackStartEvent };
 import { EntityType } from "./entity_type_type.ts";
 export { EntityType };
+import { EnvironmentDamageEvent } from "./environment_damage_event_type.ts";
+export { EnvironmentDamageEvent };
 import { EnvironmentDebuffDesc } from "./environment_debuff_desc_type.ts";
 export { EnvironmentDebuffDesc };
 import { EnvironmentDebuffLoopTimer } from "./environment_debuff_loop_timer_type.ts";
@@ -3232,6 +3262,8 @@ import { ExtractOutcomeStateV2 } from "./extract_outcome_state_v_2_type.ts";
 export { ExtractOutcomeStateV2 };
 import { ExtractStartEvent } from "./extract_start_event_type.ts";
 export { ExtractStartEvent };
+import { ExtractionBuffRequirement } from "./extraction_buff_requirement_type.ts";
+export { ExtractionBuffRequirement };
 import { ExtractionRecipeDesc } from "./extraction_recipe_desc_type.ts";
 export { ExtractionRecipeDesc };
 import { ExtractionSpawnedPlaceable } from "./extraction_spawned_placeable_type.ts";
@@ -3290,6 +3322,24 @@ import { IdentityRole } from "./identity_role_type.ts";
 export { IdentityRole };
 import { IdentityRoleOp } from "./identity_role_op_type.ts";
 export { IdentityRoleOp };
+import { InfrastructureBatchMetrics } from "./infrastructure_batch_metrics_type.ts";
+export { InfrastructureBatchMetrics };
+import { InfrastructureBatchTimer } from "./infrastructure_batch_timer_type.ts";
+export { InfrastructureBatchTimer };
+import { InfrastructureCoverage } from "./infrastructure_coverage_type.ts";
+export { InfrastructureCoverage };
+import { InfrastructureFuel } from "./infrastructure_fuel_type.ts";
+export { InfrastructureFuel };
+import { InfrastructureFuelState } from "./infrastructure_fuel_state_type.ts";
+export { InfrastructureFuelState };
+import { InfrastructureIndexState } from "./infrastructure_index_state_type.ts";
+export { InfrastructureIndexState };
+import { InfrastructurePending } from "./infrastructure_pending_type.ts";
+export { InfrastructurePending };
+import { InfrastructureRule } from "./infrastructure_rule_type.ts";
+export { InfrastructureRule };
+import { InfrastructureScanJob } from "./infrastructure_scan_job_type.ts";
+export { InfrastructureScanJob };
 import { InputItemStack } from "./input_item_stack_type.ts";
 export { InputItemStack };
 import { InterModuleMessage } from "./inter_module_message_type.ts";
@@ -5493,6 +5543,10 @@ export const REMOTE_MODULE = {
       tableName: "entity_attack_start_event",
       rowType: EntityAttackStartEvent.getTypeScriptAlgebraicType(),
     },
+    environment_damage_event: {
+      tableName: "environment_damage_event",
+      rowType: EnvironmentDamageEvent.getTypeScriptAlgebraicType(),
+    },
     environment_debuff_desc: {
       tableName: "environment_debuff_desc",
       rowType: EnvironmentDebuffDesc.getTypeScriptAlgebraicType(),
@@ -5746,6 +5800,78 @@ export const REMOTE_MODULE = {
       primaryKeyInfo: {
         colName: "identity",
         colType: IdentityRole.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_batch_metrics: {
+      tableName: "infrastructure_batch_metrics",
+      rowType: InfrastructureBatchMetrics.getTypeScriptAlgebraicType(),
+      primaryKey: "id",
+      primaryKeyInfo: {
+        colName: "id",
+        colType: InfrastructureBatchMetrics.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_batch_timer: {
+      tableName: "infrastructure_batch_timer",
+      rowType: InfrastructureBatchTimer.getTypeScriptAlgebraicType(),
+      primaryKey: "scheduledId",
+      primaryKeyInfo: {
+        colName: "scheduledId",
+        colType: InfrastructureBatchTimer.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_coverage: {
+      tableName: "infrastructure_coverage",
+      rowType: InfrastructureCoverage.getTypeScriptAlgebraicType(),
+      primaryKey: "id",
+      primaryKeyInfo: {
+        colName: "id",
+        colType: InfrastructureCoverage.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_fuel_state: {
+      tableName: "infrastructure_fuel_state",
+      rowType: InfrastructureFuelState.getTypeScriptAlgebraicType(),
+      primaryKey: "entityId",
+      primaryKeyInfo: {
+        colName: "entityId",
+        colType: InfrastructureFuelState.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_index_state: {
+      tableName: "infrastructure_index_state",
+      rowType: InfrastructureIndexState.getTypeScriptAlgebraicType(),
+      primaryKey: "id",
+      primaryKeyInfo: {
+        colName: "id",
+        colType: InfrastructureIndexState.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_pending: {
+      tableName: "infrastructure_pending",
+      rowType: InfrastructurePending.getTypeScriptAlgebraicType(),
+      primaryKey: "entityId",
+      primaryKeyInfo: {
+        colName: "entityId",
+        colType: InfrastructurePending.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_rule: {
+      tableName: "infrastructure_rule",
+      rowType: InfrastructureRule.getTypeScriptAlgebraicType(),
+      primaryKey: "id",
+      primaryKeyInfo: {
+        colName: "id",
+        colType: InfrastructureRule.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
+      },
+    },
+    infrastructure_scan_job: {
+      tableName: "infrastructure_scan_job",
+      rowType: InfrastructureScanJob.getTypeScriptAlgebraicType(),
+      primaryKey: "entityId",
+      primaryKeyInfo: {
+        colName: "entityId",
+        colType: InfrastructureScanJob.getTypeScriptAlgebraicType().product.elements[0].algebraicType,
       },
     },
     inter_module_message: {
@@ -10756,6 +10882,14 @@ export const REMOTE_MODULE = {
       reducerName: "import_world_region_state",
       argsType: ImportWorldRegionState.getTypeScriptAlgebraicType(),
     },
+    infrastructure_batch: {
+      reducerName: "infrastructure_batch",
+      argsType: InfrastructureBatch.getTypeScriptAlgebraicType(),
+    },
+    infrastructure_refuel: {
+      reducerName: "infrastructure_refuel",
+      argsType: InfrastructureRefuel.getTypeScriptAlgebraicType(),
+    },
     init_region_info: {
       reducerName: "init_region_info",
       argsType: InitRegionInfo.getTypeScriptAlgebraicType(),
@@ -11011,6 +11145,14 @@ export const REMOTE_MODULE = {
     placeable_interact_start: {
       reducerName: "placeable_interact_start",
       argsType: PlaceableInteractStart.getTypeScriptAlgebraicType(),
+    },
+    placeable_mass_place: {
+      reducerName: "placeable_mass_place",
+      argsType: PlaceableMassPlace.getTypeScriptAlgebraicType(),
+    },
+    placeable_mass_place_start: {
+      reducerName: "placeable_mass_place_start",
+      argsType: PlaceableMassPlaceStart.getTypeScriptAlgebraicType(),
     },
     placeable_place: {
       reducerName: "placeable_place",
@@ -12455,6 +12597,8 @@ export type Reducer = never
 | { name: "ImportWindParamsDesc", args: ImportWindParamsDesc }
 | { name: "ImportWorldRegionNameState", args: ImportWorldRegionNameState }
 | { name: "ImportWorldRegionState", args: ImportWorldRegionState }
+| { name: "InfrastructureBatch", args: InfrastructureBatch }
+| { name: "InfrastructureRefuel", args: InfrastructureRefuel }
 | { name: "InitRegionInfo", args: InitRegionInfo }
 | { name: "InsertDeveloperIdentity", args: InsertDeveloperIdentity }
 | { name: "InsertResourcesLog", args: InsertResourcesLog }
@@ -12519,6 +12663,8 @@ export type Reducer = never
 | { name: "PlaceableGrowthScheduled", args: PlaceableGrowthScheduled }
 | { name: "PlaceableInteract", args: PlaceableInteract }
 | { name: "PlaceableInteractStart", args: PlaceableInteractStart }
+| { name: "PlaceableMassPlace", args: PlaceableMassPlace }
+| { name: "PlaceableMassPlaceStart", args: PlaceableMassPlaceStart }
 | { name: "PlaceablePlace", args: PlaceablePlace }
 | { name: "PlaceablePlaceStart", args: PlaceablePlaceStart }
 | { name: "PlayerActionCancel", args: PlayerActionCancel }
@@ -20368,6 +20514,38 @@ export class RemoteReducers {
     this.connection.offReducer("import_world_region_state", callback);
   }
 
+  infrastructureBatch(timer: InfrastructureBatchTimer) {
+    const __args = { timer };
+    let __writer = new BinaryWriter(1024);
+    InfrastructureBatch.getTypeScriptAlgebraicType().serialize(__writer, __args);
+    let __argsBuffer = __writer.getBuffer();
+    this.connection.callReducer("infrastructure_batch", __argsBuffer, this.setCallReducerFlags.infrastructureBatchFlags);
+  }
+
+  onInfrastructureBatch(callback: (ctx: ReducerEventContext, timer: InfrastructureBatchTimer) => void) {
+    this.connection.onReducer("infrastructure_batch", callback);
+  }
+
+  removeOnInfrastructureBatch(callback: (ctx: ReducerEventContext, timer: InfrastructureBatchTimer) => void) {
+    this.connection.offReducer("infrastructure_batch", callback);
+  }
+
+  infrastructureRefuel(buildingEntityId: bigint, sourceInventoryId: bigint, pocketIndex: number) {
+    const __args = { buildingEntityId, sourceInventoryId, pocketIndex };
+    let __writer = new BinaryWriter(1024);
+    InfrastructureRefuel.getTypeScriptAlgebraicType().serialize(__writer, __args);
+    let __argsBuffer = __writer.getBuffer();
+    this.connection.callReducer("infrastructure_refuel", __argsBuffer, this.setCallReducerFlags.infrastructureRefuelFlags);
+  }
+
+  onInfrastructureRefuel(callback: (ctx: ReducerEventContext, buildingEntityId: bigint, sourceInventoryId: bigint, pocketIndex: number) => void) {
+    this.connection.onReducer("infrastructure_refuel", callback);
+  }
+
+  removeOnInfrastructureRefuel(callback: (ctx: ReducerEventContext, buildingEntityId: bigint, sourceInventoryId: bigint, pocketIndex: number) => void) {
+    this.connection.offReducer("infrastructure_refuel", callback);
+  }
+
   initRegionInfo(worldWidth: number, worldHeight: number, regionIndex: number, regionCount: number) {
     const __args = { worldWidth, worldHeight, regionIndex, regionCount };
     let __writer = new BinaryWriter(1024);
@@ -21330,6 +21508,38 @@ export class RemoteReducers {
 
   removeOnPlaceableInteractStart(callback: (ctx: ReducerEventContext, request: PlayerPlaceableInteractRequest) => void) {
     this.connection.offReducer("placeable_interact_start", callback);
+  }
+
+  placeableMassPlace(request: PlayerPlaceablePlaceRequest) {
+    const __args = { request };
+    let __writer = new BinaryWriter(1024);
+    PlaceableMassPlace.getTypeScriptAlgebraicType().serialize(__writer, __args);
+    let __argsBuffer = __writer.getBuffer();
+    this.connection.callReducer("placeable_mass_place", __argsBuffer, this.setCallReducerFlags.placeableMassPlaceFlags);
+  }
+
+  onPlaceableMassPlace(callback: (ctx: ReducerEventContext, request: PlayerPlaceablePlaceRequest) => void) {
+    this.connection.onReducer("placeable_mass_place", callback);
+  }
+
+  removeOnPlaceableMassPlace(callback: (ctx: ReducerEventContext, request: PlayerPlaceablePlaceRequest) => void) {
+    this.connection.offReducer("placeable_mass_place", callback);
+  }
+
+  placeableMassPlaceStart(request: PlayerPlaceablePlaceRequest) {
+    const __args = { request };
+    let __writer = new BinaryWriter(1024);
+    PlaceableMassPlaceStart.getTypeScriptAlgebraicType().serialize(__writer, __args);
+    let __argsBuffer = __writer.getBuffer();
+    this.connection.callReducer("placeable_mass_place_start", __argsBuffer, this.setCallReducerFlags.placeableMassPlaceStartFlags);
+  }
+
+  onPlaceableMassPlaceStart(callback: (ctx: ReducerEventContext, request: PlayerPlaceablePlaceRequest) => void) {
+    this.connection.onReducer("placeable_mass_place_start", callback);
+  }
+
+  removeOnPlaceableMassPlaceStart(callback: (ctx: ReducerEventContext, request: PlayerPlaceablePlaceRequest) => void) {
+    this.connection.offReducer("placeable_mass_place_start", callback);
   }
 
   placeablePlace(request: PlayerPlaceablePlaceRequest) {
@@ -27410,6 +27620,16 @@ export class SetReducerFlags {
     this.importWorldRegionStateFlags = flags;
   }
 
+  infrastructureBatchFlags: CallReducerFlags = 'FullUpdate';
+  infrastructureBatch(flags: CallReducerFlags) {
+    this.infrastructureBatchFlags = flags;
+  }
+
+  infrastructureRefuelFlags: CallReducerFlags = 'FullUpdate';
+  infrastructureRefuel(flags: CallReducerFlags) {
+    this.infrastructureRefuelFlags = flags;
+  }
+
   initRegionInfoFlags: CallReducerFlags = 'FullUpdate';
   initRegionInfo(flags: CallReducerFlags) {
     this.initRegionInfoFlags = flags;
@@ -27728,6 +27948,16 @@ export class SetReducerFlags {
   placeableInteractStartFlags: CallReducerFlags = 'FullUpdate';
   placeableInteractStart(flags: CallReducerFlags) {
     this.placeableInteractStartFlags = flags;
+  }
+
+  placeableMassPlaceFlags: CallReducerFlags = 'FullUpdate';
+  placeableMassPlace(flags: CallReducerFlags) {
+    this.placeableMassPlaceFlags = flags;
+  }
+
+  placeableMassPlaceStartFlags: CallReducerFlags = 'FullUpdate';
+  placeableMassPlaceStart(flags: CallReducerFlags) {
+    this.placeableMassPlaceStartFlags = flags;
   }
 
   placeablePlaceFlags: CallReducerFlags = 'FullUpdate';
@@ -29507,6 +29737,10 @@ export class RemoteTables {
     return new EntityAttackStartEventTableHandle(this.connection.clientCache.getOrCreateTable<EntityAttackStartEvent>(REMOTE_MODULE.tables.entity_attack_start_event));
   }
 
+  get environmentDamageEvent(): EnvironmentDamageEventTableHandle {
+    return new EnvironmentDamageEventTableHandle(this.connection.clientCache.getOrCreateTable<EnvironmentDamageEvent>(REMOTE_MODULE.tables.environment_damage_event));
+  }
+
   get environmentDebuffDesc(): EnvironmentDebuffDescTableHandle {
     return new EnvironmentDebuffDescTableHandle(this.connection.clientCache.getOrCreateTable<EnvironmentDebuffDesc>(REMOTE_MODULE.tables.environment_debuff_desc));
   }
@@ -29625,6 +29859,38 @@ export class RemoteTables {
 
   get identityRole(): IdentityRoleTableHandle {
     return new IdentityRoleTableHandle(this.connection.clientCache.getOrCreateTable<IdentityRole>(REMOTE_MODULE.tables.identity_role));
+  }
+
+  get infrastructureBatchMetrics(): InfrastructureBatchMetricsTableHandle {
+    return new InfrastructureBatchMetricsTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureBatchMetrics>(REMOTE_MODULE.tables.infrastructure_batch_metrics));
+  }
+
+  get infrastructureBatchTimer(): InfrastructureBatchTimerTableHandle {
+    return new InfrastructureBatchTimerTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureBatchTimer>(REMOTE_MODULE.tables.infrastructure_batch_timer));
+  }
+
+  get infrastructureCoverage(): InfrastructureCoverageTableHandle {
+    return new InfrastructureCoverageTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureCoverage>(REMOTE_MODULE.tables.infrastructure_coverage));
+  }
+
+  get infrastructureFuelState(): InfrastructureFuelStateTableHandle {
+    return new InfrastructureFuelStateTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureFuelState>(REMOTE_MODULE.tables.infrastructure_fuel_state));
+  }
+
+  get infrastructureIndexState(): InfrastructureIndexStateTableHandle {
+    return new InfrastructureIndexStateTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureIndexState>(REMOTE_MODULE.tables.infrastructure_index_state));
+  }
+
+  get infrastructurePending(): InfrastructurePendingTableHandle {
+    return new InfrastructurePendingTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructurePending>(REMOTE_MODULE.tables.infrastructure_pending));
+  }
+
+  get infrastructureRule(): InfrastructureRuleTableHandle {
+    return new InfrastructureRuleTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureRule>(REMOTE_MODULE.tables.infrastructure_rule));
+  }
+
+  get infrastructureScanJob(): InfrastructureScanJobTableHandle {
+    return new InfrastructureScanJobTableHandle(this.connection.clientCache.getOrCreateTable<InfrastructureScanJob>(REMOTE_MODULE.tables.infrastructure_scan_job));
   }
 
   get interModuleMessage(): InterModuleMessageTableHandle {
