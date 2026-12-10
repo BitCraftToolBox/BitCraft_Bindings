@@ -63,6 +63,12 @@ namespace BitCraftGlobal.Types
         public global::SpacetimeDB.Col<BuildingDesc, bool> IsRuins { get; }
         public global::SpacetimeDB.Col<BuildingDesc, bool> NotDeconstructible { get; }
         public global::SpacetimeDB.Col<BuildingDesc, bool> DestroyOnUnclaim { get; }
+        public global::SpacetimeDB.Col<BuildingDesc, int> InfrastructureRadius { get; }
+        public global::SpacetimeDB.NullableCol<BuildingDesc, System.Collections.Generic.List<int>> InfrastructurePlaceableInteractionIds { get; }
+        public global::SpacetimeDB.Col<BuildingDesc, float> InfrastructureMaxFuel { get; }
+        public global::SpacetimeDB.Col<BuildingDesc, float> InfrastructureFuelDrainPerHour { get; }
+        public global::SpacetimeDB.NullableCol<BuildingDesc, System.Collections.Generic.List<InfrastructureFuel>> InfrastructureFuels { get; }
+        public global::SpacetimeDB.Col<BuildingDesc, string> InfrastructureFuelLabel { get; }
 
         public StagedBuildingDescCols(string tableName)
         {
@@ -89,6 +95,12 @@ namespace BitCraftGlobal.Types
             IsRuins = new global::SpacetimeDB.Col<BuildingDesc, bool>(tableName, "is_ruins");
             NotDeconstructible = new global::SpacetimeDB.Col<BuildingDesc, bool>(tableName, "not_deconstructible");
             DestroyOnUnclaim = new global::SpacetimeDB.Col<BuildingDesc, bool>(tableName, "destroy_on_unclaim");
+            InfrastructureRadius = new global::SpacetimeDB.Col<BuildingDesc, int>(tableName, "infrastructure_radius");
+            InfrastructurePlaceableInteractionIds = new global::SpacetimeDB.NullableCol<BuildingDesc, System.Collections.Generic.List<int>>(tableName, "infrastructure_placeable_interaction_ids");
+            InfrastructureMaxFuel = new global::SpacetimeDB.Col<BuildingDesc, float>(tableName, "infrastructure_max_fuel");
+            InfrastructureFuelDrainPerHour = new global::SpacetimeDB.Col<BuildingDesc, float>(tableName, "infrastructure_fuel_drain_per_hour");
+            InfrastructureFuels = new global::SpacetimeDB.NullableCol<BuildingDesc, System.Collections.Generic.List<InfrastructureFuel>>(tableName, "infrastructure_fuels");
+            InfrastructureFuelLabel = new global::SpacetimeDB.Col<BuildingDesc, string>(tableName, "infrastructure_fuel_label");
         }
     }
 

@@ -65,6 +65,7 @@ namespace BitCraftGlobal.Types
         public global::SpacetimeDB.Col<CargoDesc, bool> NotPickupable { get; }
         public global::SpacetimeDB.Col<CargoDesc, bool> CannotStoreInBuildings { get; }
         public global::SpacetimeDB.Col<CargoDesc, bool> CannotStoreInDeployables { get; }
+        public global::SpacetimeDB.Col<CargoDesc, bool> CannotListOnMarketplace { get; }
 
         public CargoDescCols(string tableName)
         {
@@ -93,6 +94,7 @@ namespace BitCraftGlobal.Types
             NotPickupable = new global::SpacetimeDB.Col<CargoDesc, bool>(tableName, "not_pickupable");
             CannotStoreInBuildings = new global::SpacetimeDB.Col<CargoDesc, bool>(tableName, "cannot_store_in_buildings");
             CannotStoreInDeployables = new global::SpacetimeDB.Col<CargoDesc, bool>(tableName, "cannot_store_in_deployables");
+            CannotListOnMarketplace = new global::SpacetimeDB.Col<CargoDesc, bool>(tableName, "cannot_list_on_marketplace");
         }
     }
 

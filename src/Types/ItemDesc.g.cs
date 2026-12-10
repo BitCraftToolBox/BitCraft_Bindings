@@ -42,6 +42,8 @@ namespace BitCraftGlobal.Types
         public bool CompendiumEntry;
         [DataMember(Name = "item_list_id")]
         public int ItemListId;
+        [DataMember(Name = "cannot_list_on_marketplace")]
+        public bool CannotListOnMarketplace;
 
         public ItemDesc(
             int Id,
@@ -57,7 +59,8 @@ namespace BitCraftGlobal.Types
             string Tag,
             Rarity Rarity,
             bool CompendiumEntry,
-            int ItemListId
+            int ItemListId,
+            bool CannotListOnMarketplace
         )
         {
             this.Id = Id;
@@ -74,6 +77,7 @@ namespace BitCraftGlobal.Types
             this.Rarity = Rarity;
             this.CompendiumEntry = CompendiumEntry;
             this.ItemListId = ItemListId;
+            this.CannotListOnMarketplace = CannotListOnMarketplace;
         }
 
         public ItemDesc()

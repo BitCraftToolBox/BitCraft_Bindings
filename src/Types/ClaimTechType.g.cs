@@ -38,5 +38,6 @@ namespace BitCraftGlobal.Types
         DestinationWaystones,
         StarterTech,
         RegionalBank,
+        IrrigationTech,
     }
 }
