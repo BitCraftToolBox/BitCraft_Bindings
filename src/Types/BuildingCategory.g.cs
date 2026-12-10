@@ -38,5 +38,6 @@ namespace BitCraftRegion.Types
         PremiumBuilding,
         OneWayWaystone,
         RegionalBank,
+        Infrastructure,
     }
 }

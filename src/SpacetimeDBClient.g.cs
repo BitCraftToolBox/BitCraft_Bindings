@@ -106,6 +106,7 @@ namespace BitCraftRegion.Types
             AddTable(CombatDimensionState = new(conn));
             AddTable(CombatImmunityState = new(conn));
             AddTable(CombatState = new(conn));
+            AddTable(CompendiumResourceBiomes = new(conn));
             AddTable(Config = new(conn));
             AddTable(ConstructionRecipeDesc = new(conn));
             AddTable(ConstructionRecipeDiscoveryCargoDesc = new(conn));
@@ -182,6 +183,7 @@ namespace BitCraftRegion.Types
             AddTable(EnemyScalingState = new(conn));
             AddTable(EnemyState = new(conn));
             AddTable(EntityAttackStartEvent = new(conn));
+            AddTable(EnvironmentDamageEvent = new(conn));
             AddTable(EnvironmentDebuffDesc = new(conn));
             AddTable(EnvironmentDebuffLoopTimer = new(conn));
             AddTable(EquipmentDesc = new(conn));
@@ -213,6 +215,14 @@ namespace BitCraftRegion.Types
             AddTable(HexiteExchangeEntryDesc = new(conn));
             AddTable(HideDeployableTimer = new(conn));
             AddTable(IdentityRole = new(conn));
+            AddTable(InfrastructureBatchMetrics = new(conn));
+            AddTable(InfrastructureBatchTimer = new(conn));
+            AddTable(InfrastructureCoverage = new(conn));
+            AddTable(InfrastructureFuelState = new(conn));
+            AddTable(InfrastructureIndexState = new(conn));
+            AddTable(InfrastructurePending = new(conn));
+            AddTable(InfrastructureRule = new(conn));
+            AddTable(InfrastructureScanJob = new(conn));
             AddTable(InterModuleMessage = new(conn));
             AddTable(InterModuleMessageCounter = new(conn));
             AddTable(InterModuleMessageErrors = new(conn));
@@ -1202,6 +1212,7 @@ namespace BitCraftRegion.Types
         public global::SpacetimeDB.Table<CombatDimensionState, CombatDimensionStateCols, CombatDimensionStateIxCols> CombatDimensionState() => new("combat_dimension_state", new CombatDimensionStateCols("combat_dimension_state"), new CombatDimensionStateIxCols("combat_dimension_state"));
         public global::SpacetimeDB.Table<CombatImmunityState, CombatImmunityStateCols, CombatImmunityStateIxCols> CombatImmunityState() => new("combat_immunity_state", new CombatImmunityStateCols("combat_immunity_state"), new CombatImmunityStateIxCols("combat_immunity_state"));
         public global::SpacetimeDB.Table<CombatState, CombatStateCols, CombatStateIxCols> CombatState() => new("combat_state", new CombatStateCols("combat_state"), new CombatStateIxCols("combat_state"));
+        public global::SpacetimeDB.Table<CompendiumResourceBiome, CompendiumResourceBiomesCols, CompendiumResourceBiomesIxCols> CompendiumResourceBiomes() => new("compendium_resource_biomes", new CompendiumResourceBiomesCols("compendium_resource_biomes"), new CompendiumResourceBiomesIxCols("compendium_resource_biomes"));
         public global::SpacetimeDB.Table<Config, ConfigCols, ConfigIxCols> Config() => new("config", new ConfigCols("config"), new ConfigIxCols("config"));
         public global::SpacetimeDB.Table<ConstructionRecipeDesc, ConstructionRecipeDescCols, ConstructionRecipeDescIxCols> ConstructionRecipeDesc() => new("construction_recipe_desc", new ConstructionRecipeDescCols("construction_recipe_desc"), new ConstructionRecipeDescIxCols("construction_recipe_desc"));
         public global::SpacetimeDB.Table<DiscoveryTriggerDesc, ConstructionRecipeDiscoveryCargoDescCols, ConstructionRecipeDiscoveryCargoDescIxCols> ConstructionRecipeDiscoveryCargoDesc() => new("construction_recipe_discovery_cargo_desc", new ConstructionRecipeDiscoveryCargoDescCols("construction_recipe_discovery_cargo_desc"), new ConstructionRecipeDiscoveryCargoDescIxCols("construction_recipe_discovery_cargo_desc"));
@@ -1278,6 +1289,7 @@ namespace BitCraftRegion.Types
         public global::SpacetimeDB.Table<EnemyScalingState, EnemyScalingStateCols, EnemyScalingStateIxCols> EnemyScalingState() => new("enemy_scaling_state", new EnemyScalingStateCols("enemy_scaling_state"), new EnemyScalingStateIxCols("enemy_scaling_state"));
         public global::SpacetimeDB.Table<EnemyState, EnemyStateCols, EnemyStateIxCols> EnemyState() => new("enemy_state", new EnemyStateCols("enemy_state"), new EnemyStateIxCols("enemy_state"));
         public global::SpacetimeDB.Table<EntityAttackStartEvent, EntityAttackStartEventCols, EntityAttackStartEventIxCols> EntityAttackStartEvent() => new("entity_attack_start_event", new EntityAttackStartEventCols("entity_attack_start_event"), new EntityAttackStartEventIxCols("entity_attack_start_event"));
+        public global::SpacetimeDB.Table<EnvironmentDamageEvent, EnvironmentDamageEventCols, EnvironmentDamageEventIxCols> EnvironmentDamageEvent() => new("environment_damage_event", new EnvironmentDamageEventCols("environment_damage_event"), new EnvironmentDamageEventIxCols("environment_damage_event"));
         public global::SpacetimeDB.Table<EnvironmentDebuffDesc, EnvironmentDebuffDescCols, EnvironmentDebuffDescIxCols> EnvironmentDebuffDesc() => new("environment_debuff_desc", new EnvironmentDebuffDescCols("environment_debuff_desc"), new EnvironmentDebuffDescIxCols("environment_debuff_desc"));
         public global::SpacetimeDB.Table<EnvironmentDebuffLoopTimer, EnvironmentDebuffLoopTimerCols, EnvironmentDebuffLoopTimerIxCols> EnvironmentDebuffLoopTimer() => new("environment_debuff_loop_timer", new EnvironmentDebuffLoopTimerCols("environment_debuff_loop_timer"), new EnvironmentDebuffLoopTimerIxCols("environment_debuff_loop_timer"));
         public global::SpacetimeDB.Table<EquipmentDesc, EquipmentDescCols, EquipmentDescIxCols> EquipmentDesc() => new("equipment_desc", new EquipmentDescCols("equipment_desc"), new EquipmentDescIxCols("equipment_desc"));
@@ -1309,6 +1321,14 @@ namespace BitCraftRegion.Types
         public global::SpacetimeDB.Table<HexiteExchangeEntryDesc, HexiteExchangeEntryDescCols, HexiteExchangeEntryDescIxCols> HexiteExchangeEntryDesc() => new("hexite_exchange_entry_desc", new HexiteExchangeEntryDescCols("hexite_exchange_entry_desc"), new HexiteExchangeEntryDescIxCols("hexite_exchange_entry_desc"));
         public global::SpacetimeDB.Table<HideDeployableTimer, HideDeployableTimerCols, HideDeployableTimerIxCols> HideDeployableTimer() => new("hide_deployable_timer", new HideDeployableTimerCols("hide_deployable_timer"), new HideDeployableTimerIxCols("hide_deployable_timer"));
         public global::SpacetimeDB.Table<IdentityRole, IdentityRoleCols, IdentityRoleIxCols> IdentityRole() => new("identity_role", new IdentityRoleCols("identity_role"), new IdentityRoleIxCols("identity_role"));
+        public global::SpacetimeDB.Table<InfrastructureBatchMetrics, InfrastructureBatchMetricsCols, InfrastructureBatchMetricsIxCols> InfrastructureBatchMetrics() => new("infrastructure_batch_metrics", new InfrastructureBatchMetricsCols("infrastructure_batch_metrics"), new InfrastructureBatchMetricsIxCols("infrastructure_batch_metrics"));
+        public global::SpacetimeDB.Table<InfrastructureBatchTimer, InfrastructureBatchTimerCols, InfrastructureBatchTimerIxCols> InfrastructureBatchTimer() => new("infrastructure_batch_timer", new InfrastructureBatchTimerCols("infrastructure_batch_timer"), new InfrastructureBatchTimerIxCols("infrastructure_batch_timer"));
+        public global::SpacetimeDB.Table<InfrastructureCoverage, InfrastructureCoverageCols, InfrastructureCoverageIxCols> InfrastructureCoverage() => new("infrastructure_coverage", new InfrastructureCoverageCols("infrastructure_coverage"), new InfrastructureCoverageIxCols("infrastructure_coverage"));
+        public global::SpacetimeDB.Table<InfrastructureFuelState, InfrastructureFuelStateCols, InfrastructureFuelStateIxCols> InfrastructureFuelState() => new("infrastructure_fuel_state", new InfrastructureFuelStateCols("infrastructure_fuel_state"), new InfrastructureFuelStateIxCols("infrastructure_fuel_state"));
+        public global::SpacetimeDB.Table<InfrastructureIndexState, InfrastructureIndexStateCols, InfrastructureIndexStateIxCols> InfrastructureIndexState() => new("infrastructure_index_state", new InfrastructureIndexStateCols("infrastructure_index_state"), new InfrastructureIndexStateIxCols("infrastructure_index_state"));
+        public global::SpacetimeDB.Table<InfrastructurePending, InfrastructurePendingCols, InfrastructurePendingIxCols> InfrastructurePending() => new("infrastructure_pending", new InfrastructurePendingCols("infrastructure_pending"), new InfrastructurePendingIxCols("infrastructure_pending"));
+        public global::SpacetimeDB.Table<InfrastructureRule, InfrastructureRuleCols, InfrastructureRuleIxCols> InfrastructureRule() => new("infrastructure_rule", new InfrastructureRuleCols("infrastructure_rule"), new InfrastructureRuleIxCols("infrastructure_rule"));
+        public global::SpacetimeDB.Table<InfrastructureScanJob, InfrastructureScanJobCols, InfrastructureScanJobIxCols> InfrastructureScanJob() => new("infrastructure_scan_job", new InfrastructureScanJobCols("infrastructure_scan_job"), new InfrastructureScanJobIxCols("infrastructure_scan_job"));
         public global::SpacetimeDB.Table<InterModuleMessage, InterModuleMessageCols, InterModuleMessageIxCols> InterModuleMessage() => new("inter_module_message", new InterModuleMessageCols("inter_module_message"), new InterModuleMessageIxCols("inter_module_message"));
         public global::SpacetimeDB.Table<InterModuleMessageCounter, InterModuleMessageCounterCols, InterModuleMessageCounterIxCols> InterModuleMessageCounter() => new("inter_module_message_counter", new InterModuleMessageCounterCols("inter_module_message_counter"), new InterModuleMessageCounterIxCols("inter_module_message_counter"));
         public global::SpacetimeDB.Table<InterModuleMessageErrors, InterModuleMessageErrorsCols, InterModuleMessageErrorsIxCols> InterModuleMessageErrors() => new("inter_module_message_errors", new InterModuleMessageErrorsCols("inter_module_message_errors"), new InterModuleMessageErrorsIxCols("inter_module_message_errors"));
@@ -2221,6 +2241,8 @@ namespace BitCraftRegion.Types
                 "import_wind_params_desc" => BSATNHelpers.Decode<Reducer.ImportWindParamsDesc>(encodedArgs),
                 "import_world_region_name_state" => BSATNHelpers.Decode<Reducer.ImportWorldRegionNameState>(encodedArgs),
                 "import_world_region_state" => BSATNHelpers.Decode<Reducer.ImportWorldRegionState>(encodedArgs),
+                "infrastructure_batch" => BSATNHelpers.Decode<Reducer.InfrastructureBatch>(encodedArgs),
+                "infrastructure_refuel" => BSATNHelpers.Decode<Reducer.InfrastructureRefuel>(encodedArgs),
                 "init_region_info" => BSATNHelpers.Decode<Reducer.InitRegionInfo>(encodedArgs),
                 "insert_developer_identity" => BSATNHelpers.Decode<Reducer.InsertDeveloperIdentity>(encodedArgs),
                 "insert_resources_log" => BSATNHelpers.Decode<Reducer.InsertResourcesLog>(encodedArgs),
@@ -2285,6 +2307,8 @@ namespace BitCraftRegion.Types
                 "placeable_growth_scheduled" => BSATNHelpers.Decode<Reducer.PlaceableGrowthScheduled>(encodedArgs),
                 "placeable_interact" => BSATNHelpers.Decode<Reducer.PlaceableInteract>(encodedArgs),
                 "placeable_interact_start" => BSATNHelpers.Decode<Reducer.PlaceableInteractStart>(encodedArgs),
+                "placeable_mass_place" => BSATNHelpers.Decode<Reducer.PlaceableMassPlace>(encodedArgs),
+                "placeable_mass_place_start" => BSATNHelpers.Decode<Reducer.PlaceableMassPlaceStart>(encodedArgs),
                 "placeable_place" => BSATNHelpers.Decode<Reducer.PlaceablePlace>(encodedArgs),
                 "placeable_place_start" => BSATNHelpers.Decode<Reducer.PlaceablePlaceStart>(encodedArgs),
                 "player_action_cancel" => BSATNHelpers.Decode<Reducer.PlayerActionCancel>(encodedArgs),
@@ -3027,6 +3051,8 @@ namespace BitCraftRegion.Types
                 Reducer.ImportWindParamsDesc args => Reducers.InvokeImportWindParamsDesc(eventContext, args),
                 Reducer.ImportWorldRegionNameState args => Reducers.InvokeImportWorldRegionNameState(eventContext, args),
                 Reducer.ImportWorldRegionState args => Reducers.InvokeImportWorldRegionState(eventContext, args),
+                Reducer.InfrastructureBatch args => Reducers.InvokeInfrastructureBatch(eventContext, args),
+                Reducer.InfrastructureRefuel args => Reducers.InvokeInfrastructureRefuel(eventContext, args),
                 Reducer.InitRegionInfo args => Reducers.InvokeInitRegionInfo(eventContext, args),
                 Reducer.InsertDeveloperIdentity args => Reducers.InvokeInsertDeveloperIdentity(eventContext, args),
                 Reducer.InsertResourcesLog args => Reducers.InvokeInsertResourcesLog(eventContext, args),
@@ -3091,6 +3117,8 @@ namespace BitCraftRegion.Types
                 Reducer.PlaceableGrowthScheduled args => Reducers.InvokePlaceableGrowthScheduled(eventContext, args),
                 Reducer.PlaceableInteract args => Reducers.InvokePlaceableInteract(eventContext, args),
                 Reducer.PlaceableInteractStart args => Reducers.InvokePlaceableInteractStart(eventContext, args),
+                Reducer.PlaceableMassPlace args => Reducers.InvokePlaceableMassPlace(eventContext, args),
+                Reducer.PlaceableMassPlaceStart args => Reducers.InvokePlaceableMassPlaceStart(eventContext, args),
                 Reducer.PlaceablePlace args => Reducers.InvokePlaceablePlace(eventContext, args),
                 Reducer.PlaceablePlaceStart args => Reducers.InvokePlaceablePlaceStart(eventContext, args),
                 Reducer.PlayerActionCancel args => Reducers.InvokePlayerActionCancel(eventContext, args),
