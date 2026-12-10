@@ -6,6 +6,7 @@ use spacetimedb_sdk::__codegen::{self as __sdk, __lib, __sats, __ws};
 
 use super::empire_permission_type::EmpirePermission;
 use super::experience_stack_f_32_type::ExperienceStackF32;
+use super::extraction_buff_requirement_type::ExtractionBuffRequirement;
 use super::extraction_spawned_placeable_type::ExtractionSpawnedPlaceable;
 use super::input_item_stack_type::InputItemStack;
 use super::level_requirement_type::LevelRequirement;
@@ -40,6 +41,7 @@ pub struct ExtractionRecipeDesc {
     pub empire_permission_required: Option<EmpirePermission>,
     pub spawned_placeables: Option<Vec<ExtractionSpawnedPlaceable>>,
     pub self_buffs: Option<Vec<PlaceableSelfBuffChance>>,
+    pub required_buffs: Option<Vec<ExtractionBuffRequirement>>,
 }
 
 impl __sdk::InModule for ExtractionRecipeDesc {
@@ -81,6 +83,8 @@ pub struct ExtractionRecipeDescCols {
         __sdk::__query_builder::Col<ExtractionRecipeDesc, Option<Vec<ExtractionSpawnedPlaceable>>>,
     pub self_buffs:
         __sdk::__query_builder::Col<ExtractionRecipeDesc, Option<Vec<PlaceableSelfBuffChance>>>,
+    pub required_buffs:
+        __sdk::__query_builder::Col<ExtractionRecipeDesc, Option<Vec<ExtractionBuffRequirement>>>,
 }
 
 impl __sdk::__query_builder::HasCols for ExtractionRecipeDesc {
@@ -144,6 +148,7 @@ impl __sdk::__query_builder::HasCols for ExtractionRecipeDesc {
             ),
             spawned_placeables: __sdk::__query_builder::Col::new(table_name, "spawned_placeables"),
             self_buffs: __sdk::__query_builder::Col::new(table_name, "self_buffs"),
+            required_buffs: __sdk::__query_builder::Col::new(table_name, "required_buffs"),
         }
     }
 }
