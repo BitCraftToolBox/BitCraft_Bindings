@@ -411,6 +411,8 @@ pub mod combat_state_table;
 pub mod combat_state_type;
 pub mod commit_staged_static_data_reducer;
 pub mod common_rng_type;
+pub mod compendium_resource_biome_type;
+pub mod compendium_resource_biomes_table;
 pub mod complete_onboarding_quest_reducer;
 pub mod complete_onboarding_state_reducer;
 pub mod complete_quest_chain_reducer;
@@ -694,6 +696,8 @@ pub mod entity_attack_request_type;
 pub mod entity_attack_start_event_table;
 pub mod entity_attack_start_event_type;
 pub mod entity_type_type;
+pub mod environment_damage_event_table;
+pub mod environment_damage_event_type;
 pub mod environment_debuff_agent_loop_reducer;
 pub mod environment_debuff_desc_table;
 pub mod environment_debuff_desc_type;
@@ -733,6 +737,7 @@ pub mod extract_reducer;
 pub mod extract_start_event_table;
 pub mod extract_start_event_type;
 pub mod extract_start_reducer;
+pub mod extraction_buff_requirement_type;
 pub mod extraction_recipe_desc_table;
 pub mod extraction_recipe_desc_type;
 pub mod extraction_spawned_placeable_type;
@@ -978,6 +983,25 @@ pub mod import_weapon_type_desc_reducer;
 pub mod import_wind_params_desc_reducer;
 pub mod import_world_region_name_state_reducer;
 pub mod import_world_region_state_reducer;
+pub mod infrastructure_batch_metrics_table;
+pub mod infrastructure_batch_metrics_type;
+pub mod infrastructure_batch_reducer;
+pub mod infrastructure_batch_timer_table;
+pub mod infrastructure_batch_timer_type;
+pub mod infrastructure_coverage_table;
+pub mod infrastructure_coverage_type;
+pub mod infrastructure_fuel_state_table;
+pub mod infrastructure_fuel_state_type;
+pub mod infrastructure_fuel_type;
+pub mod infrastructure_index_state_table;
+pub mod infrastructure_index_state_type;
+pub mod infrastructure_pending_table;
+pub mod infrastructure_pending_type;
+pub mod infrastructure_refuel_reducer;
+pub mod infrastructure_rule_table;
+pub mod infrastructure_rule_type;
+pub mod infrastructure_scan_job_table;
+pub mod infrastructure_scan_job_type;
 pub mod init_region_info_reducer;
 pub mod input_item_stack_type;
 pub mod insert_developer_identity_reducer;
@@ -1280,6 +1304,8 @@ pub mod placeable_interact_start_event_type;
 pub mod placeable_interact_start_reducer;
 pub mod placeable_interaction_desc_table;
 pub mod placeable_interaction_desc_type;
+pub mod placeable_mass_place_reducer;
+pub mod placeable_mass_place_start_reducer;
 pub mod placeable_place_reducer;
 pub mod placeable_place_start_event_table;
 pub mod placeable_place_start_event_type;
@@ -2524,6 +2550,8 @@ pub use combat_state_table::*;
 pub use combat_state_type::CombatState;
 pub use commit_staged_static_data_reducer::commit_staged_static_data;
 pub use common_rng_type::CommonRng;
+pub use compendium_resource_biome_type::CompendiumResourceBiome;
+pub use compendium_resource_biomes_table::*;
 pub use complete_onboarding_quest_reducer::complete_onboarding_quest;
 pub use complete_onboarding_state_reducer::complete_onboarding_state;
 pub use complete_quest_chain_reducer::complete_quest_chain;
@@ -2807,6 +2835,8 @@ pub use entity_attack_request_type::EntityAttackRequest;
 pub use entity_attack_start_event_table::*;
 pub use entity_attack_start_event_type::EntityAttackStartEvent;
 pub use entity_type_type::EntityType;
+pub use environment_damage_event_table::*;
+pub use environment_damage_event_type::EnvironmentDamageEvent;
 pub use environment_debuff_agent_loop_reducer::environment_debuff_agent_loop;
 pub use environment_debuff_desc_table::*;
 pub use environment_debuff_desc_type::EnvironmentDebuffDesc;
@@ -2846,6 +2876,7 @@ pub use extract_reducer::extract;
 pub use extract_start_event_table::*;
 pub use extract_start_event_type::ExtractStartEvent;
 pub use extract_start_reducer::extract_start;
+pub use extraction_buff_requirement_type::ExtractionBuffRequirement;
 pub use extraction_recipe_desc_table::*;
 pub use extraction_recipe_desc_type::ExtractionRecipeDesc;
 pub use extraction_spawned_placeable_type::ExtractionSpawnedPlaceable;
@@ -3091,6 +3122,25 @@ pub use import_weapon_type_desc_reducer::import_weapon_type_desc;
 pub use import_wind_params_desc_reducer::import_wind_params_desc;
 pub use import_world_region_name_state_reducer::import_world_region_name_state;
 pub use import_world_region_state_reducer::import_world_region_state;
+pub use infrastructure_batch_metrics_table::*;
+pub use infrastructure_batch_metrics_type::InfrastructureBatchMetrics;
+pub use infrastructure_batch_reducer::infrastructure_batch;
+pub use infrastructure_batch_timer_table::*;
+pub use infrastructure_batch_timer_type::InfrastructureBatchTimer;
+pub use infrastructure_coverage_table::*;
+pub use infrastructure_coverage_type::InfrastructureCoverage;
+pub use infrastructure_fuel_state_table::*;
+pub use infrastructure_fuel_state_type::InfrastructureFuelState;
+pub use infrastructure_fuel_type::InfrastructureFuel;
+pub use infrastructure_index_state_table::*;
+pub use infrastructure_index_state_type::InfrastructureIndexState;
+pub use infrastructure_pending_table::*;
+pub use infrastructure_pending_type::InfrastructurePending;
+pub use infrastructure_refuel_reducer::infrastructure_refuel;
+pub use infrastructure_rule_table::*;
+pub use infrastructure_rule_type::InfrastructureRule;
+pub use infrastructure_scan_job_table::*;
+pub use infrastructure_scan_job_type::InfrastructureScanJob;
 pub use init_region_info_reducer::init_region_info;
 pub use input_item_stack_type::InputItemStack;
 pub use insert_developer_identity_reducer::insert_developer_identity;
@@ -3393,6 +3443,8 @@ pub use placeable_interact_start_event_type::PlaceableInteractStartEvent;
 pub use placeable_interact_start_reducer::placeable_interact_start;
 pub use placeable_interaction_desc_table::*;
 pub use placeable_interaction_desc_type::PlaceableInteractionDesc;
+pub use placeable_mass_place_reducer::placeable_mass_place;
+pub use placeable_mass_place_start_reducer::placeable_mass_place_start;
 pub use placeable_place_reducer::placeable_place;
 pub use placeable_place_start_event_table::*;
 pub use placeable_place_start_event_type::PlaceablePlaceStartEvent;
@@ -5730,6 +5782,14 @@ pub enum Reducer {
     ImportWorldRegionState {
         records: Vec<WorldRegionState>,
     },
+    InfrastructureBatch {
+        timer: InfrastructureBatchTimer,
+    },
+    InfrastructureRefuel {
+        building_entity_id: u64,
+        source_inventory_id: u64,
+        pocket_index: i32,
+    },
     InitRegionInfo {
         world_width: i32,
         world_height: i32,
@@ -5904,6 +5964,12 @@ pub enum Reducer {
     },
     PlaceableInteractStart {
         request: PlayerPlaceableInteractRequest,
+    },
+    PlaceableMassPlace {
+        request: PlayerPlaceablePlaceRequest,
+    },
+    PlaceableMassPlaceStart {
+        request: PlayerPlaceablePlaceRequest,
     },
     PlaceablePlace {
         request: PlayerPlaceablePlaceRequest,
@@ -7169,6 +7235,8 @@ impl __sdk::Reducer for Reducer {
             Reducer::ImportWindParamsDesc { .. } => "import_wind_params_desc",
             Reducer::ImportWorldRegionNameState { .. } => "import_world_region_name_state",
             Reducer::ImportWorldRegionState { .. } => "import_world_region_state",
+            Reducer::InfrastructureBatch { .. } => "infrastructure_batch",
+            Reducer::InfrastructureRefuel { .. } => "infrastructure_refuel",
             Reducer::InitRegionInfo { .. } => "init_region_info",
             Reducer::InsertDeveloperIdentity { .. } => "insert_developer_identity",
             Reducer::InsertResourcesLog { .. } => "insert_resources_log",
@@ -7235,6 +7303,8 @@ impl __sdk::Reducer for Reducer {
             Reducer::PlaceableGrowthScheduled { .. } => "placeable_growth_scheduled",
             Reducer::PlaceableInteract { .. } => "placeable_interact",
             Reducer::PlaceableInteractStart { .. } => "placeable_interact_start",
+            Reducer::PlaceableMassPlace { .. } => "placeable_mass_place",
+            Reducer::PlaceableMassPlaceStart { .. } => "placeable_mass_place_start",
             Reducer::PlaceablePlace { .. } => "placeable_place",
             Reducer::PlaceablePlaceStart { .. } => "placeable_place_start",
             Reducer::PlayerActionCancel { .. } => "player_action_cancel",
@@ -10029,6 +10099,20 @@ Reducer::ImportAbilityCustomDesc{
 }             => __sats::bsatn::to_vec(&import_world_region_state_reducer::ImportWorldRegionStateArgs {
                 records: records.clone(),
 }),
+            Reducer::InfrastructureBatch{
+                timer,
+}             => __sats::bsatn::to_vec(&infrastructure_batch_reducer::InfrastructureBatchArgs {
+                timer: timer.clone(),
+}),
+            Reducer::InfrastructureRefuel{
+                building_entity_id,
+                source_inventory_id,
+                pocket_index,
+}             => __sats::bsatn::to_vec(&infrastructure_refuel_reducer::InfrastructureRefuelArgs {
+                building_entity_id: building_entity_id.clone(),
+                source_inventory_id: source_inventory_id.clone(),
+                pocket_index: pocket_index.clone(),
+}),
             Reducer::InitRegionInfo{
                 world_width,
                 world_height,
@@ -10328,6 +10412,16 @@ Reducer::MigrationSetAchievementParams{
             Reducer::PlaceableInteractStart{
                 request,
 }             => __sats::bsatn::to_vec(&placeable_interact_start_reducer::PlaceableInteractStartArgs {
+                request: request.clone(),
+}),
+            Reducer::PlaceableMassPlace{
+                request,
+}             => __sats::bsatn::to_vec(&placeable_mass_place_reducer::PlaceableMassPlaceArgs {
+                request: request.clone(),
+}),
+            Reducer::PlaceableMassPlaceStart{
+                request,
+}             => __sats::bsatn::to_vec(&placeable_mass_place_start_reducer::PlaceableMassPlaceStartArgs {
                 request: request.clone(),
 }),
             Reducer::PlaceablePlace{
@@ -11590,6 +11684,7 @@ pub struct DbUpdate {
     combat_dimension_state: __sdk::TableUpdate<CombatDimensionState>,
     combat_immunity_state: __sdk::TableUpdate<CombatImmunityState>,
     combat_state: __sdk::TableUpdate<CombatState>,
+    compendium_resource_biomes: __sdk::TableUpdate<CompendiumResourceBiome>,
     config: __sdk::TableUpdate<Config>,
     construction_recipe_desc: __sdk::TableUpdate<ConstructionRecipeDesc>,
     construction_recipe_discovery_cargo_desc: __sdk::TableUpdate<DiscoveryTriggerDesc>,
@@ -11666,6 +11761,7 @@ pub struct DbUpdate {
     enemy_scaling_state: __sdk::TableUpdate<EnemyScalingState>,
     enemy_state: __sdk::TableUpdate<EnemyState>,
     entity_attack_start_event: __sdk::TableUpdate<EntityAttackStartEvent>,
+    environment_damage_event: __sdk::TableUpdate<EnvironmentDamageEvent>,
     environment_debuff_desc: __sdk::TableUpdate<EnvironmentDebuffDesc>,
     environment_debuff_loop_timer: __sdk::TableUpdate<EnvironmentDebuffLoopTimer>,
     equipment_desc: __sdk::TableUpdate<EquipmentDesc>,
@@ -11697,6 +11793,14 @@ pub struct DbUpdate {
     hexite_exchange_entry_desc: __sdk::TableUpdate<HexiteExchangeEntryDesc>,
     hide_deployable_timer: __sdk::TableUpdate<HideDeployableTimer>,
     identity_role: __sdk::TableUpdate<IdentityRole>,
+    infrastructure_batch_metrics: __sdk::TableUpdate<InfrastructureBatchMetrics>,
+    infrastructure_batch_timer: __sdk::TableUpdate<InfrastructureBatchTimer>,
+    infrastructure_coverage: __sdk::TableUpdate<InfrastructureCoverage>,
+    infrastructure_fuel_state: __sdk::TableUpdate<InfrastructureFuelState>,
+    infrastructure_index_state: __sdk::TableUpdate<InfrastructureIndexState>,
+    infrastructure_pending: __sdk::TableUpdate<InfrastructurePending>,
+    infrastructure_rule: __sdk::TableUpdate<InfrastructureRule>,
+    infrastructure_scan_job: __sdk::TableUpdate<InfrastructureScanJob>,
     inter_module_message: __sdk::TableUpdate<InterModuleMessage>,
     inter_module_message_counter: __sdk::TableUpdate<InterModuleMessageCounter>,
     inter_module_message_errors: __sdk::TableUpdate<InterModuleMessageErrors>,
@@ -12147,6 +12251,7 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
     "combat_dimension_state" => db_update.combat_dimension_state.append(combat_dimension_state_table::parse_table_update(table_update)?),
     "combat_immunity_state" => db_update.combat_immunity_state.append(combat_immunity_state_table::parse_table_update(table_update)?),
     "combat_state" => db_update.combat_state.append(combat_state_table::parse_table_update(table_update)?),
+    "compendium_resource_biomes" => db_update.compendium_resource_biomes.append(compendium_resource_biomes_table::parse_table_update(table_update)?),
     "config" => db_update.config.append(config_table::parse_table_update(table_update)?),
     "construction_recipe_desc" => db_update.construction_recipe_desc.append(construction_recipe_desc_table::parse_table_update(table_update)?),
     "construction_recipe_discovery_cargo_desc" => db_update.construction_recipe_discovery_cargo_desc.append(construction_recipe_discovery_cargo_desc_table::parse_table_update(table_update)?),
@@ -12223,6 +12328,7 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
     "enemy_scaling_state" => db_update.enemy_scaling_state.append(enemy_scaling_state_table::parse_table_update(table_update)?),
     "enemy_state" => db_update.enemy_state.append(enemy_state_table::parse_table_update(table_update)?),
     "entity_attack_start_event" => db_update.entity_attack_start_event.append(entity_attack_start_event_table::parse_table_update(table_update)?),
+    "environment_damage_event" => db_update.environment_damage_event.append(environment_damage_event_table::parse_table_update(table_update)?),
     "environment_debuff_desc" => db_update.environment_debuff_desc.append(environment_debuff_desc_table::parse_table_update(table_update)?),
     "environment_debuff_loop_timer" => db_update.environment_debuff_loop_timer.append(environment_debuff_loop_timer_table::parse_table_update(table_update)?),
     "equipment_desc" => db_update.equipment_desc.append(equipment_desc_table::parse_table_update(table_update)?),
@@ -12254,6 +12360,14 @@ impl TryFrom<__ws::v2::TransactionUpdate> for DbUpdate {
     "hexite_exchange_entry_desc" => db_update.hexite_exchange_entry_desc.append(hexite_exchange_entry_desc_table::parse_table_update(table_update)?),
     "hide_deployable_timer" => db_update.hide_deployable_timer.append(hide_deployable_timer_table::parse_table_update(table_update)?),
     "identity_role" => db_update.identity_role.append(identity_role_table::parse_table_update(table_update)?),
+    "infrastructure_batch_metrics" => db_update.infrastructure_batch_metrics.append(infrastructure_batch_metrics_table::parse_table_update(table_update)?),
+    "infrastructure_batch_timer" => db_update.infrastructure_batch_timer.append(infrastructure_batch_timer_table::parse_table_update(table_update)?),
+    "infrastructure_coverage" => db_update.infrastructure_coverage.append(infrastructure_coverage_table::parse_table_update(table_update)?),
+    "infrastructure_fuel_state" => db_update.infrastructure_fuel_state.append(infrastructure_fuel_state_table::parse_table_update(table_update)?),
+    "infrastructure_index_state" => db_update.infrastructure_index_state.append(infrastructure_index_state_table::parse_table_update(table_update)?),
+    "infrastructure_pending" => db_update.infrastructure_pending.append(infrastructure_pending_table::parse_table_update(table_update)?),
+    "infrastructure_rule" => db_update.infrastructure_rule.append(infrastructure_rule_table::parse_table_update(table_update)?),
+    "infrastructure_scan_job" => db_update.infrastructure_scan_job.append(infrastructure_scan_job_table::parse_table_update(table_update)?),
     "inter_module_message" => db_update.inter_module_message.append(inter_module_message_table::parse_table_update(table_update)?),
     "inter_module_message_counter" => db_update.inter_module_message_counter.append(inter_module_message_counter_table::parse_table_update(table_update)?),
     "inter_module_message_errors" => db_update.inter_module_message_errors.append(inter_module_message_errors_table::parse_table_update(table_update)?),
@@ -13268,6 +13382,7 @@ impl __sdk::DbUpdate for DbUpdate {
             .apply_diff_to_table::<EnemyState>("enemy_state", &self.enemy_state)
             .with_updates_by_pk(|row| &row.entity_id);
         diff.entity_attack_start_event = self.entity_attack_start_event.into_event_diff();
+        diff.environment_damage_event = self.environment_damage_event.into_event_diff();
         diff.environment_debuff_desc = cache
             .apply_diff_to_table::<EnvironmentDebuffDesc>(
                 "environment_debuff_desc",
@@ -13400,6 +13515,54 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.identity_role = cache
             .apply_diff_to_table::<IdentityRole>("identity_role", &self.identity_role)
             .with_updates_by_pk(|row| &row.identity);
+        diff.infrastructure_batch_metrics = cache
+            .apply_diff_to_table::<InfrastructureBatchMetrics>(
+                "infrastructure_batch_metrics",
+                &self.infrastructure_batch_metrics,
+            )
+            .with_updates_by_pk(|row| &row.id);
+        diff.infrastructure_batch_timer = cache
+            .apply_diff_to_table::<InfrastructureBatchTimer>(
+                "infrastructure_batch_timer",
+                &self.infrastructure_batch_timer,
+            )
+            .with_updates_by_pk(|row| &row.scheduled_id);
+        diff.infrastructure_coverage = cache
+            .apply_diff_to_table::<InfrastructureCoverage>(
+                "infrastructure_coverage",
+                &self.infrastructure_coverage,
+            )
+            .with_updates_by_pk(|row| &row.id);
+        diff.infrastructure_fuel_state = cache
+            .apply_diff_to_table::<InfrastructureFuelState>(
+                "infrastructure_fuel_state",
+                &self.infrastructure_fuel_state,
+            )
+            .with_updates_by_pk(|row| &row.entity_id);
+        diff.infrastructure_index_state = cache
+            .apply_diff_to_table::<InfrastructureIndexState>(
+                "infrastructure_index_state",
+                &self.infrastructure_index_state,
+            )
+            .with_updates_by_pk(|row| &row.id);
+        diff.infrastructure_pending = cache
+            .apply_diff_to_table::<InfrastructurePending>(
+                "infrastructure_pending",
+                &self.infrastructure_pending,
+            )
+            .with_updates_by_pk(|row| &row.entity_id);
+        diff.infrastructure_rule = cache
+            .apply_diff_to_table::<InfrastructureRule>(
+                "infrastructure_rule",
+                &self.infrastructure_rule,
+            )
+            .with_updates_by_pk(|row| &row.id);
+        diff.infrastructure_scan_job = cache
+            .apply_diff_to_table::<InfrastructureScanJob>(
+                "infrastructure_scan_job",
+                &self.infrastructure_scan_job,
+            )
+            .with_updates_by_pk(|row| &row.entity_id);
         diff.inter_module_message = cache
             .apply_diff_to_table::<InterModuleMessage>(
                 "inter_module_message",
@@ -15160,6 +15323,10 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.world_region_state = cache
             .apply_diff_to_table::<WorldRegionState>("world_region_state", &self.world_region_state)
             .with_updates_by_pk(|row| &row.id);
+        diff.compendium_resource_biomes = cache.apply_diff_to_table::<CompendiumResourceBiome>(
+            "compendium_resource_biomes",
+            &self.compendium_resource_biomes,
+        );
         diff.exposed_breadcrumbs = cache.apply_diff_to_table::<CrumbTrailExposedState>(
             "exposed_breadcrumbs",
             &self.exposed_breadcrumbs,
@@ -15406,6 +15573,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "combat_state" => db_update
                     .combat_state
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "compendium_resource_biomes" => db_update
+                    .compendium_resource_biomes
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "config" => db_update
                     .config
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
@@ -15634,6 +15804,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "entity_attack_start_event" => db_update
                     .entity_attack_start_event
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "environment_damage_event" => db_update
+                    .environment_damage_event
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "environment_debuff_desc" => db_update
                     .environment_debuff_desc
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
@@ -15726,6 +15899,30 @@ impl __sdk::DbUpdate for DbUpdate {
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "identity_role" => db_update
                     .identity_role
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_batch_metrics" => db_update
+                    .infrastructure_batch_metrics
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_batch_timer" => db_update
+                    .infrastructure_batch_timer
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_coverage" => db_update
+                    .infrastructure_coverage
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_fuel_state" => db_update
+                    .infrastructure_fuel_state
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_index_state" => db_update
+                    .infrastructure_index_state
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_pending" => db_update
+                    .infrastructure_pending
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_rule" => db_update
+                    .infrastructure_rule
+                    .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
+                "infrastructure_scan_job" => db_update
+                    .infrastructure_scan_job
                     .append(__sdk::parse_row_list_as_inserts(table_rows.rows)?),
                 "inter_module_message" => db_update
                     .inter_module_message
@@ -17051,6 +17248,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "combat_state" => db_update
                     .combat_state
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "compendium_resource_biomes" => db_update
+                    .compendium_resource_biomes
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "config" => db_update
                     .config
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
@@ -17279,6 +17479,9 @@ impl __sdk::DbUpdate for DbUpdate {
                 "entity_attack_start_event" => db_update
                     .entity_attack_start_event
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "environment_damage_event" => db_update
+                    .environment_damage_event
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "environment_debuff_desc" => db_update
                     .environment_debuff_desc
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
@@ -17371,6 +17574,30 @@ impl __sdk::DbUpdate for DbUpdate {
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "identity_role" => db_update
                     .identity_role
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_batch_metrics" => db_update
+                    .infrastructure_batch_metrics
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_batch_timer" => db_update
+                    .infrastructure_batch_timer
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_coverage" => db_update
+                    .infrastructure_coverage
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_fuel_state" => db_update
+                    .infrastructure_fuel_state
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_index_state" => db_update
+                    .infrastructure_index_state
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_pending" => db_update
+                    .infrastructure_pending
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_rule" => db_update
+                    .infrastructure_rule
+                    .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
+                "infrastructure_scan_job" => db_update
+                    .infrastructure_scan_job
                     .append(__sdk::parse_row_list_as_deletes(table_rows.rows)?),
                 "inter_module_message" => db_update
                     .inter_module_message
@@ -18546,6 +18773,7 @@ pub struct AppliedDiff<'r> {
     combat_dimension_state: __sdk::TableAppliedDiff<'r, CombatDimensionState>,
     combat_immunity_state: __sdk::TableAppliedDiff<'r, CombatImmunityState>,
     combat_state: __sdk::TableAppliedDiff<'r, CombatState>,
+    compendium_resource_biomes: __sdk::TableAppliedDiff<'r, CompendiumResourceBiome>,
     config: __sdk::TableAppliedDiff<'r, Config>,
     construction_recipe_desc: __sdk::TableAppliedDiff<'r, ConstructionRecipeDesc>,
     construction_recipe_discovery_cargo_desc: __sdk::TableAppliedDiff<'r, DiscoveryTriggerDesc>,
@@ -18625,6 +18853,7 @@ pub struct AppliedDiff<'r> {
     enemy_scaling_state: __sdk::TableAppliedDiff<'r, EnemyScalingState>,
     enemy_state: __sdk::TableAppliedDiff<'r, EnemyState>,
     entity_attack_start_event: __sdk::TableAppliedDiff<'r, EntityAttackStartEvent>,
+    environment_damage_event: __sdk::TableAppliedDiff<'r, EnvironmentDamageEvent>,
     environment_debuff_desc: __sdk::TableAppliedDiff<'r, EnvironmentDebuffDesc>,
     environment_debuff_loop_timer: __sdk::TableAppliedDiff<'r, EnvironmentDebuffLoopTimer>,
     equipment_desc: __sdk::TableAppliedDiff<'r, EquipmentDesc>,
@@ -18656,6 +18885,14 @@ pub struct AppliedDiff<'r> {
     hexite_exchange_entry_desc: __sdk::TableAppliedDiff<'r, HexiteExchangeEntryDesc>,
     hide_deployable_timer: __sdk::TableAppliedDiff<'r, HideDeployableTimer>,
     identity_role: __sdk::TableAppliedDiff<'r, IdentityRole>,
+    infrastructure_batch_metrics: __sdk::TableAppliedDiff<'r, InfrastructureBatchMetrics>,
+    infrastructure_batch_timer: __sdk::TableAppliedDiff<'r, InfrastructureBatchTimer>,
+    infrastructure_coverage: __sdk::TableAppliedDiff<'r, InfrastructureCoverage>,
+    infrastructure_fuel_state: __sdk::TableAppliedDiff<'r, InfrastructureFuelState>,
+    infrastructure_index_state: __sdk::TableAppliedDiff<'r, InfrastructureIndexState>,
+    infrastructure_pending: __sdk::TableAppliedDiff<'r, InfrastructurePending>,
+    infrastructure_rule: __sdk::TableAppliedDiff<'r, InfrastructureRule>,
+    infrastructure_scan_job: __sdk::TableAppliedDiff<'r, InfrastructureScanJob>,
     inter_module_message: __sdk::TableAppliedDiff<'r, InterModuleMessage>,
     inter_module_message_counter: __sdk::TableAppliedDiff<'r, InterModuleMessageCounter>,
     inter_module_message_errors: __sdk::TableAppliedDiff<'r, InterModuleMessageErrors>,
@@ -19407,6 +19644,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.combat_state,
             event,
         );
+        callbacks.invoke_table_row_callbacks::<CompendiumResourceBiome>(
+            "compendium_resource_biomes",
+            &self.compendium_resource_biomes,
+            event,
+        );
         callbacks.invoke_table_row_callbacks::<Config>("config", &self.config, event);
         callbacks.invoke_table_row_callbacks::<ConstructionRecipeDesc>(
             "construction_recipe_desc",
@@ -19759,6 +20001,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
             &self.entity_attack_start_event,
             event,
         );
+        callbacks.invoke_table_row_callbacks::<EnvironmentDamageEvent>(
+            "environment_damage_event",
+            &self.environment_damage_event,
+            event,
+        );
         callbacks.invoke_table_row_callbacks::<EnvironmentDebuffDesc>(
             "environment_debuff_desc",
             &self.environment_debuff_desc,
@@ -19896,6 +20143,46 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
         callbacks.invoke_table_row_callbacks::<IdentityRole>(
             "identity_role",
             &self.identity_role,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureBatchMetrics>(
+            "infrastructure_batch_metrics",
+            &self.infrastructure_batch_metrics,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureBatchTimer>(
+            "infrastructure_batch_timer",
+            &self.infrastructure_batch_timer,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureCoverage>(
+            "infrastructure_coverage",
+            &self.infrastructure_coverage,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureFuelState>(
+            "infrastructure_fuel_state",
+            &self.infrastructure_fuel_state,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureIndexState>(
+            "infrastructure_index_state",
+            &self.infrastructure_index_state,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructurePending>(
+            "infrastructure_pending",
+            &self.infrastructure_pending,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureRule>(
+            "infrastructure_rule",
+            &self.infrastructure_rule,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureScanJob>(
+            "infrastructure_scan_job",
+            &self.infrastructure_scan_job,
             event,
         );
         callbacks.invoke_table_row_callbacks::<InterModuleMessage>(
@@ -22391,6 +22678,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         combat_dimension_state_table::register_table(client_cache);
         combat_immunity_state_table::register_table(client_cache);
         combat_state_table::register_table(client_cache);
+        compendium_resource_biomes_table::register_table(client_cache);
         config_table::register_table(client_cache);
         construction_recipe_desc_table::register_table(client_cache);
         construction_recipe_discovery_cargo_desc_table::register_table(client_cache);
@@ -22467,6 +22755,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         enemy_scaling_state_table::register_table(client_cache);
         enemy_state_table::register_table(client_cache);
         entity_attack_start_event_table::register_table(client_cache);
+        environment_damage_event_table::register_table(client_cache);
         environment_debuff_desc_table::register_table(client_cache);
         environment_debuff_loop_timer_table::register_table(client_cache);
         equipment_desc_table::register_table(client_cache);
@@ -22498,6 +22787,14 @@ impl __sdk::SpacetimeModule for RemoteModule {
         hexite_exchange_entry_desc_table::register_table(client_cache);
         hide_deployable_timer_table::register_table(client_cache);
         identity_role_table::register_table(client_cache);
+        infrastructure_batch_metrics_table::register_table(client_cache);
+        infrastructure_batch_timer_table::register_table(client_cache);
+        infrastructure_coverage_table::register_table(client_cache);
+        infrastructure_fuel_state_table::register_table(client_cache);
+        infrastructure_index_state_table::register_table(client_cache);
+        infrastructure_pending_table::register_table(client_cache);
+        infrastructure_rule_table::register_table(client_cache);
+        infrastructure_scan_job_table::register_table(client_cache);
         inter_module_message_table::register_table(client_cache);
         inter_module_message_counter_table::register_table(client_cache);
         inter_module_message_errors_table::register_table(client_cache);
@@ -22937,6 +23234,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "combat_dimension_state",
         "combat_immunity_state",
         "combat_state",
+        "compendium_resource_biomes",
         "config",
         "construction_recipe_desc",
         "construction_recipe_discovery_cargo_desc",
@@ -23013,6 +23311,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "enemy_scaling_state",
         "enemy_state",
         "entity_attack_start_event",
+        "environment_damage_event",
         "environment_debuff_desc",
         "environment_debuff_loop_timer",
         "equipment_desc",
@@ -23044,6 +23343,14 @@ impl __sdk::SpacetimeModule for RemoteModule {
         "hexite_exchange_entry_desc",
         "hide_deployable_timer",
         "identity_role",
+        "infrastructure_batch_metrics",
+        "infrastructure_batch_timer",
+        "infrastructure_coverage",
+        "infrastructure_fuel_state",
+        "infrastructure_index_state",
+        "infrastructure_pending",
+        "infrastructure_rule",
+        "infrastructure_scan_job",
         "inter_module_message",
         "inter_module_message_counter",
         "inter_module_message_errors",
