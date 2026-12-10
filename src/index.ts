@@ -611,6 +611,7 @@ import HealthStateRow from "./health_state_table";
 import HerdStateRow from "./herd_state_table";
 import HexiteExchangeEntryDescRow from "./hexite_exchange_entry_desc_table";
 import IdentityRoleRow from "./identity_role_table";
+import InfrastructureFuelStateRow from "./infrastructure_fuel_state_table";
 import InterModuleMessageRow from "./inter_module_message_table";
 import InterModuleMessageCounterRow from "./inter_module_message_counter_table";
 import InterModuleMessageErrorsRow from "./inter_module_message_errors_table";
@@ -2958,6 +2959,17 @@ const tablesSchema = __schema({
       { name: 'identity_role_identity_key', constraint: 'unique', columns: ['identity'] },
     ],
   }, IdentityRoleRow),
+  infrastructureFuelState: __table({
+    name: 'infrastructure_fuel_state',
+    indexes: [
+      { accessor: 'entity_id', name: 'infrastructure_fuel_state_entity_id_idx_btree', algorithm: 'btree', columns: [
+        'entityId',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_fuel_state_entity_id_key', constraint: 'unique', columns: ['entityId'] },
+    ],
+  }, InfrastructureFuelStateRow),
   interModuleMessage: __table({
     name: 'inter_module_message',
     indexes: [
@@ -7468,6 +7480,8 @@ type __SchemaWithTableAccessorAliases = Omit<typeof tablesSchema.schemaType, "ta
     readonly "hexite_exchange_entry_desc": Omit<typeof tablesSchema.schemaType.tables["hexiteExchangeEntryDesc"], "accessorName"> & { readonly accessorName: "hexite_exchange_entry_desc" };
     /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
     readonly "identity_role": Omit<typeof tablesSchema.schemaType.tables["identityRole"], "accessorName"> & { readonly accessorName: "identity_role" };
+    /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_fuel_state": Omit<typeof tablesSchema.schemaType.tables["infrastructureFuelState"], "accessorName"> & { readonly accessorName: "infrastructure_fuel_state" };
     /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
     readonly "inter_module_message": Omit<typeof tablesSchema.schemaType.tables["interModuleMessage"], "accessorName"> & { readonly accessorName: "inter_module_message" };
     /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */
@@ -8268,6 +8282,7 @@ const tableAccessorAliases = {
   "herd_state": "herdState",
   "hexite_exchange_entry_desc": "hexiteExchangeEntryDesc",
   "identity_role": "identityRole",
+  "infrastructure_fuel_state": "infrastructureFuelState",
   "inter_module_message": "interModuleMessage",
   "inter_module_message_counter": "interModuleMessageCounter",
   "inter_module_message_errors": "interModuleMessageErrors",
@@ -8901,6 +8916,8 @@ export type DbView = __DbViewBase & {
   readonly "hexite_exchange_entry_desc": __DbViewBase["hexiteExchangeEntryDesc"];
   /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
   readonly "identity_role": __DbViewBase["identityRole"];
+  /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_fuel_state": __DbViewBase["infrastructureFuelState"];
   /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
   readonly "inter_module_message": __DbViewBase["interModuleMessage"];
   /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */
@@ -9835,6 +9852,8 @@ export type Tables = __TablesBase & {
   readonly "hexite_exchange_entry_desc": __TablesBase["hexiteExchangeEntryDesc"];
   /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
   readonly "identity_role": __TablesBase["identityRole"];
+  /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_fuel_state": __TablesBase["infrastructureFuelState"];
   /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
   readonly "inter_module_message": __TablesBase["interModuleMessage"];
   /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */

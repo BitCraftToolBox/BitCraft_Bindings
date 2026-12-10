@@ -56,4 +56,10 @@ export default __t.row({
     return __t.option(__t.array(PlaceableSelfBuffChance)).name("self_buffs");
   },
   acceptablePavements: __t.option(__t.array(__t.i32())).name("acceptable_pavements"),
+  acceptableRiverPlatforms: __t.option(__t.array(__t.i32())).name("acceptable_river_platforms"),
+  massPlaceable: __t.bool().name("mass_placeable"),
+  get massPlaceLevelRequirements() {
+    return __t.option(__t.array(LevelRequirement)).name("mass_place_level_requirements");
+  },
+  massPlaceRequiredKnowledges: __t.option(__t.array(__t.i32())).name("mass_place_required_knowledges"),
 });

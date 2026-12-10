@@ -494,6 +494,7 @@ export const BuildingCategory = __t.enum("BuildingCategory", {
   PremiumBuilding: __t.unit(),
   OneWayWaystone: __t.unit(),
   RegionalBank: __t.unit(),
+  Infrastructure: __t.unit(),
 });
 export type BuildingCategory = __Infer<typeof BuildingCategory>;
 
@@ -539,6 +540,14 @@ export const BuildingDesc = __t.object("BuildingDesc", {
   isRuins: __t.bool(),
   notDeconstructible: __t.bool(),
   destroyOnUnclaim: __t.bool(),
+  infrastructureRadius: __t.i32(),
+  infrastructurePlaceableInteractionIds: __t.option(__t.array(__t.i32())),
+  infrastructureMaxFuel: __t.f32(),
+  infrastructureFuelDrainPerHour: __t.f32(),
+  get infrastructureFuels() {
+    return __t.option(__t.array(InfrastructureFuel));
+  },
+  infrastructureFuelLabel: __t.string(),
 });
 export type BuildingDesc = __Infer<typeof BuildingDesc>;
 
@@ -722,6 +731,7 @@ export const CargoDesc = __t.object("CargoDesc", {
   notPickupable: __t.bool(),
   cannotStoreInBuildings: __t.bool(),
   cannotStoreInDeployables: __t.bool(),
+  cannotListOnMarketplace: __t.bool(),
 });
 export type CargoDesc = __Infer<typeof CargoDesc>;
 
@@ -1113,6 +1123,7 @@ export const ClaimTechType = __t.enum("ClaimTechType", {
   DestinationWaystones: __t.unit(),
   StarterTech: __t.unit(),
   RegionalBank: __t.unit(),
+  IrrigationTech: __t.unit(),
 });
 export type ClaimTechType = __Infer<typeof ClaimTechType>;
 
@@ -2661,6 +2672,12 @@ export const ExtractOutcomeStateV2 = __t.object("ExtractOutcomeStateV2", {
 });
 export type ExtractOutcomeStateV2 = __Infer<typeof ExtractOutcomeStateV2>;
 
+export const ExtractionBuffRequirement = __t.object("ExtractionBuffRequirement", {
+  buffId: __t.i32(),
+  consume: __t.bool(),
+});
+export type ExtractionBuffRequirement = __Infer<typeof ExtractionBuffRequirement>;
+
 export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
   id: __t.i32(),
   resourceId: __t.i32(),
@@ -2701,6 +2718,9 @@ export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
   },
   get selfBuffs() {
     return __t.option(__t.array(PlaceableSelfBuffChance));
+  },
+  get requiredBuffs() {
+    return __t.option(__t.array(ExtractionBuffRequirement));
   },
 });
 export type ExtractionRecipeDesc = __Infer<typeof ExtractionRecipeDesc>;
@@ -2966,6 +2986,22 @@ export const IdentityRoleOp = __t.enum("IdentityRoleOp", {
   },
 });
 export type IdentityRoleOp = __Infer<typeof IdentityRoleOp>;
+
+export const InfrastructureFuel = __t.object("InfrastructureFuel", {
+  itemId: __t.i32(),
+  fuel: __t.f32(),
+  get outputs() {
+    return __t.array(ItemStack);
+  },
+});
+export type InfrastructureFuel = __Infer<typeof InfrastructureFuel>;
+
+export const InfrastructureFuelState = __t.object("InfrastructureFuelState", {
+  entityId: __t.u64(),
+  fuel: __t.f32(),
+  updatedAt: __t.timestamp(),
+});
+export type InfrastructureFuelState = __Infer<typeof InfrastructureFuelState>;
 
 export const InputItemStack = __t.object("InputItemStack", {
   itemId: __t.i32(),
@@ -3406,6 +3442,7 @@ export const ItemDesc = __t.object("ItemDesc", {
   },
   compendiumEntry: __t.bool(),
   itemListId: __t.i32(),
+  cannotListOnMarketplace: __t.bool(),
 });
 export type ItemDesc = __Infer<typeof ItemDesc>;
 
@@ -5088,6 +5125,12 @@ export const PlaceablePlacementDesc = __t.object("PlaceablePlacementDesc", {
     return __t.option(__t.array(PlaceableSelfBuffChance));
   },
   acceptablePavements: __t.option(__t.array(__t.i32())),
+  acceptableRiverPlatforms: __t.option(__t.array(__t.i32())),
+  massPlaceable: __t.bool(),
+  get massPlaceLevelRequirements() {
+    return __t.option(__t.array(LevelRequirement));
+  },
+  massPlaceRequiredKnowledges: __t.option(__t.array(__t.i32())),
 });
 export type PlaceablePlacementDesc = __Infer<typeof PlaceablePlacementDesc>;
 

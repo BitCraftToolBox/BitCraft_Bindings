@@ -18,6 +18,7 @@ import {
   ExperienceStackF32,
   PlaceableSelfBuffChance,
   EmpirePermission,
+  ExtractionBuffRequirement,
 } from "./types";
 
 
@@ -61,5 +62,8 @@ export default __t.row({
   },
   get selfBuffs() {
     return __t.option(__t.array(PlaceableSelfBuffChance)).name("self_buffs");
+  },
+  get requiredBuffs() {
+    return __t.option(__t.array(ExtractionBuffRequirement)).name("required_buffs");
   },
 });
