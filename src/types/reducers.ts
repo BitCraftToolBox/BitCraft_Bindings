@@ -491,6 +491,8 @@ import ImportWeaponTypeDescReducer from "../import_weapon_type_desc_reducer";
 import ImportWindParamsDescReducer from "../import_wind_params_desc_reducer";
 import ImportWorldRegionNameStateReducer from "../import_world_region_name_state_reducer";
 import ImportWorldRegionStateReducer from "../import_world_region_state_reducer";
+import InfrastructureBatchReducer from "../infrastructure_batch_reducer";
+import InfrastructureRefuelReducer from "../infrastructure_refuel_reducer";
 import InitRegionInfoReducer from "../init_region_info_reducer";
 import InsertDeveloperIdentityReducer from "../insert_developer_identity_reducer";
 import InsertResourcesLogReducer from "../insert_resources_log_reducer";
@@ -555,6 +557,8 @@ import PillarShapingPlacePillarStartReducer from "../pillar_shaping_place_pillar
 import PlaceableGrowthScheduledReducer from "../placeable_growth_scheduled_reducer";
 import PlaceableInteractReducer from "../placeable_interact_reducer";
 import PlaceableInteractStartReducer from "../placeable_interact_start_reducer";
+import PlaceableMassPlaceReducer from "../placeable_mass_place_reducer";
+import PlaceableMassPlaceStartReducer from "../placeable_mass_place_start_reducer";
 import PlaceablePlaceReducer from "../placeable_place_reducer";
 import PlaceablePlaceStartReducer from "../placeable_place_start_reducer";
 import PlayerActionCancelReducer from "../player_action_cancel_reducer";
@@ -1273,6 +1277,8 @@ export type ImportWeaponTypeDescParams = __Infer<typeof ImportWeaponTypeDescRedu
 export type ImportWindParamsDescParams = __Infer<typeof ImportWindParamsDescReducer>;
 export type ImportWorldRegionNameStateParams = __Infer<typeof ImportWorldRegionNameStateReducer>;
 export type ImportWorldRegionStateParams = __Infer<typeof ImportWorldRegionStateReducer>;
+export type InfrastructureBatchParams = __Infer<typeof InfrastructureBatchReducer>;
+export type InfrastructureRefuelParams = __Infer<typeof InfrastructureRefuelReducer>;
 export type InitRegionInfoParams = __Infer<typeof InitRegionInfoReducer>;
 export type InsertDeveloperIdentityParams = __Infer<typeof InsertDeveloperIdentityReducer>;
 export type InsertResourcesLogParams = __Infer<typeof InsertResourcesLogReducer>;
@@ -1337,6 +1343,8 @@ export type PillarShapingPlacePillarStartParams = __Infer<typeof PillarShapingPl
 export type PlaceableGrowthScheduledParams = __Infer<typeof PlaceableGrowthScheduledReducer>;
 export type PlaceableInteractParams = __Infer<typeof PlaceableInteractReducer>;
 export type PlaceableInteractStartParams = __Infer<typeof PlaceableInteractStartReducer>;
+export type PlaceableMassPlaceParams = __Infer<typeof PlaceableMassPlaceReducer>;
+export type PlaceableMassPlaceStartParams = __Infer<typeof PlaceableMassPlaceStartReducer>;
 export type PlaceablePlaceParams = __Infer<typeof PlaceablePlaceReducer>;
 export type PlaceablePlaceStartParams = __Infer<typeof PlaceablePlaceStartReducer>;
 export type PlayerActionCancelParams = __Infer<typeof PlayerActionCancelReducer>;

@@ -42,4 +42,5 @@ export default __t.row({
   notPickupable: __t.bool().name("not_pickupable"),
   cannotStoreInBuildings: __t.bool().name("cannot_store_in_buildings"),
   cannotStoreInDeployables: __t.bool().name("cannot_store_in_deployables"),
+  cannotListOnMarketplace: __t.bool().name("cannot_list_on_marketplace"),
 });

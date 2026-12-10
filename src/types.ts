@@ -625,6 +625,7 @@ export const BuildingCategory = __t.enum("BuildingCategory", {
   PremiumBuilding: __t.unit(),
   OneWayWaystone: __t.unit(),
   RegionalBank: __t.unit(),
+  Infrastructure: __t.unit(),
 });
 export type BuildingCategory = __Infer<typeof BuildingCategory>;
 
@@ -684,6 +685,14 @@ export const BuildingDesc = __t.object("BuildingDesc", {
   isRuins: __t.bool(),
   notDeconstructible: __t.bool(),
   destroyOnUnclaim: __t.bool(),
+  infrastructureRadius: __t.i32(),
+  infrastructurePlaceableInteractionIds: __t.option(__t.array(__t.i32())),
+  infrastructureMaxFuel: __t.f32(),
+  infrastructureFuelDrainPerHour: __t.f32(),
+  get infrastructureFuels() {
+    return __t.option(__t.array(InfrastructureFuel));
+  },
+  infrastructureFuelLabel: __t.string(),
 });
 export type BuildingDesc = __Infer<typeof BuildingDesc>;
 
@@ -903,6 +912,7 @@ export const CargoDesc = __t.object("CargoDesc", {
   notPickupable: __t.bool(),
   cannotStoreInBuildings: __t.bool(),
   cannotStoreInDeployables: __t.bool(),
+  cannotListOnMarketplace: __t.bool(),
 });
 export type CargoDesc = __Infer<typeof CargoDesc>;
 
@@ -1376,6 +1386,7 @@ export const ClaimTechType = __t.enum("ClaimTechType", {
   DestinationWaystones: __t.unit(),
   StarterTech: __t.unit(),
   RegionalBank: __t.unit(),
+  IrrigationTech: __t.unit(),
 });
 export type ClaimTechType = __Infer<typeof ClaimTechType>;
 
@@ -1627,6 +1638,12 @@ export const CommonRng = __t.object("CommonRng", {
   y: __t.u64(),
 });
 export type CommonRng = __Infer<typeof CommonRng>;
+
+export const CompendiumResourceBiome = __t.object("CompendiumResourceBiome", {
+  resourceId: __t.i32(),
+  biome: __t.u8(),
+});
+export type CompendiumResourceBiome = __Infer<typeof CompendiumResourceBiome>;
 
 // The tagged union or sum type for the algebraic type `CompletionCondition`.
 export const CompletionCondition = __t.enum("CompletionCondition", {
@@ -2946,6 +2963,12 @@ export const EntityType = __t.enum("EntityType", {
 });
 export type EntityType = __Infer<typeof EntityType>;
 
+export const EnvironmentDamageEvent = __t.object("EnvironmentDamageEvent", {
+  playerEntityId: __t.u64(),
+  damage: __t.f32(),
+});
+export type EnvironmentDamageEvent = __Infer<typeof EnvironmentDamageEvent>;
+
 export const EnvironmentDebuffDesc = __t.object("EnvironmentDebuffDesc", {
   buffId: __t.i32(),
   get resistanceType() {
@@ -3153,6 +3176,12 @@ export const ExtractStartEvent = __t.object("ExtractStartEvent", {
 });
 export type ExtractStartEvent = __Infer<typeof ExtractStartEvent>;
 
+export const ExtractionBuffRequirement = __t.object("ExtractionBuffRequirement", {
+  buffId: __t.i32(),
+  consume: __t.bool(),
+});
+export type ExtractionBuffRequirement = __Infer<typeof ExtractionBuffRequirement>;
+
 export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
   id: __t.i32(),
   resourceId: __t.i32(),
@@ -3193,6 +3222,9 @@ export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
   },
   get selfBuffs() {
     return __t.option(__t.array(PlaceableSelfBuffChance));
+  },
+  get requiredBuffs() {
+    return __t.option(__t.array(ExtractionBuffRequirement));
   },
 });
 export type ExtractionRecipeDesc = __Infer<typeof ExtractionRecipeDesc>;
@@ -3464,6 +3496,80 @@ export const IdentityRoleOp = __t.enum("IdentityRoleOp", {
   },
 });
 export type IdentityRoleOp = __Infer<typeof IdentityRoleOp>;
+
+export const InfrastructureBatchMetrics = __t.object("InfrastructureBatchMetrics", {
+  id: __t.u8(),
+  timestamp: __t.timestamp(),
+  scannedTiles: __t.u32(),
+  processed: __t.u32(),
+  transformed: __t.u32(),
+  stale: __t.u32(),
+  invalidOutcomes: __t.u32(),
+  pending: __t.u64(),
+  scanJobs: __t.u64(),
+  maximumWaitMs: __t.u64(),
+});
+export type InfrastructureBatchMetrics = __Infer<typeof InfrastructureBatchMetrics>;
+
+export const InfrastructureBatchTimer = __t.object("InfrastructureBatchTimer", {
+  scheduledId: __t.u64(),
+  scheduledAt: __t.scheduleAt(),
+});
+export type InfrastructureBatchTimer = __Infer<typeof InfrastructureBatchTimer>;
+
+export const InfrastructureCoverage = __t.object("InfrastructureCoverage", {
+  id: __t.u64(),
+  chunkIndex: __t.u64(),
+  buildingEntityId: __t.u64(),
+});
+export type InfrastructureCoverage = __Infer<typeof InfrastructureCoverage>;
+
+export const InfrastructureFuel = __t.object("InfrastructureFuel", {
+  itemId: __t.i32(),
+  fuel: __t.f32(),
+  get outputs() {
+    return __t.array(ItemStack);
+  },
+});
+export type InfrastructureFuel = __Infer<typeof InfrastructureFuel>;
+
+export const InfrastructureFuelState = __t.object("InfrastructureFuelState", {
+  entityId: __t.u64(),
+  fuel: __t.f32(),
+  updatedAt: __t.timestamp(),
+});
+export type InfrastructureFuelState = __Infer<typeof InfrastructureFuelState>;
+
+export const InfrastructureIndexState = __t.object("InfrastructureIndexState", {
+  id: __t.u8(),
+  dirty: __t.bool(),
+});
+export type InfrastructureIndexState = __Infer<typeof InfrastructureIndexState>;
+
+export const InfrastructurePending = __t.object("InfrastructurePending", {
+  entityId: __t.u64(),
+  placeableId: __t.i32(),
+  x: __t.i32(),
+  z: __t.i32(),
+  dimension: __t.u32(),
+  queuedAt: __t.timestamp(),
+});
+export type InfrastructurePending = __Infer<typeof InfrastructurePending>;
+
+export const InfrastructureRule = __t.object("InfrastructureRule", {
+  id: __t.u64(),
+  placeableId: __t.i32(),
+  interactionId: __t.i32(),
+});
+export type InfrastructureRule = __Infer<typeof InfrastructureRule>;
+
+export const InfrastructureScanJob = __t.object("InfrastructureScanJob", {
+  entityId: __t.u64(),
+  indexed: __t.bool(),
+  nextTile: __t.u32(),
+  queuedAt: __t.timestamp(),
+});
+export type InfrastructureScanJob = __Infer<typeof InfrastructureScanJob>;
 
 export const InputItemStack = __t.object("InputItemStack", {
   itemId: __t.i32(),
@@ -3920,6 +4026,7 @@ export const ItemDesc = __t.object("ItemDesc", {
   },
   compendiumEntry: __t.bool(),
   itemListId: __t.i32(),
+  cannotListOnMarketplace: __t.bool(),
 });
 export type ItemDesc = __Infer<typeof ItemDesc>;
 
@@ -5657,6 +5764,12 @@ export const PlaceablePlacementDesc = __t.object("PlaceablePlacementDesc", {
     return __t.option(__t.array(PlaceableSelfBuffChance));
   },
   acceptablePavements: __t.option(__t.array(__t.i32())),
+  acceptableRiverPlatforms: __t.option(__t.array(__t.i32())),
+  massPlaceable: __t.bool(),
+  get massPlaceLevelRequirements() {
+    return __t.option(__t.array(LevelRequirement));
+  },
+  massPlaceRequiredKnowledges: __t.option(__t.array(__t.i32())),
 });
 export type PlaceablePlacementDesc = __Infer<typeof PlaceablePlacementDesc>;
 

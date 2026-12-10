@@ -31,4 +31,5 @@ export default __t.row({
   },
   compendiumEntry: __t.bool().name("compendium_entry"),
   itemListId: __t.i32().name("item_list_id"),
+  cannotListOnMarketplace: __t.bool().name("cannot_list_on_marketplace"),
 });

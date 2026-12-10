@@ -13,6 +13,7 @@ import {
   BuildingFunction,
   FootprintTile,
   BuildingInteractionLevel,
+  InfrastructureFuel,
 } from "./types";
 
 
@@ -48,4 +49,12 @@ export default __t.row({
   isRuins: __t.bool().name("is_ruins"),
   notDeconstructible: __t.bool().name("not_deconstructible"),
   destroyOnUnclaim: __t.bool().name("destroy_on_unclaim"),
+  infrastructureRadius: __t.i32().name("infrastructure_radius"),
+  infrastructurePlaceableInteractionIds: __t.option(__t.array(__t.i32())).name("infrastructure_placeable_interaction_ids"),
+  infrastructureMaxFuel: __t.f32().name("infrastructure_max_fuel"),
+  infrastructureFuelDrainPerHour: __t.f32().name("infrastructure_fuel_drain_per_hour"),
+  get infrastructureFuels() {
+    return __t.option(__t.array(InfrastructureFuel)).name("infrastructure_fuels");
+  },
+  infrastructureFuelLabel: __t.string().name("infrastructure_fuel_label"),
 });

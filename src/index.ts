@@ -517,6 +517,8 @@ import ImportWeaponTypeDescReducer from "./import_weapon_type_desc_reducer";
 import ImportWindParamsDescReducer from "./import_wind_params_desc_reducer";
 import ImportWorldRegionNameStateReducer from "./import_world_region_name_state_reducer";
 import ImportWorldRegionStateReducer from "./import_world_region_state_reducer";
+import InfrastructureBatchReducer from "./infrastructure_batch_reducer";
+import InfrastructureRefuelReducer from "./infrastructure_refuel_reducer";
 import InitRegionInfoReducer from "./init_region_info_reducer";
 import InsertDeveloperIdentityReducer from "./insert_developer_identity_reducer";
 import InsertResourcesLogReducer from "./insert_resources_log_reducer";
@@ -581,6 +583,8 @@ import PillarShapingPlacePillarStartReducer from "./pillar_shaping_place_pillar_
 import PlaceableGrowthScheduledReducer from "./placeable_growth_scheduled_reducer";
 import PlaceableInteractReducer from "./placeable_interact_reducer";
 import PlaceableInteractStartReducer from "./placeable_interact_start_reducer";
+import PlaceableMassPlaceReducer from "./placeable_mass_place_reducer";
+import PlaceableMassPlaceStartReducer from "./placeable_mass_place_start_reducer";
 import PlaceablePlaceReducer from "./placeable_place_reducer";
 import PlaceablePlaceStartReducer from "./placeable_place_start_reducer";
 import PlayerActionCancelReducer from "./player_action_cancel_reducer";
@@ -894,6 +898,7 @@ import CombatActionMultiHitDescRow from "./combat_action_multi_hit_desc_table";
 import CombatDimensionStateRow from "./combat_dimension_state_table";
 import CombatImmunityStateRow from "./combat_immunity_state_table";
 import CombatStateRow from "./combat_state_table";
+import CompendiumResourceBiomesRow from "./compendium_resource_biomes_table";
 import ConfigRow from "./config_table";
 import ConstructionRecipeDescRow from "./construction_recipe_desc_table";
 import ConstructionRecipeDiscoveryCargoDescRow from "./construction_recipe_discovery_cargo_desc_table";
@@ -970,6 +975,7 @@ import EnemyScalingDescRow from "./enemy_scaling_desc_table";
 import EnemyScalingStateRow from "./enemy_scaling_state_table";
 import EnemyStateRow from "./enemy_state_table";
 import EntityAttackStartEventRow from "./entity_attack_start_event_table";
+import EnvironmentDamageEventRow from "./environment_damage_event_table";
 import EnvironmentDebuffDescRow from "./environment_debuff_desc_table";
 import EnvironmentDebuffLoopTimerRow from "./environment_debuff_loop_timer_table";
 import EquipmentDescRow from "./equipment_desc_table";
@@ -1001,6 +1007,14 @@ import HerdStateRow from "./herd_state_table";
 import HexiteExchangeEntryDescRow from "./hexite_exchange_entry_desc_table";
 import HideDeployableTimerRow from "./hide_deployable_timer_table";
 import IdentityRoleRow from "./identity_role_table";
+import InfrastructureBatchMetricsRow from "./infrastructure_batch_metrics_table";
+import InfrastructureBatchTimerRow from "./infrastructure_batch_timer_table";
+import InfrastructureCoverageRow from "./infrastructure_coverage_table";
+import InfrastructureFuelStateRow from "./infrastructure_fuel_state_table";
+import InfrastructureIndexStateRow from "./infrastructure_index_state_table";
+import InfrastructurePendingRow from "./infrastructure_pending_table";
+import InfrastructureRuleRow from "./infrastructure_rule_table";
+import InfrastructureScanJobRow from "./infrastructure_scan_job_table";
 import InterModuleMessageRow from "./inter_module_message_table";
 import InterModuleMessageCounterRow from "./inter_module_message_counter_table";
 import InterModuleMessageErrorsRow from "./inter_module_message_errors_table";
@@ -3279,6 +3293,14 @@ const tablesSchema = __schema({
     ],
     event: true,
   }, EntityAttackStartEventRow),
+  environmentDamageEvent: __table({
+    name: 'environment_damage_event',
+    indexes: [
+    ],
+    constraints: [
+    ],
+    event: true,
+  }, EnvironmentDamageEventRow),
   environmentDebuffDesc: __table({
     name: 'environment_debuff_desc',
     indexes: [
@@ -3625,6 +3647,109 @@ const tablesSchema = __schema({
       { name: 'identity_role_identity_key', constraint: 'unique', columns: ['identity'] },
     ],
   }, IdentityRoleRow),
+  infrastructureBatchMetrics: __table({
+    name: 'infrastructure_batch_metrics',
+    indexes: [
+      { accessor: 'id', name: 'infrastructure_batch_metrics_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_batch_metrics_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, InfrastructureBatchMetricsRow),
+  infrastructureBatchTimer: __table({
+    name: 'infrastructure_batch_timer',
+    indexes: [
+      { accessor: 'scheduled_id', name: 'infrastructure_batch_timer_scheduled_id_idx_btree', algorithm: 'btree', columns: [
+        'scheduledId',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_batch_timer_scheduled_id_key', constraint: 'unique', columns: ['scheduledId'] },
+    ],
+  }, InfrastructureBatchTimerRow),
+  infrastructureCoverage: __table({
+    name: 'infrastructure_coverage',
+    indexes: [
+      { accessor: 'building_entity_id', name: 'infrastructure_coverage_building_entity_id_idx_btree', algorithm: 'btree', columns: [
+        'buildingEntityId',
+      ] },
+      { accessor: 'chunk_index', name: 'infrastructure_coverage_chunk_index_idx_btree', algorithm: 'btree', columns: [
+        'chunkIndex',
+      ] },
+      { accessor: 'id', name: 'infrastructure_coverage_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_coverage_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, InfrastructureCoverageRow),
+  infrastructureFuelState: __table({
+    name: 'infrastructure_fuel_state',
+    indexes: [
+      { accessor: 'entity_id', name: 'infrastructure_fuel_state_entity_id_idx_btree', algorithm: 'btree', columns: [
+        'entityId',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_fuel_state_entity_id_key', constraint: 'unique', columns: ['entityId'] },
+    ],
+  }, InfrastructureFuelStateRow),
+  infrastructureIndexState: __table({
+    name: 'infrastructure_index_state',
+    indexes: [
+      { accessor: 'id', name: 'infrastructure_index_state_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_index_state_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, InfrastructureIndexStateRow),
+  infrastructurePending: __table({
+    name: 'infrastructure_pending',
+    indexes: [
+      { accessor: 'entity_id', name: 'infrastructure_pending_entity_id_idx_btree', algorithm: 'btree', columns: [
+        'entityId',
+      ] },
+      { accessor: 'queued_at', name: 'infrastructure_pending_queued_at_idx_btree', algorithm: 'btree', columns: [
+        'queuedAt',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_pending_entity_id_key', constraint: 'unique', columns: ['entityId'] },
+    ],
+  }, InfrastructurePendingRow),
+  infrastructureRule: __table({
+    name: 'infrastructure_rule',
+    indexes: [
+      { accessor: 'id', name: 'infrastructure_rule_id_idx_btree', algorithm: 'btree', columns: [
+        'id',
+      ] },
+      { accessor: 'placeable_id', name: 'infrastructure_rule_placeable_id_idx_btree', algorithm: 'btree', columns: [
+        'placeableId',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_rule_id_key', constraint: 'unique', columns: ['id'] },
+    ],
+  }, InfrastructureRuleRow),
+  infrastructureScanJob: __table({
+    name: 'infrastructure_scan_job',
+    indexes: [
+      { accessor: 'entity_id', name: 'infrastructure_scan_job_entity_id_idx_btree', algorithm: 'btree', columns: [
+        'entityId',
+      ] },
+      { accessor: 'queued_at', name: 'infrastructure_scan_job_queued_at_idx_btree', algorithm: 'btree', columns: [
+        'queuedAt',
+      ] },
+    ],
+    constraints: [
+      { name: 'infrastructure_scan_job_entity_id_key', constraint: 'unique', columns: ['entityId'] },
+    ],
+  }, InfrastructureScanJobRow),
   interModuleMessage: __table({
     name: 'inter_module_message',
     indexes: [
@@ -7833,6 +7958,13 @@ const tablesSchema = __schema({
       { name: 'world_region_state_id_key', constraint: 'unique', columns: ['id'] },
     ],
   }, WorldRegionStateRow),
+  compendiumResourceBiomes: __table({
+    name: 'compendium_resource_biomes',
+    indexes: [
+    ],
+    constraints: [
+    ],
+  }, CompendiumResourceBiomesRow),
   exposedBreadcrumbs: __table({
     name: 'exposed_breadcrumbs',
     indexes: [
@@ -8334,6 +8466,8 @@ const reducersSchema = __reducers(
   __reducerSchema("import_wind_params_desc", ImportWindParamsDescReducer),
   __reducerSchema("import_world_region_name_state", ImportWorldRegionNameStateReducer),
   __reducerSchema("import_world_region_state", ImportWorldRegionStateReducer),
+  __reducerSchema("infrastructure_batch", InfrastructureBatchReducer),
+  __reducerSchema("infrastructure_refuel", InfrastructureRefuelReducer),
   __reducerSchema("init_region_info", InitRegionInfoReducer),
   __reducerSchema("insert_developer_identity", InsertDeveloperIdentityReducer),
   __reducerSchema("insert_resources_log", InsertResourcesLogReducer),
@@ -8398,6 +8532,8 @@ const reducersSchema = __reducers(
   __reducerSchema("placeable_growth_scheduled", PlaceableGrowthScheduledReducer),
   __reducerSchema("placeable_interact", PlaceableInteractReducer),
   __reducerSchema("placeable_interact_start", PlaceableInteractStartReducer),
+  __reducerSchema("placeable_mass_place", PlaceableMassPlaceReducer),
+  __reducerSchema("placeable_mass_place_start", PlaceableMassPlaceStartReducer),
   __reducerSchema("placeable_place", PlaceablePlaceReducer),
   __reducerSchema("placeable_place_start", PlaceablePlaceStartReducer),
   __reducerSchema("player_action_cancel", PlayerActionCancelReducer),
@@ -8940,6 +9076,8 @@ type __SchemaWithTableAccessorAliases = Omit<typeof tablesSchema.schemaType, "ta
     readonly "enemy_state": Omit<typeof tablesSchema.schemaType.tables["enemyState"], "accessorName"> & { readonly accessorName: "enemy_state" };
     /** @deprecated Use `entityAttackStartEvent` instead. This alias will be removed in the next major version. */
     readonly "entity_attack_start_event": Omit<typeof tablesSchema.schemaType.tables["entityAttackStartEvent"], "accessorName"> & { readonly accessorName: "entity_attack_start_event" };
+    /** @deprecated Use `environmentDamageEvent` instead. This alias will be removed in the next major version. */
+    readonly "environment_damage_event": Omit<typeof tablesSchema.schemaType.tables["environmentDamageEvent"], "accessorName"> & { readonly accessorName: "environment_damage_event" };
     /** @deprecated Use `environmentDebuffDesc` instead. This alias will be removed in the next major version. */
     readonly "environment_debuff_desc": Omit<typeof tablesSchema.schemaType.tables["environmentDebuffDesc"], "accessorName"> & { readonly accessorName: "environment_debuff_desc" };
     /** @deprecated Use `environmentDebuffLoopTimer` instead. This alias will be removed in the next major version. */
@@ -8998,6 +9136,22 @@ type __SchemaWithTableAccessorAliases = Omit<typeof tablesSchema.schemaType, "ta
     readonly "hide_deployable_timer": Omit<typeof tablesSchema.schemaType.tables["hideDeployableTimer"], "accessorName"> & { readonly accessorName: "hide_deployable_timer" };
     /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
     readonly "identity_role": Omit<typeof tablesSchema.schemaType.tables["identityRole"], "accessorName"> & { readonly accessorName: "identity_role" };
+    /** @deprecated Use `infrastructureBatchMetrics` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_batch_metrics": Omit<typeof tablesSchema.schemaType.tables["infrastructureBatchMetrics"], "accessorName"> & { readonly accessorName: "infrastructure_batch_metrics" };
+    /** @deprecated Use `infrastructureBatchTimer` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_batch_timer": Omit<typeof tablesSchema.schemaType.tables["infrastructureBatchTimer"], "accessorName"> & { readonly accessorName: "infrastructure_batch_timer" };
+    /** @deprecated Use `infrastructureCoverage` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_coverage": Omit<typeof tablesSchema.schemaType.tables["infrastructureCoverage"], "accessorName"> & { readonly accessorName: "infrastructure_coverage" };
+    /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_fuel_state": Omit<typeof tablesSchema.schemaType.tables["infrastructureFuelState"], "accessorName"> & { readonly accessorName: "infrastructure_fuel_state" };
+    /** @deprecated Use `infrastructureIndexState` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_index_state": Omit<typeof tablesSchema.schemaType.tables["infrastructureIndexState"], "accessorName"> & { readonly accessorName: "infrastructure_index_state" };
+    /** @deprecated Use `infrastructurePending` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_pending": Omit<typeof tablesSchema.schemaType.tables["infrastructurePending"], "accessorName"> & { readonly accessorName: "infrastructure_pending" };
+    /** @deprecated Use `infrastructureRule` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_rule": Omit<typeof tablesSchema.schemaType.tables["infrastructureRule"], "accessorName"> & { readonly accessorName: "infrastructure_rule" };
+    /** @deprecated Use `infrastructureScanJob` instead. This alias will be removed in the next major version. */
+    readonly "infrastructure_scan_job": Omit<typeof tablesSchema.schemaType.tables["infrastructureScanJob"], "accessorName"> & { readonly accessorName: "infrastructure_scan_job" };
     /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
     readonly "inter_module_message": Omit<typeof tablesSchema.schemaType.tables["interModuleMessage"], "accessorName"> & { readonly accessorName: "inter_module_message" };
     /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */
@@ -9716,6 +9870,8 @@ type __SchemaWithTableAccessorAliases = Omit<typeof tablesSchema.schemaType, "ta
     readonly "world_region_name_state": Omit<typeof tablesSchema.schemaType.tables["worldRegionNameState"], "accessorName"> & { readonly accessorName: "world_region_name_state" };
     /** @deprecated Use `worldRegionState` instead. This alias will be removed in the next major version. */
     readonly "world_region_state": Omit<typeof tablesSchema.schemaType.tables["worldRegionState"], "accessorName"> & { readonly accessorName: "world_region_state" };
+    /** @deprecated Use `compendiumResourceBiomes` instead. This alias will be removed in the next major version. */
+    readonly "compendium_resource_biomes": Omit<typeof tablesSchema.schemaType.tables["compendiumResourceBiomes"], "accessorName"> & { readonly accessorName: "compendium_resource_biomes" };
     /** @deprecated Use `exposedBreadcrumbs` instead. This alias will be removed in the next major version. */
     readonly "exposed_breadcrumbs": Omit<typeof tablesSchema.schemaType.tables["exposedBreadcrumbs"], "accessorName"> & { readonly accessorName: "exposed_breadcrumbs" };
     /** @deprecated Use `prospectingParticipants` instead. This alias will be removed in the next major version. */
@@ -9889,6 +10045,7 @@ const tableAccessorAliases = {
   "enemy_scaling_state": "enemyScalingState",
   "enemy_state": "enemyState",
   "entity_attack_start_event": "entityAttackStartEvent",
+  "environment_damage_event": "environmentDamageEvent",
   "environment_debuff_desc": "environmentDebuffDesc",
   "environment_debuff_loop_timer": "environmentDebuffLoopTimer",
   "equipment_desc": "equipmentDesc",
@@ -9918,6 +10075,14 @@ const tableAccessorAliases = {
   "hexite_exchange_entry_desc": "hexiteExchangeEntryDesc",
   "hide_deployable_timer": "hideDeployableTimer",
   "identity_role": "identityRole",
+  "infrastructure_batch_metrics": "infrastructureBatchMetrics",
+  "infrastructure_batch_timer": "infrastructureBatchTimer",
+  "infrastructure_coverage": "infrastructureCoverage",
+  "infrastructure_fuel_state": "infrastructureFuelState",
+  "infrastructure_index_state": "infrastructureIndexState",
+  "infrastructure_pending": "infrastructurePending",
+  "infrastructure_rule": "infrastructureRule",
+  "infrastructure_scan_job": "infrastructureScanJob",
   "inter_module_message": "interModuleMessage",
   "inter_module_message_counter": "interModuleMessageCounter",
   "inter_module_message_errors": "interModuleMessageErrors",
@@ -10277,6 +10442,7 @@ const tableAccessorAliases = {
   "world_entity_placement_results": "worldEntityPlacementResults",
   "world_region_name_state": "worldRegionNameState",
   "world_region_state": "worldRegionState",
+  "compendium_resource_biomes": "compendiumResourceBiomes",
   "exposed_breadcrumbs": "exposedBreadcrumbs",
   "prospecting_participants": "prospectingParticipants",
 } as const;
@@ -10601,6 +10767,8 @@ export type DbView = __DbViewBase & {
   readonly "enemy_state": __DbViewBase["enemyState"];
   /** @deprecated Use `entityAttackStartEvent` instead. This alias will be removed in the next major version. */
   readonly "entity_attack_start_event": __DbViewBase["entityAttackStartEvent"];
+  /** @deprecated Use `environmentDamageEvent` instead. This alias will be removed in the next major version. */
+  readonly "environment_damage_event": __DbViewBase["environmentDamageEvent"];
   /** @deprecated Use `environmentDebuffDesc` instead. This alias will be removed in the next major version. */
   readonly "environment_debuff_desc": __DbViewBase["environmentDebuffDesc"];
   /** @deprecated Use `environmentDebuffLoopTimer` instead. This alias will be removed in the next major version. */
@@ -10659,6 +10827,22 @@ export type DbView = __DbViewBase & {
   readonly "hide_deployable_timer": __DbViewBase["hideDeployableTimer"];
   /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
   readonly "identity_role": __DbViewBase["identityRole"];
+  /** @deprecated Use `infrastructureBatchMetrics` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_batch_metrics": __DbViewBase["infrastructureBatchMetrics"];
+  /** @deprecated Use `infrastructureBatchTimer` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_batch_timer": __DbViewBase["infrastructureBatchTimer"];
+  /** @deprecated Use `infrastructureCoverage` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_coverage": __DbViewBase["infrastructureCoverage"];
+  /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_fuel_state": __DbViewBase["infrastructureFuelState"];
+  /** @deprecated Use `infrastructureIndexState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_index_state": __DbViewBase["infrastructureIndexState"];
+  /** @deprecated Use `infrastructurePending` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_pending": __DbViewBase["infrastructurePending"];
+  /** @deprecated Use `infrastructureRule` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_rule": __DbViewBase["infrastructureRule"];
+  /** @deprecated Use `infrastructureScanJob` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_scan_job": __DbViewBase["infrastructureScanJob"];
   /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
   readonly "inter_module_message": __DbViewBase["interModuleMessage"];
   /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */
@@ -11377,6 +11561,8 @@ export type DbView = __DbViewBase & {
   readonly "world_region_name_state": __DbViewBase["worldRegionNameState"];
   /** @deprecated Use `worldRegionState` instead. This alias will be removed in the next major version. */
   readonly "world_region_state": __DbViewBase["worldRegionState"];
+  /** @deprecated Use `compendiumResourceBiomes` instead. This alias will be removed in the next major version. */
+  readonly "compendium_resource_biomes": __DbViewBase["compendiumResourceBiomes"];
   /** @deprecated Use `exposedBreadcrumbs` instead. This alias will be removed in the next major version. */
   readonly "exposed_breadcrumbs": __DbViewBase["exposedBreadcrumbs"];
   /** @deprecated Use `prospectingParticipants` instead. This alias will be removed in the next major version. */
@@ -11687,6 +11873,8 @@ export type Tables = __TablesBase & {
   readonly "enemy_state": __TablesBase["enemyState"];
   /** @deprecated Use `entityAttackStartEvent` instead. This alias will be removed in the next major version. */
   readonly "entity_attack_start_event": __TablesBase["entityAttackStartEvent"];
+  /** @deprecated Use `environmentDamageEvent` instead. This alias will be removed in the next major version. */
+  readonly "environment_damage_event": __TablesBase["environmentDamageEvent"];
   /** @deprecated Use `environmentDebuffDesc` instead. This alias will be removed in the next major version. */
   readonly "environment_debuff_desc": __TablesBase["environmentDebuffDesc"];
   /** @deprecated Use `environmentDebuffLoopTimer` instead. This alias will be removed in the next major version. */
@@ -11745,6 +11933,22 @@ export type Tables = __TablesBase & {
   readonly "hide_deployable_timer": __TablesBase["hideDeployableTimer"];
   /** @deprecated Use `identityRole` instead. This alias will be removed in the next major version. */
   readonly "identity_role": __TablesBase["identityRole"];
+  /** @deprecated Use `infrastructureBatchMetrics` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_batch_metrics": __TablesBase["infrastructureBatchMetrics"];
+  /** @deprecated Use `infrastructureBatchTimer` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_batch_timer": __TablesBase["infrastructureBatchTimer"];
+  /** @deprecated Use `infrastructureCoverage` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_coverage": __TablesBase["infrastructureCoverage"];
+  /** @deprecated Use `infrastructureFuelState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_fuel_state": __TablesBase["infrastructureFuelState"];
+  /** @deprecated Use `infrastructureIndexState` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_index_state": __TablesBase["infrastructureIndexState"];
+  /** @deprecated Use `infrastructurePending` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_pending": __TablesBase["infrastructurePending"];
+  /** @deprecated Use `infrastructureRule` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_rule": __TablesBase["infrastructureRule"];
+  /** @deprecated Use `infrastructureScanJob` instead. This alias will be removed in the next major version. */
+  readonly "infrastructure_scan_job": __TablesBase["infrastructureScanJob"];
   /** @deprecated Use `interModuleMessage` instead. This alias will be removed in the next major version. */
   readonly "inter_module_message": __TablesBase["interModuleMessage"];
   /** @deprecated Use `interModuleMessageCounter` instead. This alias will be removed in the next major version. */
@@ -12463,6 +12667,8 @@ export type Tables = __TablesBase & {
   readonly "world_region_name_state": __TablesBase["worldRegionNameState"];
   /** @deprecated Use `worldRegionState` instead. This alias will be removed in the next major version. */
   readonly "world_region_state": __TablesBase["worldRegionState"];
+  /** @deprecated Use `compendiumResourceBiomes` instead. This alias will be removed in the next major version. */
+  readonly "compendium_resource_biomes": __TablesBase["compendiumResourceBiomes"];
   /** @deprecated Use `exposedBreadcrumbs` instead. This alias will be removed in the next major version. */
   readonly "exposed_breadcrumbs": __TablesBase["exposedBreadcrumbs"];
   /** @deprecated Use `prospectingParticipants` instead. This alias will be removed in the next major version. */
