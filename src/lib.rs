@@ -463,6 +463,7 @@ pub mod extract_outcome_state_table;
 pub mod extract_outcome_state_type;
 pub mod extract_outcome_state_v_1_table;
 pub mod extract_outcome_state_v_2_type;
+pub mod extraction_buff_requirement_type;
 pub mod extraction_recipe_desc_table;
 pub mod extraction_recipe_desc_type;
 pub mod extraction_spawned_placeable_type;
@@ -678,6 +679,9 @@ pub mod import_weapon_type_desc_reducer;
 pub mod import_wind_params_desc_reducer;
 pub mod import_world_region_name_state_reducer;
 pub mod import_world_region_state_reducer;
+pub mod infrastructure_fuel_state_table;
+pub mod infrastructure_fuel_state_type;
+pub mod infrastructure_fuel_type;
 pub mod input_item_stack_type;
 pub mod insert_developer_identity_reducer;
 pub mod inter_module_message_counter_table;
@@ -2168,6 +2172,7 @@ pub use extract_outcome_state_table::*;
 pub use extract_outcome_state_type::ExtractOutcomeState;
 pub use extract_outcome_state_v_1_table::*;
 pub use extract_outcome_state_v_2_type::ExtractOutcomeStateV2;
+pub use extraction_buff_requirement_type::ExtractionBuffRequirement;
 pub use extraction_recipe_desc_table::*;
 pub use extraction_recipe_desc_type::ExtractionRecipeDesc;
 pub use extraction_spawned_placeable_type::ExtractionSpawnedPlaceable;
@@ -2824,6 +2829,9 @@ pub use import_world_region_state_reducer::{
     import_world_region_state, set_flags_for_import_world_region_state,
     ImportWorldRegionStateCallbackId,
 };
+pub use infrastructure_fuel_state_table::*;
+pub use infrastructure_fuel_state_type::InfrastructureFuelState;
+pub use infrastructure_fuel_type::InfrastructureFuel;
 pub use input_item_stack_type::InputItemStack;
 pub use insert_developer_identity_reducer::{
     insert_developer_identity, set_flags_for_insert_developer_identity,
@@ -6418,6 +6426,7 @@ pub struct DbUpdate {
     herd_state: __sdk::TableUpdate<HerdState>,
     hexite_exchange_entry_desc: __sdk::TableUpdate<HexiteExchangeEntryDesc>,
     identity_role: __sdk::TableUpdate<IdentityRole>,
+    infrastructure_fuel_state: __sdk::TableUpdate<InfrastructureFuelState>,
     inter_module_message: __sdk::TableUpdate<InterModuleMessage>,
     inter_module_message_counter: __sdk::TableUpdate<InterModuleMessageCounter>,
     inter_module_message_errors: __sdk::TableUpdate<InterModuleMessageErrors>,
@@ -6898,6 +6907,7 @@ impl TryFrom<__ws::DatabaseUpdate<__ws::BsatnFormat>> for DbUpdate {
     "herd_state" => db_update.herd_state.append(herd_state_table::parse_table_update(table_update)?),
     "hexite_exchange_entry_desc" => db_update.hexite_exchange_entry_desc.append(hexite_exchange_entry_desc_table::parse_table_update(table_update)?),
     "identity_role" => db_update.identity_role.append(identity_role_table::parse_table_update(table_update)?),
+    "infrastructure_fuel_state" => db_update.infrastructure_fuel_state.append(infrastructure_fuel_state_table::parse_table_update(table_update)?),
     "inter_module_message" => db_update.inter_module_message.append(inter_module_message_table::parse_table_update(table_update)?),
     "inter_module_message_counter" => db_update.inter_module_message_counter.append(inter_module_message_counter_table::parse_table_update(table_update)?),
     "inter_module_message_errors" => db_update.inter_module_message_errors.append(inter_module_message_errors_table::parse_table_update(table_update)?),
@@ -7929,6 +7939,12 @@ impl __sdk::DbUpdate for DbUpdate {
         diff.identity_role = cache
             .apply_diff_to_table::<IdentityRole>("identity_role", &self.identity_role)
             .with_updates_by_pk(|row| &row.identity);
+        diff.infrastructure_fuel_state = cache
+            .apply_diff_to_table::<InfrastructureFuelState>(
+                "infrastructure_fuel_state",
+                &self.infrastructure_fuel_state,
+            )
+            .with_updates_by_pk(|row| &row.entity_id);
         diff.inter_module_message = cache
             .apply_diff_to_table::<InterModuleMessage>(
                 "inter_module_message",
@@ -9710,6 +9726,7 @@ pub struct AppliedDiff<'r> {
     herd_state: __sdk::TableAppliedDiff<'r, HerdState>,
     hexite_exchange_entry_desc: __sdk::TableAppliedDiff<'r, HexiteExchangeEntryDesc>,
     identity_role: __sdk::TableAppliedDiff<'r, IdentityRole>,
+    infrastructure_fuel_state: __sdk::TableAppliedDiff<'r, InfrastructureFuelState>,
     inter_module_message: __sdk::TableAppliedDiff<'r, InterModuleMessage>,
     inter_module_message_counter: __sdk::TableAppliedDiff<'r, InterModuleMessageCounter>,
     inter_module_message_errors: __sdk::TableAppliedDiff<'r, InterModuleMessageErrors>,
@@ -10742,6 +10759,11 @@ impl<'r> __sdk::AppliedDiff<'r> for AppliedDiff<'r> {
         callbacks.invoke_table_row_callbacks::<IdentityRole>(
             "identity_role",
             &self.identity_role,
+            event,
+        );
+        callbacks.invoke_table_row_callbacks::<InfrastructureFuelState>(
+            "infrastructure_fuel_state",
+            &self.infrastructure_fuel_state,
             event,
         );
         callbacks.invoke_table_row_callbacks::<InterModuleMessage>(
@@ -13160,6 +13182,7 @@ impl __sdk::SpacetimeModule for RemoteModule {
         herd_state_table::register_table(client_cache);
         hexite_exchange_entry_desc_table::register_table(client_cache);
         identity_role_table::register_table(client_cache);
+        infrastructure_fuel_state_table::register_table(client_cache);
         inter_module_message_table::register_table(client_cache);
         inter_module_message_counter_table::register_table(client_cache);
         inter_module_message_errors_table::register_table(client_cache);
