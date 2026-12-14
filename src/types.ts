@@ -10,7 +10,7 @@ import {
   type Infer as __Infer,
 } from "spacetimedb";
 
-export const AbilityCustomDesc = __t.object("AbilityCustomDesc", {
+export const AbilityCustomDesc = /*#__PURE__*/ __t.object("AbilityCustomDesc", {
   id: __t.i32(),
   abilityName: __t.string(),
   staminaCost: __t.i32(),
@@ -48,7 +48,7 @@ export const AbilityCustomDesc = __t.object("AbilityCustomDesc", {
 });
 export type AbilityCustomDesc = __Infer<typeof AbilityCustomDesc>;
 
-export const AbilityState = __t.object("AbilityState", {
+export const AbilityState = /*#__PURE__*/ __t.object("AbilityState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   get ability() {
@@ -61,7 +61,7 @@ export const AbilityState = __t.object("AbilityState", {
 export type AbilityState = __Infer<typeof AbilityState>;
 
 // The tagged union or sum type for the algebraic type `AbilityType`.
-export const AbilityType = __t.enum("AbilityType", {
+export const AbilityType = /*#__PURE__*/ __t.enum("AbilityType", {
   Unsupported: __t.u128(),
   Eat: __t.i32(),
   CombatAction: __t.i32(),
@@ -79,7 +79,7 @@ export const AbilityType = __t.enum("AbilityType", {
 export type AbilityType = __Infer<typeof AbilityType>;
 
 // The tagged union or sum type for the algebraic type `AbilityTypeEnum`.
-export const AbilityTypeEnum = __t.enum("AbilityTypeEnum", {
+export const AbilityTypeEnum = /*#__PURE__*/ __t.enum("AbilityTypeEnum", {
   Unsupported: __t.unit(),
   Eat: __t.unit(),
   CombatAction: __t.unit(),
@@ -97,7 +97,7 @@ export const AbilityTypeEnum = __t.enum("AbilityTypeEnum", {
 });
 export type AbilityTypeEnum = __Infer<typeof AbilityTypeEnum>;
 
-export const AbilityUnlockDesc = __t.object("AbilityUnlockDesc", {
+export const AbilityUnlockDesc = /*#__PURE__*/ __t.object("AbilityUnlockDesc", {
   id: __t.i32(),
   abilityTypeEnumId: __t.i32(),
   get abilityData() {
@@ -113,7 +113,7 @@ export const AbilityUnlockDesc = __t.object("AbilityUnlockDesc", {
 });
 export type AbilityUnlockDesc = __Infer<typeof AbilityUnlockDesc>;
 
-export const AchievementDesc = __t.object("AchievementDesc", {
+export const AchievementDesc = /*#__PURE__*/ __t.object("AchievementDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -131,7 +131,7 @@ export const AchievementDesc = __t.object("AchievementDesc", {
 });
 export type AchievementDesc = __Infer<typeof AchievementDesc>;
 
-export const ActionBarState = __t.object("ActionBarState", {
+export const ActionBarState = /*#__PURE__*/ __t.object("ActionBarState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   actionBarIndex: __t.u8(),
@@ -140,14 +140,14 @@ export const ActionBarState = __t.object("ActionBarState", {
 });
 export type ActionBarState = __Infer<typeof ActionBarState>;
 
-export const ActionCooldown = __t.object("ActionCooldown", {
+export const ActionCooldown = /*#__PURE__*/ __t.object("ActionCooldown", {
   timestamp: __t.u64(),
   cooldown: __t.f32(),
 });
 export type ActionCooldown = __Infer<typeof ActionCooldown>;
 
 // The tagged union or sum type for the algebraic type `ActionLogData`.
-export const ActionLogData = __t.enum("ActionLogData", {
+export const ActionLogData = /*#__PURE__*/ __t.enum("ActionLogData", {
   get Reserved() {
     return ActionLogDataSpaceAllocator;
   },
@@ -160,7 +160,7 @@ export const ActionLogData = __t.enum("ActionLogData", {
 });
 export type ActionLogData = __Infer<typeof ActionLogData>;
 
-export const ActionLogDataSpaceAllocator = __t.object("ActionLogDataSpaceAllocator", {
+export const ActionLogDataSpaceAllocator = /*#__PURE__*/ __t.object("ActionLogDataSpaceAllocator", {
   get item1() {
     return ItemStack;
   },
@@ -172,7 +172,7 @@ export const ActionLogDataSpaceAllocator = __t.object("ActionLogDataSpaceAllocat
 });
 export type ActionLogDataSpaceAllocator = __Infer<typeof ActionLogDataSpaceAllocator>;
 
-export const ActionLogState = __t.object("ActionLogState", {
+export const ActionLogState = /*#__PURE__*/ __t.object("ActionLogState", {
   id: __t.u64(),
   objectEntityId: __t.u64(),
   subjectEntityId: __t.u64(),
@@ -189,12 +189,12 @@ export const ActionLogState = __t.object("ActionLogState", {
 export type ActionLogState = __Infer<typeof ActionLogState>;
 
 // The tagged union or sum type for the algebraic type `ActionLogSubjectType`.
-export const ActionLogSubjectType = __t.enum("ActionLogSubjectType", {
+export const ActionLogSubjectType = /*#__PURE__*/ __t.enum("ActionLogSubjectType", {
   Player: __t.unit(),
 });
 export type ActionLogSubjectType = __Infer<typeof ActionLogSubjectType>;
 
-export const ActionState = __t.object("ActionState", {
+export const ActionState = /*#__PURE__*/ __t.object("ActionState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   actionId: __t.i32(),
@@ -204,7 +204,7 @@ export const ActionState = __t.object("ActionState", {
 });
 export type ActionState = __Infer<typeof ActionState>;
 
-export const ActiveBuff = __t.object("ActiveBuff", {
+export const ActiveBuff = /*#__PURE__*/ __t.object("ActiveBuff", {
   buffId: __t.i32(),
   get buffStartTimestamp() {
     return OnlineTimestamp;
@@ -214,7 +214,7 @@ export const ActiveBuff = __t.object("ActiveBuff", {
 });
 export type ActiveBuff = __Infer<typeof ActiveBuff>;
 
-export const ActiveBuffState = __t.object("ActiveBuffState", {
+export const ActiveBuffState = /*#__PURE__*/ __t.object("ActiveBuffState", {
   entityId: __t.u64(),
   get activeBuffs() {
     return __t.array(ActiveBuff);
@@ -222,19 +222,19 @@ export const ActiveBuffState = __t.object("ActiveBuffState", {
 });
 export type ActiveBuffState = __Infer<typeof ActiveBuffState>;
 
-export const ActiveConnectionState = __t.object("ActiveConnectionState", {
+export const ActiveConnectionState = /*#__PURE__*/ __t.object("ActiveConnectionState", {
   entityId: __t.u64(),
   connectionId: __t.connectionId(),
 });
 export type ActiveConnectionState = __Infer<typeof ActiveConnectionState>;
 
-export const ActiveEnvironmentBuffState = __t.object("ActiveEnvironmentBuffState", {
+export const ActiveEnvironmentBuffState = /*#__PURE__*/ __t.object("ActiveEnvironmentBuffState", {
   entityId: __t.u64(),
   buffId: __t.i32(),
 });
 export type ActiveEnvironmentBuffState = __Infer<typeof ActiveEnvironmentBuffState>;
 
-export const AdminBroadcast = __t.object("AdminBroadcast", {
+export const AdminBroadcast = /*#__PURE__*/ __t.object("AdminBroadcast", {
   version: __t.i32(),
   title: __t.string(),
   message: __t.string(),
@@ -243,21 +243,21 @@ export const AdminBroadcast = __t.object("AdminBroadcast", {
 });
 export type AdminBroadcast = __Infer<typeof AdminBroadcast>;
 
-export const AdminBroadcastMessageMsg = __t.object("AdminBroadcastMessageMsg", {
+export const AdminBroadcastMessageMsg = /*#__PURE__*/ __t.object("AdminBroadcastMessageMsg", {
   title: __t.string(),
   message: __t.string(),
   signOut: __t.bool(),
 });
 export type AdminBroadcastMessageMsg = __Infer<typeof AdminBroadcastMessageMsg>;
 
-export const AdminClearResourceTimer = __t.object("AdminClearResourceTimer", {
+export const AdminClearResourceTimer = /*#__PURE__*/ __t.object("AdminClearResourceTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   chunkIndex: __t.u64(),
 });
 export type AdminClearResourceTimer = __Infer<typeof AdminClearResourceTimer>;
 
-export const AdminRestorePlayerStateTimer = __t.object("AdminRestorePlayerStateTimer", {
+export const AdminRestorePlayerStateTimer = /*#__PURE__*/ __t.object("AdminRestorePlayerStateTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   username: __t.string(),
@@ -271,7 +271,7 @@ export const AdminRestorePlayerStateTimer = __t.object("AdminRestorePlayerStateT
 });
 export type AdminRestorePlayerStateTimer = __Infer<typeof AdminRestorePlayerStateTimer>;
 
-export const AiDebugState = __t.object("AiDebugState", {
+export const AiDebugState = /*#__PURE__*/ __t.object("AiDebugState", {
   entityId: __t.u64(),
   targetEntityId: __t.u64(),
   get currentDestination() {
@@ -287,7 +287,7 @@ export const AiDebugState = __t.object("AiDebugState", {
 });
 export type AiDebugState = __Infer<typeof AiDebugState>;
 
-export const AlertDesc = __t.object("AlertDesc", {
+export const AlertDesc = /*#__PURE__*/ __t.object("AlertDesc", {
   alertType: __t.i32(),
   showTimer: __t.bool(),
   duration: __t.f32(),
@@ -296,7 +296,7 @@ export const AlertDesc = __t.object("AlertDesc", {
 });
 export type AlertDesc = __Infer<typeof AlertDesc>;
 
-export const AlertState = __t.object("AlertState", {
+export const AlertState = /*#__PURE__*/ __t.object("AlertState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   targetEntityId: __t.u64(),
@@ -308,7 +308,7 @@ export const AlertState = __t.object("AlertState", {
 export type AlertState = __Infer<typeof AlertState>;
 
 // The tagged union or sum type for the algebraic type `AlertType`.
-export const AlertType = __t.enum("AlertType", {
+export const AlertType = /*#__PURE__*/ __t.enum("AlertType", {
   None: __t.unit(),
   EvictionWarning: __t.unit(),
   EvictionStatement: __t.unit(),
@@ -324,13 +324,13 @@ export const AlertType = __t.enum("AlertType", {
 });
 export type AlertType = __Infer<typeof AlertType>;
 
-export const AttachedHerdsState = __t.object("AttachedHerdsState", {
+export const AttachedHerdsState = /*#__PURE__*/ __t.object("AttachedHerdsState", {
   entityId: __t.u64(),
   herdsEntityIds: __t.array(__t.u64()),
 });
 export type AttachedHerdsState = __Infer<typeof AttachedHerdsState>;
 
-export const AttackEvent = __t.object("AttackEvent", {
+export const AttackEvent = /*#__PURE__*/ __t.object("AttackEvent", {
   attackerEntityId: __t.u64(),
   defenderEntityId: __t.u64(),
   combatActionId: __t.i32(),
@@ -340,14 +340,14 @@ export const AttackEvent = __t.object("AttackEvent", {
 });
 export type AttackEvent = __Infer<typeof AttackEvent>;
 
-export const AttackImpactEvent = __t.object("AttackImpactEvent", {
+export const AttackImpactEvent = /*#__PURE__*/ __t.object("AttackImpactEvent", {
   get timer() {
     return AttackImpactTimerMigrated;
   },
 });
 export type AttackImpactEvent = __Infer<typeof AttackImpactEvent>;
 
-export const AttackImpactTimer = __t.object("AttackImpactTimer", {
+export const AttackImpactTimer = /*#__PURE__*/ __t.object("AttackImpactTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   attackerEntityId: __t.u64(),
@@ -362,7 +362,7 @@ export const AttackImpactTimer = __t.object("AttackImpactTimer", {
 });
 export type AttackImpactTimer = __Infer<typeof AttackImpactTimer>;
 
-export const AttackImpactTimerMigrated = __t.object("AttackImpactTimerMigrated", {
+export const AttackImpactTimerMigrated = /*#__PURE__*/ __t.object("AttackImpactTimerMigrated", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   attackerEntityId: __t.u64(),
@@ -378,7 +378,7 @@ export const AttackImpactTimerMigrated = __t.object("AttackImpactTimerMigrated",
 });
 export type AttackImpactTimerMigrated = __Infer<typeof AttackImpactTimerMigrated>;
 
-export const AttackOutcomeState = __t.object("AttackOutcomeState", {
+export const AttackOutcomeState = /*#__PURE__*/ __t.object("AttackOutcomeState", {
   entityId: __t.u64(),
   lastAttackedTimestamp: __t.u64(),
   damage: __t.i32(),
@@ -387,7 +387,7 @@ export const AttackOutcomeState = __t.object("AttackOutcomeState", {
 });
 export type AttackOutcomeState = __Infer<typeof AttackOutcomeState>;
 
-export const AttackTimer = __t.object("AttackTimer", {
+export const AttackTimer = /*#__PURE__*/ __t.object("AttackTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   attackerEntityId: __t.u64(),
@@ -402,7 +402,7 @@ export const AttackTimer = __t.object("AttackTimer", {
 });
 export type AttackTimer = __Infer<typeof AttackTimer>;
 
-export const AuctionListingState = __t.object("AuctionListingState", {
+export const AuctionListingState = /*#__PURE__*/ __t.object("AuctionListingState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -415,19 +415,19 @@ export const AuctionListingState = __t.object("AuctionListingState", {
 });
 export type AuctionListingState = __Infer<typeof AuctionListingState>;
 
-export const AutoClaimState = __t.object("AutoClaimState", {
+export const AutoClaimState = /*#__PURE__*/ __t.object("AutoClaimState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
 });
 export type AutoClaimState = __Infer<typeof AutoClaimState>;
 
-export const AutoLogoutLoopTimer = __t.object("AutoLogoutLoopTimer", {
+export const AutoLogoutLoopTimer = /*#__PURE__*/ __t.object("AutoLogoutLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type AutoLogoutLoopTimer = __Infer<typeof AutoLogoutLoopTimer>;
 
-export const BankState = __t.object("BankState", {
+export const BankState = /*#__PURE__*/ __t.object("BankState", {
   buildingEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   get coordinates() {
@@ -437,12 +437,12 @@ export const BankState = __t.object("BankState", {
 export type BankState = __Infer<typeof BankState>;
 
 // The tagged union or sum type for the algebraic type `BarterStallInventoryChangeReason`.
-export const BarterStallInventoryChangeReason = __t.enum("BarterStallInventoryChangeReason", {
+export const BarterStallInventoryChangeReason = /*#__PURE__*/ __t.enum("BarterStallInventoryChangeReason", {
   Sale: __t.unit(),
 });
 export type BarterStallInventoryChangeReason = __Infer<typeof BarterStallInventoryChangeReason>;
 
-export const BarterStallInventoryEvent = __t.object("BarterStallInventoryEvent", {
+export const BarterStallInventoryEvent = /*#__PURE__*/ __t.object("BarterStallInventoryEvent", {
   shopEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   actorEntityId: __t.u64(),
@@ -463,20 +463,20 @@ export const BarterStallInventoryEvent = __t.object("BarterStallInventoryEvent",
 });
 export type BarterStallInventoryEvent = __Infer<typeof BarterStallInventoryEvent>;
 
-export const BarterStallSetMarketModeEnabledRequest = __t.object("BarterStallSetMarketModeEnabledRequest", {
+export const BarterStallSetMarketModeEnabledRequest = /*#__PURE__*/ __t.object("BarterStallSetMarketModeEnabledRequest", {
   shopEntityId: __t.u64(),
   enabled: __t.bool(),
 });
 export type BarterStallSetMarketModeEnabledRequest = __Infer<typeof BarterStallSetMarketModeEnabledRequest>;
 
-export const BarterStallState = __t.object("BarterStallState", {
+export const BarterStallState = /*#__PURE__*/ __t.object("BarterStallState", {
   entityId: __t.u64(),
   marketModeEnabled: __t.bool(),
 });
 export type BarterStallState = __Infer<typeof BarterStallState>;
 
 // The tagged union or sum type for the algebraic type `Biome`.
-export const Biome = __t.enum("Biome", {
+export const Biome = /*#__PURE__*/ __t.enum("Biome", {
   Dev: __t.unit(),
   CalmForest: __t.unit(),
   PineWoods: __t.unit(),
@@ -499,7 +499,7 @@ export const Biome = __t.enum("Biome", {
 });
 export type Biome = __Infer<typeof Biome>;
 
-export const BiomeDesc = __t.object("BiomeDesc", {
+export const BiomeDesc = /*#__PURE__*/ __t.object("BiomeDesc", {
   biomeType: __t.u8(),
   name: __t.string(),
   description: __t.string(),
@@ -509,13 +509,13 @@ export const BiomeDesc = __t.object("BiomeDesc", {
 });
 export type BiomeDesc = __Infer<typeof BiomeDesc>;
 
-export const BlockedIdentity = __t.object("BlockedIdentity", {
+export const BlockedIdentity = /*#__PURE__*/ __t.object("BlockedIdentity", {
   identity: __t.identity(),
 });
 export type BlockedIdentity = __Infer<typeof BlockedIdentity>;
 
 // The tagged union or sum type for the algebraic type `BlockedIdentityOp`.
-export const BlockedIdentityOp = __t.enum("BlockedIdentityOp", {
+export const BlockedIdentityOp = /*#__PURE__*/ __t.enum("BlockedIdentityOp", {
   get Insert() {
     return BlockedIdentity;
   },
@@ -526,7 +526,7 @@ export const BlockedIdentityOp = __t.enum("BlockedIdentityOp", {
 export type BlockedIdentityOp = __Infer<typeof BlockedIdentityOp>;
 
 // The tagged union or sum type for the algebraic type `BuffCategory`.
-export const BuffCategory = __t.enum("BuffCategory", {
+export const BuffCategory = /*#__PURE__*/ __t.enum("BuffCategory", {
   None: __t.unit(),
   Generic: __t.unit(),
   Rested: __t.unit(),
@@ -545,7 +545,7 @@ export const BuffCategory = __t.enum("BuffCategory", {
 });
 export type BuffCategory = __Infer<typeof BuffCategory>;
 
-export const BuffDesc = __t.object("BuffDesc", {
+export const BuffDesc = /*#__PURE__*/ __t.object("BuffDesc", {
   id: __t.i32(),
   buffTypeId: __t.i32(),
   description: __t.string(),
@@ -565,20 +565,20 @@ export const BuffDesc = __t.object("BuffDesc", {
 });
 export type BuffDesc = __Infer<typeof BuffDesc>;
 
-export const BuffEffect = __t.object("BuffEffect", {
+export const BuffEffect = /*#__PURE__*/ __t.object("BuffEffect", {
   buffId: __t.i32(),
   duration: __t.option(__t.i32()),
 });
 export type BuffEffect = __Infer<typeof BuffEffect>;
 
-export const BuffTypeDesc = __t.object("BuffTypeDesc", {
+export const BuffTypeDesc = /*#__PURE__*/ __t.object("BuffTypeDesc", {
   id: __t.i32(),
   name: __t.string(),
   category: __t.i32(),
 });
 export type BuffTypeDesc = __Infer<typeof BuffTypeDesc>;
 
-export const BuildingBuffActivateEvent = __t.object("BuildingBuffActivateEvent", {
+export const BuildingBuffActivateEvent = /*#__PURE__*/ __t.object("BuildingBuffActivateEvent", {
   actorEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
   empireEntityId: __t.u64(),
@@ -586,7 +586,7 @@ export const BuildingBuffActivateEvent = __t.object("BuildingBuffActivateEvent",
 });
 export type BuildingBuffActivateEvent = __Infer<typeof BuildingBuffActivateEvent>;
 
-export const BuildingBuffDesc = __t.object("BuildingBuffDesc", {
+export const BuildingBuffDesc = /*#__PURE__*/ __t.object("BuildingBuffDesc", {
   id: __t.i32(),
   buildingId: __t.i32(),
   empireCurrencyCost: __t.i32(),
@@ -597,7 +597,7 @@ export const BuildingBuffDesc = __t.object("BuildingBuffDesc", {
 export type BuildingBuffDesc = __Infer<typeof BuildingBuffDesc>;
 
 // The tagged union or sum type for the algebraic type `BuildingCategory`.
-export const BuildingCategory = __t.enum("BuildingCategory", {
+export const BuildingCategory = /*#__PURE__*/ __t.enum("BuildingCategory", {
   Storage: __t.unit(),
   Crafting: __t.unit(),
   Residential: __t.unit(),
@@ -629,7 +629,7 @@ export const BuildingCategory = __t.enum("BuildingCategory", {
 });
 export type BuildingCategory = __Infer<typeof BuildingCategory>;
 
-export const BuildingClaimDesc = __t.object("BuildingClaimDesc", {
+export const BuildingClaimDesc = /*#__PURE__*/ __t.object("BuildingClaimDesc", {
   buildingId: __t.i32(),
   get claimType() {
     return ClaimType;
@@ -639,13 +639,13 @@ export const BuildingClaimDesc = __t.object("BuildingClaimDesc", {
 });
 export type BuildingClaimDesc = __Infer<typeof BuildingClaimDesc>;
 
-export const BuildingDecayLoopTimer = __t.object("BuildingDecayLoopTimer", {
+export const BuildingDecayLoopTimer = /*#__PURE__*/ __t.object("BuildingDecayLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type BuildingDecayLoopTimer = __Infer<typeof BuildingDecayLoopTimer>;
 
-export const BuildingDeconstructStartEvent = __t.object("BuildingDeconstructStartEvent", {
+export const BuildingDeconstructStartEvent = /*#__PURE__*/ __t.object("BuildingDeconstructStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerBuildingDeconstructRequest;
@@ -653,7 +653,7 @@ export const BuildingDeconstructStartEvent = __t.object("BuildingDeconstructStar
 });
 export type BuildingDeconstructStartEvent = __Infer<typeof BuildingDeconstructStartEvent>;
 
-export const BuildingDesc = __t.object("BuildingDesc", {
+export const BuildingDesc = /*#__PURE__*/ __t.object("BuildingDesc", {
   id: __t.i32(),
   get functions() {
     return __t.array(BuildingFunction);
@@ -696,14 +696,14 @@ export const BuildingDesc = __t.object("BuildingDesc", {
 });
 export type BuildingDesc = __Infer<typeof BuildingDesc>;
 
-export const BuildingDespawnTimer = __t.object("BuildingDespawnTimer", {
+export const BuildingDespawnTimer = /*#__PURE__*/ __t.object("BuildingDespawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
 });
 export type BuildingDespawnTimer = __Infer<typeof BuildingDespawnTimer>;
 
-export const BuildingFunction = __t.object("BuildingFunction", {
+export const BuildingFunction = /*#__PURE__*/ __t.object("BuildingFunction", {
   functionType: __t.i32(),
   level: __t.i32(),
   craftingSlots: __t.i32(),
@@ -722,14 +722,14 @@ export const BuildingFunction = __t.object("BuildingFunction", {
 });
 export type BuildingFunction = __Infer<typeof BuildingFunction>;
 
-export const BuildingFunctionTypeMappingDesc = __t.object("BuildingFunctionTypeMappingDesc", {
+export const BuildingFunctionTypeMappingDesc = /*#__PURE__*/ __t.object("BuildingFunctionTypeMappingDesc", {
   typeId: __t.i32(),
   descIds: __t.array(__t.i32()),
 });
 export type BuildingFunctionTypeMappingDesc = __Infer<typeof BuildingFunctionTypeMappingDesc>;
 
 // The tagged union or sum type for the algebraic type `BuildingInteractionLevel`.
-export const BuildingInteractionLevel = __t.enum("BuildingInteractionLevel", {
+export const BuildingInteractionLevel = /*#__PURE__*/ __t.enum("BuildingInteractionLevel", {
   None: __t.unit(),
   Claim: __t.unit(),
   Empire: __t.unit(),
@@ -737,7 +737,7 @@ export const BuildingInteractionLevel = __t.enum("BuildingInteractionLevel", {
 });
 export type BuildingInteractionLevel = __Infer<typeof BuildingInteractionLevel>;
 
-export const BuildingMapIconDesc = __t.object("BuildingMapIconDesc", {
+export const BuildingMapIconDesc = /*#__PURE__*/ __t.object("BuildingMapIconDesc", {
   buildingId: __t.i32(),
   iconAddress: __t.string(),
   title: __t.string(),
@@ -745,14 +745,14 @@ export const BuildingMapIconDesc = __t.object("BuildingMapIconDesc", {
 });
 export type BuildingMapIconDesc = __Infer<typeof BuildingMapIconDesc>;
 
-export const BuildingNicknameState = __t.object("BuildingNicknameState", {
+export const BuildingNicknameState = /*#__PURE__*/ __t.object("BuildingNicknameState", {
   entityId: __t.u64(),
   nickname: __t.string(),
 });
 export type BuildingNicknameState = __Infer<typeof BuildingNicknameState>;
 
 // The tagged union or sum type for the algebraic type `BuildingNicknameStateOp`.
-export const BuildingNicknameStateOp = __t.enum("BuildingNicknameStateOp", {
+export const BuildingNicknameStateOp = /*#__PURE__*/ __t.enum("BuildingNicknameStateOp", {
   get Insert() {
     return BuildingNicknameState;
   },
@@ -762,7 +762,7 @@ export const BuildingNicknameStateOp = __t.enum("BuildingNicknameStateOp", {
 });
 export type BuildingNicknameStateOp = __Infer<typeof BuildingNicknameStateOp>;
 
-export const BuildingPlacement = __t.object("BuildingPlacement", {
+export const BuildingPlacement = /*#__PURE__*/ __t.object("BuildingPlacement", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -770,7 +770,7 @@ export const BuildingPlacement = __t.object("BuildingPlacement", {
 });
 export type BuildingPlacement = __Infer<typeof BuildingPlacement>;
 
-export const BuildingPortalDesc = __t.object("BuildingPortalDesc", {
+export const BuildingPortalDesc = /*#__PURE__*/ __t.object("BuildingPortalDesc", {
   id: __t.i32(),
   name: __t.string(),
   buildingId: __t.i32(),
@@ -781,7 +781,7 @@ export const BuildingPortalDesc = __t.object("BuildingPortalDesc", {
 });
 export type BuildingPortalDesc = __Infer<typeof BuildingPortalDesc>;
 
-export const BuildingRepairStartEvent = __t.object("BuildingRepairStartEvent", {
+export const BuildingRepairStartEvent = /*#__PURE__*/ __t.object("BuildingRepairStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerBuildingRepairRequest;
@@ -789,25 +789,25 @@ export const BuildingRepairStartEvent = __t.object("BuildingRepairStartEvent", {
 });
 export type BuildingRepairStartEvent = __Infer<typeof BuildingRepairStartEvent>;
 
-export const BuildingRepairsDesc = __t.object("BuildingRepairsDesc", {
+export const BuildingRepairsDesc = /*#__PURE__*/ __t.object("BuildingRepairsDesc", {
   cargoId: __t.i32(),
   repairValue: __t.i32(),
 });
 export type BuildingRepairsDesc = __Infer<typeof BuildingRepairsDesc>;
 
-export const BuildingRequirement = __t.object("BuildingRequirement", {
+export const BuildingRequirement = /*#__PURE__*/ __t.object("BuildingRequirement", {
   buildingType: __t.i32(),
   tier: __t.i32(),
 });
 export type BuildingRequirement = __Infer<typeof BuildingRequirement>;
 
-export const BuildingSetSignTextRequest = __t.object("BuildingSetSignTextRequest", {
+export const BuildingSetSignTextRequest = /*#__PURE__*/ __t.object("BuildingSetSignTextRequest", {
   buildingEntityId: __t.u64(),
   text: __t.string(),
 });
 export type BuildingSetSignTextRequest = __Infer<typeof BuildingSetSignTextRequest>;
 
-export const BuildingSpawnDesc = __t.object("BuildingSpawnDesc", {
+export const BuildingSpawnDesc = /*#__PURE__*/ __t.object("BuildingSpawnDesc", {
   id: __t.i32(),
   buildingId: __t.i32(),
   x: __t.i32(),
@@ -828,7 +828,7 @@ export const BuildingSpawnDesc = __t.object("BuildingSpawnDesc", {
 });
 export type BuildingSpawnDesc = __Infer<typeof BuildingSpawnDesc>;
 
-export const BuildingSpawnInfo = __t.object("BuildingSpawnInfo", {
+export const BuildingSpawnInfo = /*#__PURE__*/ __t.object("BuildingSpawnInfo", {
   constructionRecipeId: __t.option(__t.i32()),
   buildingDescriptionId: __t.i32(),
   biomes: __t.array(__t.i32()),
@@ -836,7 +836,7 @@ export const BuildingSpawnInfo = __t.object("BuildingSpawnInfo", {
 export type BuildingSpawnInfo = __Infer<typeof BuildingSpawnInfo>;
 
 // The tagged union or sum type for the algebraic type `BuildingSpawnType`.
-export const BuildingSpawnType = __t.enum("BuildingSpawnType", {
+export const BuildingSpawnType = /*#__PURE__*/ __t.enum("BuildingSpawnType", {
   TravelerCamp: __t.unit(),
   Chest: __t.unit(),
   Building: __t.unit(),
@@ -847,7 +847,7 @@ export const BuildingSpawnType = __t.enum("BuildingSpawnType", {
 });
 export type BuildingSpawnType = __Infer<typeof BuildingSpawnType>;
 
-export const BuildingState = __t.object("BuildingState", {
+export const BuildingState = /*#__PURE__*/ __t.object("BuildingState", {
   entityId: __t.u64(),
   claimEntityId: __t.u64(),
   directionIndex: __t.i32(),
@@ -857,7 +857,7 @@ export const BuildingState = __t.object("BuildingState", {
 export type BuildingState = __Infer<typeof BuildingState>;
 
 // The tagged union or sum type for the algebraic type `BuildingStateOp`.
-export const BuildingStateOp = __t.enum("BuildingStateOp", {
+export const BuildingStateOp = /*#__PURE__*/ __t.enum("BuildingStateOp", {
   get Insert() {
     return BuildingState;
   },
@@ -867,7 +867,7 @@ export const BuildingStateOp = __t.enum("BuildingStateOp", {
 });
 export type BuildingStateOp = __Infer<typeof BuildingStateOp>;
 
-export const BuildingTypeDesc = __t.object("BuildingTypeDesc", {
+export const BuildingTypeDesc = /*#__PURE__*/ __t.object("BuildingTypeDesc", {
   id: __t.i32(),
   name: __t.string(),
   get category() {
@@ -877,14 +877,14 @@ export const BuildingTypeDesc = __t.object("BuildingTypeDesc", {
 });
 export type BuildingTypeDesc = __Infer<typeof BuildingTypeDesc>;
 
-export const CappedLevelRequirement = __t.object("CappedLevelRequirement", {
+export const CappedLevelRequirement = /*#__PURE__*/ __t.object("CappedLevelRequirement", {
   skillId: __t.i32(),
   minLevel: __t.i32(),
   maxLevel: __t.i32(),
 });
 export type CappedLevelRequirement = __Infer<typeof CappedLevelRequirement>;
 
-export const CargoDesc = __t.object("CargoDesc", {
+export const CargoDesc = /*#__PURE__*/ __t.object("CargoDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -916,7 +916,7 @@ export const CargoDesc = __t.object("CargoDesc", {
 });
 export type CargoDesc = __Infer<typeof CargoDesc>;
 
-export const CharacterStatDesc = __t.object("CharacterStatDesc", {
+export const CharacterStatDesc = /*#__PURE__*/ __t.object("CharacterStatDesc", {
   statType: __t.i32(),
   name: __t.string(),
   value: __t.f32(),
@@ -928,7 +928,7 @@ export const CharacterStatDesc = __t.object("CharacterStatDesc", {
 export type CharacterStatDesc = __Infer<typeof CharacterStatDesc>;
 
 // The tagged union or sum type for the algebraic type `CharacterStatType`.
-export const CharacterStatType = __t.enum("CharacterStatType", {
+export const CharacterStatType = /*#__PURE__*/ __t.enum("CharacterStatType", {
   MaxHealth: __t.unit(),
   MaxStamina: __t.unit(),
   PassiveHealthRegenRate: __t.unit(),
@@ -1018,14 +1018,14 @@ export const CharacterStatType = __t.enum("CharacterStatType", {
 });
 export type CharacterStatType = __Infer<typeof CharacterStatType>;
 
-export const CharacterStatsState = __t.object("CharacterStatsState", {
+export const CharacterStatsState = /*#__PURE__*/ __t.object("CharacterStatsState", {
   entityId: __t.u64(),
   values: __t.array(__t.f32()),
 });
 export type CharacterStatsState = __Infer<typeof CharacterStatsState>;
 
 // The tagged union or sum type for the algebraic type `ChatChannel`.
-export const ChatChannel = __t.enum("ChatChannel", {
+export const ChatChannel = /*#__PURE__*/ __t.enum("ChatChannel", {
   System: __t.unit(),
   Global: __t.unit(),
   Local: __t.unit(),
@@ -1038,13 +1038,13 @@ export const ChatChannel = __t.enum("ChatChannel", {
 });
 export type ChatChannel = __Infer<typeof ChatChannel>;
 
-export const ChatCleanupTimer = __t.object("ChatCleanupTimer", {
+export const ChatCleanupTimer = /*#__PURE__*/ __t.object("ChatCleanupTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type ChatCleanupTimer = __Infer<typeof ChatCleanupTimer>;
 
-export const ChatMessageState = __t.object("ChatMessageState", {
+export const ChatMessageState = /*#__PURE__*/ __t.object("ChatMessageState", {
   entityId: __t.u64(),
   username: __t.string(),
   titleId: __t.i32(),
@@ -1056,13 +1056,13 @@ export const ChatMessageState = __t.object("ChatMessageState", {
 });
 export type ChatMessageState = __Infer<typeof ChatMessageState>;
 
-export const CheatCargoGrantRequest = __t.object("CheatCargoGrantRequest", {
+export const CheatCargoGrantRequest = /*#__PURE__*/ __t.object("CheatCargoGrantRequest", {
   ownerEntityId: __t.u64(),
   cargoId: __t.i32(),
 });
 export type CheatCargoGrantRequest = __Infer<typeof CheatCargoGrantRequest>;
 
-export const CheatCompendiumEnemyPlaceRequest = __t.object("CheatCompendiumEnemyPlaceRequest", {
+export const CheatCompendiumEnemyPlaceRequest = /*#__PURE__*/ __t.object("CheatCompendiumEnemyPlaceRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -1072,7 +1072,7 @@ export const CheatCompendiumEnemyPlaceRequest = __t.object("CheatCompendiumEnemy
 });
 export type CheatCompendiumEnemyPlaceRequest = __Infer<typeof CheatCompendiumEnemyPlaceRequest>;
 
-export const CheatCompendiumItemPlaceRequest = __t.object("CheatCompendiumItemPlaceRequest", {
+export const CheatCompendiumItemPlaceRequest = /*#__PURE__*/ __t.object("CheatCompendiumItemPlaceRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -1081,25 +1081,25 @@ export const CheatCompendiumItemPlaceRequest = __t.object("CheatCompendiumItemPl
 });
 export type CheatCompendiumItemPlaceRequest = __Infer<typeof CheatCompendiumItemPlaceRequest>;
 
-export const CheatDiscoverMapRequest = __t.object("CheatDiscoverMapRequest", {
+export const CheatDiscoverMapRequest = /*#__PURE__*/ __t.object("CheatDiscoverMapRequest", {
   targetEntityId: __t.u64(),
 });
 export type CheatDiscoverMapRequest = __Infer<typeof CheatDiscoverMapRequest>;
 
-export const CheatExperienceGrantRequest = __t.object("CheatExperienceGrantRequest", {
+export const CheatExperienceGrantRequest = /*#__PURE__*/ __t.object("CheatExperienceGrantRequest", {
   ownerEntityId: __t.u64(),
   skillId: __t.i32(),
   amount: __t.i32(),
 });
 export type CheatExperienceGrantRequest = __Infer<typeof CheatExperienceGrantRequest>;
 
-export const CheatGrantKnowledgeRequest = __t.object("CheatGrantKnowledgeRequest", {
+export const CheatGrantKnowledgeRequest = /*#__PURE__*/ __t.object("CheatGrantKnowledgeRequest", {
   targetEntityId: __t.u64(),
   alsoLearn: __t.bool(),
 });
 export type CheatGrantKnowledgeRequest = __Infer<typeof CheatGrantKnowledgeRequest>;
 
-export const CheatSetDebugAiStateRequest = __t.object("CheatSetDebugAiStateRequest", {
+export const CheatSetDebugAiStateRequest = /*#__PURE__*/ __t.object("CheatSetDebugAiStateRequest", {
   entityId: __t.u64(),
   targetEntityId: __t.u64(),
   get targetPosition() {
@@ -1115,7 +1115,7 @@ export const CheatSetDebugAiStateRequest = __t.object("CheatSetDebugAiStateReque
 });
 export type CheatSetDebugAiStateRequest = __Infer<typeof CheatSetDebugAiStateRequest>;
 
-export const CheatSpawnLootChestRequest = __t.object("CheatSpawnLootChestRequest", {
+export const CheatSpawnLootChestRequest = /*#__PURE__*/ __t.object("CheatSpawnLootChestRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -1123,7 +1123,7 @@ export const CheatSpawnLootChestRequest = __t.object("CheatSpawnLootChestRequest
 });
 export type CheatSpawnLootChestRequest = __Infer<typeof CheatSpawnLootChestRequest>;
 
-export const CheatTeleportFloatRequest = __t.object("CheatTeleportFloatRequest", {
+export const CheatTeleportFloatRequest = /*#__PURE__*/ __t.object("CheatTeleportFloatRequest", {
   playerEntityId: __t.u64(),
   get destination() {
     return __t.option(OffsetCoordinatesFloat);
@@ -1131,13 +1131,13 @@ export const CheatTeleportFloatRequest = __t.object("CheatTeleportFloatRequest",
 });
 export type CheatTeleportFloatRequest = __Infer<typeof CheatTeleportFloatRequest>;
 
-export const CheatToggleActiveCollectibleRequest = __t.object("CheatToggleActiveCollectibleRequest", {
+export const CheatToggleActiveCollectibleRequest = /*#__PURE__*/ __t.object("CheatToggleActiveCollectibleRequest", {
   ownerEntityId: __t.u64(),
   itemDeedId: __t.i32(),
 });
 export type CheatToggleActiveCollectibleRequest = __Infer<typeof CheatToggleActiveCollectibleRequest>;
 
-export const CheatWarpRequest = __t.object("CheatWarpRequest", {
+export const CheatWarpRequest = /*#__PURE__*/ __t.object("CheatWarpRequest", {
   get location() {
     return OffsetCoordinatesLargeMessage;
   },
@@ -1145,13 +1145,13 @@ export const CheatWarpRequest = __t.object("CheatWarpRequest", {
 });
 export type CheatWarpRequest = __Infer<typeof CheatWarpRequest>;
 
-export const ChestLootRarity = __t.object("ChestLootRarity", {
+export const ChestLootRarity = /*#__PURE__*/ __t.object("ChestLootRarity", {
   rarity: __t.i32(),
   probability: __t.f32(),
 });
 export type ChestLootRarity = __Infer<typeof ChestLootRarity>;
 
-export const ChestRarityDesc = __t.object("ChestRarityDesc", {
+export const ChestRarityDesc = /*#__PURE__*/ __t.object("ChestRarityDesc", {
   id: __t.i32(),
   name: __t.string(),
   get lootRarities() {
@@ -1160,14 +1160,14 @@ export const ChestRarityDesc = __t.object("ChestRarityDesc", {
 });
 export type ChestRarityDesc = __Infer<typeof ChestRarityDesc>;
 
-export const ChunkCoordinatesMessage = __t.object("ChunkCoordinatesMessage", {
+export const ChunkCoordinatesMessage = /*#__PURE__*/ __t.object("ChunkCoordinatesMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type ChunkCoordinatesMessage = __Infer<typeof ChunkCoordinatesMessage>;
 
-export const ClaimCreateEmpireSettlementMsg = __t.object("ClaimCreateEmpireSettlementMsg", {
+export const ClaimCreateEmpireSettlementMsg = /*#__PURE__*/ __t.object("ClaimCreateEmpireSettlementMsg", {
   claimEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
   get location() {
@@ -1176,7 +1176,7 @@ export const ClaimCreateEmpireSettlementMsg = __t.object("ClaimCreateEmpireSettl
 });
 export type ClaimCreateEmpireSettlementMsg = __Infer<typeof ClaimCreateEmpireSettlementMsg>;
 
-export const ClaimLocalState = __t.object("ClaimLocalState", {
+export const ClaimLocalState = /*#__PURE__*/ __t.object("ClaimLocalState", {
   entityId: __t.u64(),
   supplies: __t.i32(),
   buildingMaintenance: __t.f32(),
@@ -1193,20 +1193,20 @@ export const ClaimLocalState = __t.object("ClaimLocalState", {
 });
 export type ClaimLocalState = __Infer<typeof ClaimLocalState>;
 
-export const ClaimLocalSupplySecurityThresholdState = __t.object("ClaimLocalSupplySecurityThresholdState", {
+export const ClaimLocalSupplySecurityThresholdState = /*#__PURE__*/ __t.object("ClaimLocalSupplySecurityThresholdState", {
   entityId: __t.u64(),
   supplySecurityThresholdHours: __t.i32(),
 });
 export type ClaimLocalSupplySecurityThresholdState = __Infer<typeof ClaimLocalSupplySecurityThresholdState>;
 
-export const ClaimLowercaseNameState = __t.object("ClaimLowercaseNameState", {
+export const ClaimLowercaseNameState = /*#__PURE__*/ __t.object("ClaimLowercaseNameState", {
   entityId: __t.u64(),
   nameLowercase: __t.string(),
 });
 export type ClaimLowercaseNameState = __Infer<typeof ClaimLowercaseNameState>;
 
 // The tagged union or sum type for the algebraic type `ClaimLowercaseNameStateOp`.
-export const ClaimLowercaseNameStateOp = __t.enum("ClaimLowercaseNameStateOp", {
+export const ClaimLowercaseNameStateOp = /*#__PURE__*/ __t.enum("ClaimLowercaseNameStateOp", {
   get Insert() {
     return ClaimLowercaseNameState;
   },
@@ -1216,7 +1216,7 @@ export const ClaimLowercaseNameStateOp = __t.enum("ClaimLowercaseNameStateOp", {
 });
 export type ClaimLowercaseNameStateOp = __Infer<typeof ClaimLowercaseNameStateOp>;
 
-export const ClaimMemberState = __t.object("ClaimMemberState", {
+export const ClaimMemberState = /*#__PURE__*/ __t.object("ClaimMemberState", {
   entityId: __t.u64(),
   claimEntityId: __t.u64(),
   playerEntityId: __t.u64(),
@@ -1229,7 +1229,7 @@ export const ClaimMemberState = __t.object("ClaimMemberState", {
 export type ClaimMemberState = __Infer<typeof ClaimMemberState>;
 
 // The tagged union or sum type for the algebraic type `ClaimMemberStateOp`.
-export const ClaimMemberStateOp = __t.enum("ClaimMemberStateOp", {
+export const ClaimMemberStateOp = /*#__PURE__*/ __t.enum("ClaimMemberStateOp", {
   get Insert() {
     return ClaimMemberState;
   },
@@ -1240,14 +1240,14 @@ export const ClaimMemberStateOp = __t.enum("ClaimMemberStateOp", {
 export type ClaimMemberStateOp = __Infer<typeof ClaimMemberStateOp>;
 
 // The tagged union or sum type for the algebraic type `ClaimPermission`.
-export const ClaimPermission = __t.enum("ClaimPermission", {
+export const ClaimPermission = /*#__PURE__*/ __t.enum("ClaimPermission", {
   Inventory: __t.unit(),
   Build: __t.unit(),
   Usage: __t.unit(),
 });
 export type ClaimPermission = __Infer<typeof ClaimPermission>;
 
-export const ClaimPurchaseSuppliesFromPlayerRequest = __t.object("ClaimPurchaseSuppliesFromPlayerRequest", {
+export const ClaimPurchaseSuppliesFromPlayerRequest = /*#__PURE__*/ __t.object("ClaimPurchaseSuppliesFromPlayerRequest", {
   buildingEntityId: __t.u64(),
   get fromPocket() {
     return PocketKey;
@@ -1257,7 +1257,7 @@ export const ClaimPurchaseSuppliesFromPlayerRequest = __t.object("ClaimPurchaseS
 });
 export type ClaimPurchaseSuppliesFromPlayerRequest = __Infer<typeof ClaimPurchaseSuppliesFromPlayerRequest>;
 
-export const ClaimRecruitmentState = __t.object("ClaimRecruitmentState", {
+export const ClaimRecruitmentState = /*#__PURE__*/ __t.object("ClaimRecruitmentState", {
   entityId: __t.u64(),
   claimEntityId: __t.u64(),
   remainingStock: __t.i32(),
@@ -1267,7 +1267,7 @@ export const ClaimRecruitmentState = __t.object("ClaimRecruitmentState", {
 });
 export type ClaimRecruitmentState = __Infer<typeof ClaimRecruitmentState>;
 
-export const ClaimResupplyRequest = __t.object("ClaimResupplyRequest", {
+export const ClaimResupplyRequest = /*#__PURE__*/ __t.object("ClaimResupplyRequest", {
   buildingEntityId: __t.u64(),
   get fromPocket() {
     return PocketKey;
@@ -1275,7 +1275,7 @@ export const ClaimResupplyRequest = __t.object("ClaimResupplyRequest", {
 });
 export type ClaimResupplyRequest = __Infer<typeof ClaimResupplyRequest>;
 
-export const ClaimResupplyStartEvent = __t.object("ClaimResupplyStartEvent", {
+export const ClaimResupplyStartEvent = /*#__PURE__*/ __t.object("ClaimResupplyStartEvent", {
   actorId: __t.u64(),
   get request() {
     return ClaimResupplyRequest;
@@ -1283,26 +1283,26 @@ export const ClaimResupplyStartEvent = __t.object("ClaimResupplyStartEvent", {
 });
 export type ClaimResupplyStartEvent = __Infer<typeof ClaimResupplyStartEvent>;
 
-export const ClaimSetNameMsg = __t.object("ClaimSetNameMsg", {
+export const ClaimSetNameMsg = /*#__PURE__*/ __t.object("ClaimSetNameMsg", {
   playerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   newName: __t.string(),
 });
 export type ClaimSetNameMsg = __Infer<typeof ClaimSetNameMsg>;
 
-export const ClaimSetPurchaseSupplyPriceRequest = __t.object("ClaimSetPurchaseSupplyPriceRequest", {
+export const ClaimSetPurchaseSupplyPriceRequest = /*#__PURE__*/ __t.object("ClaimSetPurchaseSupplyPriceRequest", {
   buildingEntityId: __t.u64(),
   purchasePrice: __t.f32(),
 });
 export type ClaimSetPurchaseSupplyPriceRequest = __Infer<typeof ClaimSetPurchaseSupplyPriceRequest>;
 
-export const ClaimSetPurchaseSupplyThresholdRequest = __t.object("ClaimSetPurchaseSupplyThresholdRequest", {
+export const ClaimSetPurchaseSupplyThresholdRequest = /*#__PURE__*/ __t.object("ClaimSetPurchaseSupplyThresholdRequest", {
   buildingEntityId: __t.u64(),
   threshold: __t.u32(),
 });
 export type ClaimSetPurchaseSupplyThresholdRequest = __Infer<typeof ClaimSetPurchaseSupplyThresholdRequest>;
 
-export const ClaimState = __t.object("ClaimState", {
+export const ClaimState = /*#__PURE__*/ __t.object("ClaimState", {
   entityId: __t.u64(),
   ownerPlayerEntityId: __t.u64(),
   ownerBuildingEntityId: __t.u64(),
@@ -1312,7 +1312,7 @@ export const ClaimState = __t.object("ClaimState", {
 export type ClaimState = __Infer<typeof ClaimState>;
 
 // The tagged union or sum type for the algebraic type `ClaimStateOp`.
-export const ClaimStateOp = __t.enum("ClaimStateOp", {
+export const ClaimStateOp = /*#__PURE__*/ __t.enum("ClaimStateOp", {
   get Insert() {
     return ClaimState;
   },
@@ -1322,7 +1322,7 @@ export const ClaimStateOp = __t.enum("ClaimStateOp", {
 });
 export type ClaimStateOp = __Infer<typeof ClaimStateOp>;
 
-export const ClaimTechDesc = __t.object("ClaimTechDesc", {
+export const ClaimTechDesc = /*#__PURE__*/ __t.object("ClaimTechDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -1348,7 +1348,7 @@ export const ClaimTechDesc = __t.object("ClaimTechDesc", {
 });
 export type ClaimTechDesc = __Infer<typeof ClaimTechDesc>;
 
-export const ClaimTechState = __t.object("ClaimTechState", {
+export const ClaimTechState = /*#__PURE__*/ __t.object("ClaimTechState", {
   entityId: __t.u64(),
   learned: __t.array(__t.i32()),
   researching: __t.i32(),
@@ -1358,7 +1358,7 @@ export const ClaimTechState = __t.object("ClaimTechState", {
 export type ClaimTechState = __Infer<typeof ClaimTechState>;
 
 // The tagged union or sum type for the algebraic type `ClaimTechType`.
-export const ClaimTechType = __t.enum("ClaimTechType", {
+export const ClaimTechType = /*#__PURE__*/ __t.enum("ClaimTechType", {
   Undefined: __t.unit(),
   TierUpgrade: __t.unit(),
   MemberCount: __t.unit(),
@@ -1390,7 +1390,7 @@ export const ClaimTechType = __t.enum("ClaimTechType", {
 });
 export type ClaimTechType = __Infer<typeof ClaimTechType>;
 
-export const ClaimTechUnlockTimer = __t.object("ClaimTechUnlockTimer", {
+export const ClaimTechUnlockTimer = /*#__PURE__*/ __t.object("ClaimTechUnlockTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   claimEntityId: __t.u64(),
@@ -1398,26 +1398,26 @@ export const ClaimTechUnlockTimer = __t.object("ClaimTechUnlockTimer", {
 });
 export type ClaimTechUnlockTimer = __Infer<typeof ClaimTechUnlockTimer>;
 
-export const ClaimTileCost = __t.object("ClaimTileCost", {
+export const ClaimTileCost = /*#__PURE__*/ __t.object("ClaimTileCost", {
   tileCount: __t.i32(),
   costPerTile: __t.f32(),
 });
 export type ClaimTileCost = __Infer<typeof ClaimTileCost>;
 
-export const ClaimTileState = __t.object("ClaimTileState", {
+export const ClaimTileState = /*#__PURE__*/ __t.object("ClaimTileState", {
   entityId: __t.u64(),
   claimId: __t.u64(),
 });
 export type ClaimTileState = __Infer<typeof ClaimTileState>;
 
 // The tagged union or sum type for the algebraic type `ClaimTreasuryChangeReason`.
-export const ClaimTreasuryChangeReason = __t.enum("ClaimTreasuryChangeReason", {
+export const ClaimTreasuryChangeReason = /*#__PURE__*/ __t.enum("ClaimTreasuryChangeReason", {
   Deposit: __t.unit(),
   Withdraw: __t.unit(),
 });
 export type ClaimTreasuryChangeReason = __Infer<typeof ClaimTreasuryChangeReason>;
 
-export const ClaimTreasuryEvent = __t.object("ClaimTreasuryEvent", {
+export const ClaimTreasuryEvent = /*#__PURE__*/ __t.object("ClaimTreasuryEvent", {
   claimEntityId: __t.u64(),
   actorEntityId: __t.u64(),
   get reason() {
@@ -1430,14 +1430,14 @@ export const ClaimTreasuryEvent = __t.object("ClaimTreasuryEvent", {
 export type ClaimTreasuryEvent = __Infer<typeof ClaimTreasuryEvent>;
 
 // The tagged union or sum type for the algebraic type `ClaimType`.
-export const ClaimType = __t.enum("ClaimType", {
+export const ClaimType = /*#__PURE__*/ __t.enum("ClaimType", {
   Source: __t.unit(),
   Extension: __t.unit(),
   Neutral: __t.unit(),
 });
 export type ClaimType = __Infer<typeof ClaimType>;
 
-export const ClimbRequirementDesc = __t.object("ClimbRequirementDesc", {
+export const ClimbRequirementDesc = /*#__PURE__*/ __t.object("ClimbRequirementDesc", {
   id: __t.i32(),
   minElevation: __t.i16(),
   maxElevation: __t.i16(),
@@ -1446,7 +1446,7 @@ export const ClimbRequirementDesc = __t.object("ClimbRequirementDesc", {
 });
 export type ClimbRequirementDesc = __Infer<typeof ClimbRequirementDesc>;
 
-export const ClosedListingState = __t.object("ClosedListingState", {
+export const ClosedListingState = /*#__PURE__*/ __t.object("ClosedListingState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -1457,7 +1457,7 @@ export const ClosedListingState = __t.object("ClosedListingState", {
 });
 export type ClosedListingState = __Infer<typeof ClosedListingState>;
 
-export const ClothingDesc = __t.object("ClothingDesc", {
+export const ClothingDesc = /*#__PURE__*/ __t.object("ClothingDesc", {
   itemId: __t.i32(),
   get mask() {
     return ClothingMask;
@@ -1466,7 +1466,7 @@ export const ClothingDesc = __t.object("ClothingDesc", {
 export type ClothingDesc = __Infer<typeof ClothingDesc>;
 
 // The tagged union or sum type for the algebraic type `ClothingMask`.
-export const ClothingMask = __t.enum("ClothingMask", {
+export const ClothingMask = /*#__PURE__*/ __t.enum("ClothingMask", {
   None: __t.unit(),
   HairFront: __t.unit(),
   HairBottom: __t.unit(),
@@ -1475,19 +1475,19 @@ export const ClothingMask = __t.enum("ClothingMask", {
 });
 export type ClothingMask = __Infer<typeof ClothingMask>;
 
-export const ClothingVisual = __t.object("ClothingVisual", {
+export const ClothingVisual = /*#__PURE__*/ __t.object("ClothingVisual", {
   mesheNames: __t.array(__t.string()),
 });
 export type ClothingVisual = __Infer<typeof ClothingVisual>;
 
-export const CollectStatsTimer = __t.object("CollectStatsTimer", {
+export const CollectStatsTimer = /*#__PURE__*/ __t.object("CollectStatsTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
 });
 export type CollectStatsTimer = __Infer<typeof CollectStatsTimer>;
 
-export const CollectibleDesc = __t.object("CollectibleDesc", {
+export const CollectibleDesc = /*#__PURE__*/ __t.object("CollectibleDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -1519,7 +1519,7 @@ export const CollectibleDesc = __t.object("CollectibleDesc", {
 export type CollectibleDesc = __Infer<typeof CollectibleDesc>;
 
 // The tagged union or sum type for the algebraic type `CollectibleType`.
-export const CollectibleType = __t.enum("CollectibleType", {
+export const CollectibleType = /*#__PURE__*/ __t.enum("CollectibleType", {
   Default: __t.unit(),
   Hair: __t.unit(),
   Mask: __t.unit(),
@@ -1549,7 +1549,7 @@ export const CollectibleType = __t.enum("CollectibleType", {
 });
 export type CollectibleType = __Infer<typeof CollectibleType>;
 
-export const ColumnPad4U64 = __t.object("ColumnPad4U64", {
+export const ColumnPad4U64 = /*#__PURE__*/ __t.object("ColumnPad4U64", {
   pad0: __t.u64(),
   pad1: __t.u64(),
   pad2: __t.u64(),
@@ -1557,7 +1557,7 @@ export const ColumnPad4U64 = __t.object("ColumnPad4U64", {
 });
 export type ColumnPad4U64 = __Infer<typeof ColumnPad4U64>;
 
-export const CombatActionDesc = __t.object("CombatActionDesc", {
+export const CombatActionDesc = /*#__PURE__*/ __t.object("CombatActionDesc", {
   name: __t.string(),
   id: __t.i32(),
   learnedByPlayer: __t.bool(),
@@ -1600,7 +1600,7 @@ export const CombatActionDesc = __t.object("CombatActionDesc", {
 });
 export type CombatActionDesc = __Infer<typeof CombatActionDesc>;
 
-export const CombatActionMultiHitDesc = __t.object("CombatActionMultiHitDesc", {
+export const CombatActionMultiHitDesc = /*#__PURE__*/ __t.object("CombatActionMultiHitDesc", {
   id: __t.i32(),
   get areaFootprint() {
     return __t.array(FootprintTile);
@@ -1610,19 +1610,19 @@ export const CombatActionMultiHitDesc = __t.object("CombatActionMultiHitDesc", {
 });
 export type CombatActionMultiHitDesc = __Infer<typeof CombatActionMultiHitDesc>;
 
-export const CombatDimensionState = __t.object("CombatDimensionState", {
+export const CombatDimensionState = /*#__PURE__*/ __t.object("CombatDimensionState", {
   dimensionId: __t.u32(),
 });
 export type CombatDimensionState = __Infer<typeof CombatDimensionState>;
 
-export const CombatImmunityState = __t.object("CombatImmunityState", {
+export const CombatImmunityState = /*#__PURE__*/ __t.object("CombatImmunityState", {
   entityId: __t.u64(),
   immunityEndTimestamp: __t.timestamp(),
   crumbTrailEntityId: __t.option(__t.u64()),
 });
 export type CombatImmunityState = __Infer<typeof CombatImmunityState>;
 
-export const CombatState = __t.object("CombatState", {
+export const CombatState = /*#__PURE__*/ __t.object("CombatState", {
   entityId: __t.u64(),
   lastAttackedTimestamp: __t.u64(),
   lastPerformedActionEntityId: __t.u64(),
@@ -1632,21 +1632,21 @@ export const CombatState = __t.object("CombatState", {
 });
 export type CombatState = __Infer<typeof CombatState>;
 
-export const CommonRng = __t.object("CommonRng", {
+export const CommonRng = /*#__PURE__*/ __t.object("CommonRng", {
   seed: __t.i32(),
   x: __t.u64(),
   y: __t.u64(),
 });
 export type CommonRng = __Infer<typeof CommonRng>;
 
-export const CompendiumResourceBiome = __t.object("CompendiumResourceBiome", {
+export const CompendiumResourceBiome = /*#__PURE__*/ __t.object("CompendiumResourceBiome", {
   resourceId: __t.i32(),
   biome: __t.u8(),
 });
 export type CompendiumResourceBiome = __Infer<typeof CompendiumResourceBiome>;
 
 // The tagged union or sum type for the algebraic type `CompletionCondition`.
-export const CompletionCondition = __t.enum("CompletionCondition", {
+export const CompletionCondition = /*#__PURE__*/ __t.enum("CompletionCondition", {
   get PaddingNone() {
     return ColumnPad4U64;
   },
@@ -1663,14 +1663,14 @@ export const CompletionCondition = __t.enum("CompletionCondition", {
 });
 export type CompletionCondition = __Infer<typeof CompletionCondition>;
 
-export const Config = __t.object("Config", {
+export const Config = /*#__PURE__*/ __t.object("Config", {
   version: __t.i32(),
   env: __t.string(),
   agentsEnabled: __t.bool(),
 });
 export type Config = __Infer<typeof Config>;
 
-export const ConstructionRecipeDesc = __t.object("ConstructionRecipeDesc", {
+export const ConstructionRecipeDesc = /*#__PURE__*/ __t.object("ConstructionRecipeDesc", {
   id: __t.i32(),
   name: __t.string(),
   timeRequirement: __t.f32(),
@@ -1706,7 +1706,7 @@ export const ConstructionRecipeDesc = __t.object("ConstructionRecipeDesc", {
 });
 export type ConstructionRecipeDesc = __Infer<typeof ConstructionRecipeDesc>;
 
-export const ContributionLootDesc = __t.object("ContributionLootDesc", {
+export const ContributionLootDesc = /*#__PURE__*/ __t.object("ContributionLootDesc", {
   id: __t.i32(),
   enemyTypeId: __t.i32(),
   itemListId: __t.i32(),
@@ -1715,7 +1715,7 @@ export const ContributionLootDesc = __t.object("ContributionLootDesc", {
 });
 export type ContributionLootDesc = __Infer<typeof ContributionLootDesc>;
 
-export const ContributionState = __t.object("ContributionState", {
+export const ContributionState = /*#__PURE__*/ __t.object("ContributionState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   enemyEntityId: __t.u64(),
@@ -1723,7 +1723,7 @@ export const ContributionState = __t.object("ContributionState", {
 });
 export type ContributionState = __Infer<typeof ContributionState>;
 
-export const CraftCompletedEvent = __t.object("CraftCompletedEvent", {
+export const CraftCompletedEvent = /*#__PURE__*/ __t.object("CraftCompletedEvent", {
   actorEntityId: __t.u64(),
   progressiveActionEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
@@ -1732,7 +1732,7 @@ export const CraftCompletedEvent = __t.object("CraftCompletedEvent", {
 });
 export type CraftCompletedEvent = __Infer<typeof CraftCompletedEvent>;
 
-export const CraftContinueStartEvent = __t.object("CraftContinueStartEvent", {
+export const CraftContinueStartEvent = /*#__PURE__*/ __t.object("CraftContinueStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerCraftContinueRequest;
@@ -1740,7 +1740,7 @@ export const CraftContinueStartEvent = __t.object("CraftContinueStartEvent", {
 });
 export type CraftContinueStartEvent = __Infer<typeof CraftContinueStartEvent>;
 
-export const CraftEvent = __t.object("CraftEvent", {
+export const CraftEvent = /*#__PURE__*/ __t.object("CraftEvent", {
   actorEntityId: __t.u64(),
   targetEntityId: __t.u64(),
   progress: __t.i32(),
@@ -1748,7 +1748,7 @@ export const CraftEvent = __t.object("CraftEvent", {
 });
 export type CraftEvent = __Infer<typeof CraftEvent>;
 
-export const CraftInitiateStartEvent = __t.object("CraftInitiateStartEvent", {
+export const CraftInitiateStartEvent = /*#__PURE__*/ __t.object("CraftInitiateStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerCraftInitiateRequest;
@@ -1756,7 +1756,7 @@ export const CraftInitiateStartEvent = __t.object("CraftInitiateStartEvent", {
 });
 export type CraftInitiateStartEvent = __Infer<typeof CraftInitiateStartEvent>;
 
-export const CraftingRecipeDesc = __t.object("CraftingRecipeDesc", {
+export const CraftingRecipeDesc = /*#__PURE__*/ __t.object("CraftingRecipeDesc", {
   id: __t.i32(),
   name: __t.string(),
   timeRequirement: __t.f32(),
@@ -1799,7 +1799,7 @@ export const CraftingRecipeDesc = __t.object("CraftingRecipeDesc", {
 });
 export type CraftingRecipeDesc = __Infer<typeof CraftingRecipeDesc>;
 
-export const CreatePlayerReportRequest = __t.object("CreatePlayerReportRequest", {
+export const CreatePlayerReportRequest = /*#__PURE__*/ __t.object("CreatePlayerReportRequest", {
   reportedPlayerEntityId: __t.u64(),
   reporterEntityId: __t.u64(),
   chatMessageId: __t.u64(),
@@ -1808,26 +1808,26 @@ export const CreatePlayerReportRequest = __t.object("CreatePlayerReportRequest",
 });
 export type CreatePlayerReportRequest = __Infer<typeof CreatePlayerReportRequest>;
 
-export const CrumbTrailCleanupTimer = __t.object("CrumbTrailCleanupTimer", {
+export const CrumbTrailCleanupTimer = /*#__PURE__*/ __t.object("CrumbTrailCleanupTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type CrumbTrailCleanupTimer = __Infer<typeof CrumbTrailCleanupTimer>;
 
-export const CrumbTrailContributionLockState = __t.object("CrumbTrailContributionLockState", {
+export const CrumbTrailContributionLockState = /*#__PURE__*/ __t.object("CrumbTrailContributionLockState", {
   entityId: __t.u64(),
   crumbTrailEntityId: __t.u64(),
 });
 export type CrumbTrailContributionLockState = __Infer<typeof CrumbTrailContributionLockState>;
 
-export const CrumbTrailContributionSpentState = __t.object("CrumbTrailContributionSpentState", {
+export const CrumbTrailContributionSpentState = /*#__PURE__*/ __t.object("CrumbTrailContributionSpentState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   crumbTrailEntityId: __t.u64(),
 });
 export type CrumbTrailContributionSpentState = __Infer<typeof CrumbTrailContributionSpentState>;
 
-export const CrumbTrailExposedState = __t.object("CrumbTrailExposedState", {
+export const CrumbTrailExposedState = /*#__PURE__*/ __t.object("CrumbTrailExposedState", {
   crumbTrailEntityId: __t.u64(),
   get exposedLocations() {
     return __t.array(OffsetCoordinatesSmallMessage);
@@ -1836,7 +1836,7 @@ export const CrumbTrailExposedState = __t.object("CrumbTrailExposedState", {
 });
 export type CrumbTrailExposedState = __Infer<typeof CrumbTrailExposedState>;
 
-export const CrumbTrailState = __t.object("CrumbTrailState", {
+export const CrumbTrailState = /*#__PURE__*/ __t.object("CrumbTrailState", {
   entityId: __t.u64(),
   get originalLocation() {
     return OffsetCoordinatesSmallMessage;
@@ -1855,7 +1855,7 @@ export const CrumbTrailState = __t.object("CrumbTrailState", {
 });
 export type CrumbTrailState = __Infer<typeof CrumbTrailState>;
 
-export const CsvStatEntry = __t.object("CsvStatEntry", {
+export const CsvStatEntry = /*#__PURE__*/ __t.object("CsvStatEntry", {
   get id() {
     return CharacterStatType;
   },
@@ -1864,13 +1864,13 @@ export const CsvStatEntry = __t.object("CsvStatEntry", {
 });
 export type CsvStatEntry = __Infer<typeof CsvStatEntry>;
 
-export const DayNightLoopTimer = __t.object("DayNightLoopTimer", {
+export const DayNightLoopTimer = /*#__PURE__*/ __t.object("DayNightLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type DayNightLoopTimer = __Infer<typeof DayNightLoopTimer>;
 
-export const DeconstructionRecipeDesc = __t.object("DeconstructionRecipeDesc", {
+export const DeconstructionRecipeDesc = /*#__PURE__*/ __t.object("DeconstructionRecipeDesc", {
   id: __t.i32(),
   timeRequirement: __t.f32(),
   consumedBuilding: __t.i32(),
@@ -1892,12 +1892,12 @@ export const DeconstructionRecipeDesc = __t.object("DeconstructionRecipeDesc", {
 });
 export type DeconstructionRecipeDesc = __Infer<typeof DeconstructionRecipeDesc>;
 
-export const DeleteEmpireMsg = __t.object("DeleteEmpireMsg", {
+export const DeleteEmpireMsg = /*#__PURE__*/ __t.object("DeleteEmpireMsg", {
   empireEntityId: __t.u64(),
 });
 export type DeleteEmpireMsg = __Infer<typeof DeleteEmpireMsg>;
 
-export const DeployableAppearanceOverrideDesc = __t.object("DeployableAppearanceOverrideDesc", {
+export const DeployableAppearanceOverrideDesc = /*#__PURE__*/ __t.object("DeployableAppearanceOverrideDesc", {
   id: __t.i32(),
   collectibleId: __t.i32(),
   affectedModelAddress: __t.string(),
@@ -1907,7 +1907,7 @@ export const DeployableAppearanceOverrideDesc = __t.object("DeployableAppearance
 });
 export type DeployableAppearanceOverrideDesc = __Infer<typeof DeployableAppearanceOverrideDesc>;
 
-export const DeployableCollectibleState = __t.object("DeployableCollectibleState", {
+export const DeployableCollectibleState = /*#__PURE__*/ __t.object("DeployableCollectibleState", {
   deployableEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
   collectibleId: __t.i32(),
@@ -1919,7 +1919,7 @@ export const DeployableCollectibleState = __t.object("DeployableCollectibleState
 });
 export type DeployableCollectibleState = __Infer<typeof DeployableCollectibleState>;
 
-export const DeployableDeployRequest = __t.object("DeployableDeployRequest", {
+export const DeployableDeployRequest = /*#__PURE__*/ __t.object("DeployableDeployRequest", {
   vaultIndex: __t.i32(),
   get coord() {
     return OffsetCoordinatesSmallMessage;
@@ -1928,7 +1928,7 @@ export const DeployableDeployRequest = __t.object("DeployableDeployRequest", {
 });
 export type DeployableDeployRequest = __Infer<typeof DeployableDeployRequest>;
 
-export const DeployableDeployStartEvent = __t.object("DeployableDeployStartEvent", {
+export const DeployableDeployStartEvent = /*#__PURE__*/ __t.object("DeployableDeployStartEvent", {
   actorId: __t.u64(),
   get request() {
     return DeployableDeployRequest;
@@ -1936,7 +1936,7 @@ export const DeployableDeployStartEvent = __t.object("DeployableDeployStartEvent
 });
 export type DeployableDeployStartEvent = __Infer<typeof DeployableDeployStartEvent>;
 
-export const DeployableDesc = __t.object("DeployableDesc", {
+export const DeployableDesc = /*#__PURE__*/ __t.object("DeployableDesc", {
   id: __t.i32(),
   name: __t.string(),
   deployFromCollectibleId: __t.i32(),
@@ -1982,13 +1982,13 @@ export const DeployableDesc = __t.object("DeployableDesc", {
 });
 export type DeployableDesc = __Infer<typeof DeployableDesc>;
 
-export const DeployableDisembarkEvent = __t.object("DeployableDisembarkEvent", {
+export const DeployableDisembarkEvent = /*#__PURE__*/ __t.object("DeployableDisembarkEvent", {
   actorId: __t.u64(),
   deployableEntityId: __t.u64(),
 });
 export type DeployableDisembarkEvent = __Infer<typeof DeployableDisembarkEvent>;
 
-export const DeployableDismountTimer = __t.object("DeployableDismountTimer", {
+export const DeployableDismountTimer = /*#__PURE__*/ __t.object("DeployableDismountTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   deployableEntityId: __t.u64(),
@@ -2000,13 +2000,13 @@ export const DeployableDismountTimer = __t.object("DeployableDismountTimer", {
 });
 export type DeployableDismountTimer = __Infer<typeof DeployableDismountTimer>;
 
-export const DeployableMountEvent = __t.object("DeployableMountEvent", {
+export const DeployableMountEvent = /*#__PURE__*/ __t.object("DeployableMountEvent", {
   actorId: __t.u64(),
   deployableEntityId: __t.u64(),
 });
 export type DeployableMountEvent = __Infer<typeof DeployableMountEvent>;
 
-export const DeployableMoveEvent = __t.object("DeployableMoveEvent", {
+export const DeployableMoveEvent = /*#__PURE__*/ __t.object("DeployableMoveEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerDeployableMoveRequest;
@@ -2015,7 +2015,7 @@ export const DeployableMoveEvent = __t.object("DeployableMoveEvent", {
 });
 export type DeployableMoveEvent = __Infer<typeof DeployableMoveEvent>;
 
-export const DeployableState = __t.object("DeployableState", {
+export const DeployableState = /*#__PURE__*/ __t.object("DeployableState", {
   entityId: __t.u64(),
   ownerId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -2026,7 +2026,7 @@ export const DeployableState = __t.object("DeployableState", {
 });
 export type DeployableState = __Infer<typeof DeployableState>;
 
-export const DeployableStateV2 = __t.object("DeployableStateV2", {
+export const DeployableStateV2 = /*#__PURE__*/ __t.object("DeployableStateV2", {
   entityId: __t.u64(),
   ownerId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -2038,13 +2038,13 @@ export const DeployableStateV2 = __t.object("DeployableStateV2", {
 });
 export type DeployableStateV2 = __Infer<typeof DeployableStateV2>;
 
-export const DeployableStoreRequest = __t.object("DeployableStoreRequest", {
+export const DeployableStoreRequest = /*#__PURE__*/ __t.object("DeployableStoreRequest", {
   deployableEntityId: __t.u64(),
   remotely: __t.bool(),
 });
 export type DeployableStoreRequest = __Infer<typeof DeployableStoreRequest>;
 
-export const DeployableStoreStartEvent = __t.object("DeployableStoreStartEvent", {
+export const DeployableStoreStartEvent = /*#__PURE__*/ __t.object("DeployableStoreStartEvent", {
   actorId: __t.u64(),
   get request() {
     return DeployableStoreRequest;
@@ -2053,7 +2053,7 @@ export const DeployableStoreStartEvent = __t.object("DeployableStoreStartEvent",
 export type DeployableStoreStartEvent = __Infer<typeof DeployableStoreStartEvent>;
 
 // The tagged union or sum type for the algebraic type `DeployableType`.
-export const DeployableType = __t.enum("DeployableType", {
+export const DeployableType = /*#__PURE__*/ __t.enum("DeployableType", {
   Cart: __t.unit(),
   Mount: __t.unit(),
   Stall: __t.unit(),
@@ -2063,7 +2063,7 @@ export const DeployableType = __t.enum("DeployableType", {
 });
 export type DeployableType = __Infer<typeof DeployableType>;
 
-export const DestroyDimensionNetworkTimer = __t.object("DestroyDimensionNetworkTimer", {
+export const DestroyDimensionNetworkTimer = /*#__PURE__*/ __t.object("DestroyDimensionNetworkTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   get playerTeleportLocation() {
@@ -2073,7 +2073,7 @@ export const DestroyDimensionNetworkTimer = __t.object("DestroyDimensionNetworkT
 });
 export type DestroyDimensionNetworkTimer = __Infer<typeof DestroyDimensionNetworkTimer>;
 
-export const Developer = __t.object("Developer", {
+export const Developer = /*#__PURE__*/ __t.object("Developer", {
   identity: __t.identity(),
   developerName: __t.string(),
   serviceName: __t.string(),
@@ -2082,7 +2082,7 @@ export const Developer = __t.object("Developer", {
 });
 export type Developer = __Infer<typeof Developer>;
 
-export const DimensionDescriptionState = __t.object("DimensionDescriptionState", {
+export const DimensionDescriptionState = /*#__PURE__*/ __t.object("DimensionDescriptionState", {
   entityId: __t.u64(),
   dimensionNetworkEntityId: __t.u64(),
   collapseTimestamp: __t.u64(),
@@ -2098,7 +2098,7 @@ export const DimensionDescriptionState = __t.object("DimensionDescriptionState",
 });
 export type DimensionDescriptionState = __Infer<typeof DimensionDescriptionState>;
 
-export const DimensionNetworkState = __t.object("DimensionNetworkState", {
+export const DimensionNetworkState = /*#__PURE__*/ __t.object("DimensionNetworkState", {
   entityId: __t.u64(),
   buildingId: __t.u64(),
   collapseRespawnTimestamp: __t.u64(),
@@ -2110,7 +2110,7 @@ export const DimensionNetworkState = __t.object("DimensionNetworkState", {
 export type DimensionNetworkState = __Infer<typeof DimensionNetworkState>;
 
 // The tagged union or sum type for the algebraic type `DimensionType`.
-export const DimensionType = __t.enum("DimensionType", {
+export const DimensionType = /*#__PURE__*/ __t.enum("DimensionType", {
   Unknown: __t.unit(),
   Overworld: __t.unit(),
   AncientRuin: __t.unit(),
@@ -2119,19 +2119,19 @@ export const DimensionType = __t.enum("DimensionType", {
 });
 export type DimensionType = __Infer<typeof DimensionType>;
 
-export const DiscoveryTriggerDesc = __t.object("DiscoveryTriggerDesc", {
+export const DiscoveryTriggerDesc = /*#__PURE__*/ __t.object("DiscoveryTriggerDesc", {
   requirementId: __t.i32(),
   recipeId: __t.i32(),
 });
 export type DiscoveryTriggerDesc = __Infer<typeof DiscoveryTriggerDesc>;
 
-export const DistantVisibleEntity = __t.object("DistantVisibleEntity", {
+export const DistantVisibleEntity = /*#__PURE__*/ __t.object("DistantVisibleEntity", {
   entityId: __t.u64(),
   chunkIndex: __t.u64(),
 });
 export type DistantVisibleEntity = __Infer<typeof DistantVisibleEntity>;
 
-export const DistantVisibleEntityDesc = __t.object("DistantVisibleEntityDesc", {
+export const DistantVisibleEntityDesc = /*#__PURE__*/ __t.object("DistantVisibleEntityDesc", {
   id: __t.i32(),
   get entityType() {
     return EntityType;
@@ -2140,7 +2140,7 @@ export const DistantVisibleEntityDesc = __t.object("DistantVisibleEntityDesc", {
 });
 export type DistantVisibleEntityDesc = __Infer<typeof DistantVisibleEntityDesc>;
 
-export const DroppedInventoryDespawnTimer = __t.object("DroppedInventoryDespawnTimer", {
+export const DroppedInventoryDespawnTimer = /*#__PURE__*/ __t.object("DroppedInventoryDespawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
@@ -2148,7 +2148,7 @@ export const DroppedInventoryDespawnTimer = __t.object("DroppedInventoryDespawnT
 });
 export type DroppedInventoryDespawnTimer = __Infer<typeof DroppedInventoryDespawnTimer>;
 
-export const DroppedInventoryOwnershipTimer = __t.object("DroppedInventoryOwnershipTimer", {
+export const DroppedInventoryOwnershipTimer = /*#__PURE__*/ __t.object("DroppedInventoryOwnershipTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
@@ -2156,27 +2156,27 @@ export const DroppedInventoryOwnershipTimer = __t.object("DroppedInventoryOwners
 });
 export type DroppedInventoryOwnershipTimer = __Infer<typeof DroppedInventoryOwnershipTimer>;
 
-export const DroppedInventoryState = __t.object("DroppedInventoryState", {
+export const DroppedInventoryState = /*#__PURE__*/ __t.object("DroppedInventoryState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   activeTimerId: __t.u64(),
 });
 export type DroppedInventoryState = __Infer<typeof DroppedInventoryState>;
 
-export const DuelAgentTimer = __t.object("DuelAgentTimer", {
+export const DuelAgentTimer = /*#__PURE__*/ __t.object("DuelAgentTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type DuelAgentTimer = __Infer<typeof DuelAgentTimer>;
 
-export const DuelDespawnTimer = __t.object("DuelDespawnTimer", {
+export const DuelDespawnTimer = /*#__PURE__*/ __t.object("DuelDespawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
 });
 export type DuelDespawnTimer = __Infer<typeof DuelDespawnTimer>;
 
-export const DuelState = __t.object("DuelState", {
+export const DuelState = /*#__PURE__*/ __t.object("DuelState", {
   entityId: __t.u64(),
   initiatorEntityId: __t.u64(),
   acceptorEntityId: __t.u64(),
@@ -2186,7 +2186,7 @@ export const DuelState = __t.object("DuelState", {
 });
 export type DuelState = __Infer<typeof DuelState>;
 
-export const DungeonState = __t.object("DungeonState", {
+export const DungeonState = /*#__PURE__*/ __t.object("DungeonState", {
   entityId: __t.u64(),
   get location() {
     return OffsetCoordinatesSmallMessage;
@@ -2194,7 +2194,7 @@ export const DungeonState = __t.object("DungeonState", {
 });
 export type DungeonState = __Infer<typeof DungeonState>;
 
-export const ElevatorDesc = __t.object("ElevatorDesc", {
+export const ElevatorDesc = /*#__PURE__*/ __t.object("ElevatorDesc", {
   buildingId: __t.i32(),
   maxCliffHeight: __t.u32(),
   speed: __t.f32(),
@@ -2205,7 +2205,7 @@ export const ElevatorDesc = __t.object("ElevatorDesc", {
 });
 export type ElevatorDesc = __Infer<typeof ElevatorDesc>;
 
-export const EmoteDesc = __t.object("EmoteDesc", {
+export const EmoteDesc = /*#__PURE__*/ __t.object("EmoteDesc", {
   id: __t.i32(),
   name: __t.string(),
   animation: __t.string(),
@@ -2220,7 +2220,7 @@ export const EmoteDesc = __t.object("EmoteDesc", {
 });
 export type EmoteDesc = __Infer<typeof EmoteDesc>;
 
-export const EmoteStartEvent = __t.object("EmoteStartEvent", {
+export const EmoteStartEvent = /*#__PURE__*/ __t.object("EmoteStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerEmoteRequest;
@@ -2228,19 +2228,19 @@ export const EmoteStartEvent = __t.object("EmoteStartEvent", {
 });
 export type EmoteStartEvent = __Infer<typeof EmoteStartEvent>;
 
-export const EmpireAddCurrencyMsg = __t.object("EmpireAddCurrencyMsg", {
+export const EmpireAddCurrencyMsg = /*#__PURE__*/ __t.object("EmpireAddCurrencyMsg", {
   empireEntityId: __t.u64(),
   amount: __t.u32(),
 });
 export type EmpireAddCurrencyMsg = __Infer<typeof EmpireAddCurrencyMsg>;
 
-export const EmpireAddSiegeSuppliesRequest = __t.object("EmpireAddSiegeSuppliesRequest", {
+export const EmpireAddSiegeSuppliesRequest = /*#__PURE__*/ __t.object("EmpireAddSiegeSuppliesRequest", {
   buildingEntityId: __t.u64(),
   proxyEmpireEntityId: __t.option(__t.u64()),
 });
 export type EmpireAddSiegeSuppliesRequest = __Infer<typeof EmpireAddSiegeSuppliesRequest>;
 
-export const EmpireChunkState = __t.object("EmpireChunkState", {
+export const EmpireChunkState = /*#__PURE__*/ __t.object("EmpireChunkState", {
   chunkIndex: __t.u64(),
   empireEntityId: __t.u64(),
   watchtowerEntityId: __t.u64(),
@@ -2248,7 +2248,7 @@ export const EmpireChunkState = __t.object("EmpireChunkState", {
 export type EmpireChunkState = __Infer<typeof EmpireChunkState>;
 
 // The tagged union or sum type for the algebraic type `EmpireChunkStateOp`.
-export const EmpireChunkStateOp = __t.enum("EmpireChunkStateOp", {
+export const EmpireChunkStateOp = /*#__PURE__*/ __t.enum("EmpireChunkStateOp", {
   get Insert() {
     return EmpireChunkState;
   },
@@ -2258,7 +2258,7 @@ export const EmpireChunkStateOp = __t.enum("EmpireChunkStateOp", {
 });
 export type EmpireChunkStateOp = __Infer<typeof EmpireChunkStateOp>;
 
-export const EmpireClaimJoinMsg = __t.object("EmpireClaimJoinMsg", {
+export const EmpireClaimJoinMsg = /*#__PURE__*/ __t.object("EmpireClaimJoinMsg", {
   playerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   claimBuildingEntityId: __t.u64(),
@@ -2267,26 +2267,26 @@ export const EmpireClaimJoinMsg = __t.object("EmpireClaimJoinMsg", {
 });
 export type EmpireClaimJoinMsg = __Infer<typeof EmpireClaimJoinMsg>;
 
-export const EmpireCollectHexiteCapsuleMsg = __t.object("EmpireCollectHexiteCapsuleMsg", {
+export const EmpireCollectHexiteCapsuleMsg = /*#__PURE__*/ __t.object("EmpireCollectHexiteCapsuleMsg", {
   buildingEntityId: __t.u64(),
   playerEntityId: __t.u64(),
 });
 export type EmpireCollectHexiteCapsuleMsg = __Infer<typeof EmpireCollectHexiteCapsuleMsg>;
 
-export const EmpireCollectHexiteCapsuleRequest = __t.object("EmpireCollectHexiteCapsuleRequest", {
+export const EmpireCollectHexiteCapsuleRequest = /*#__PURE__*/ __t.object("EmpireCollectHexiteCapsuleRequest", {
   buildingEntityId: __t.u64(),
   playerEntityId: __t.u64(),
 });
 export type EmpireCollectHexiteCapsuleRequest = __Infer<typeof EmpireCollectHexiteCapsuleRequest>;
 
-export const EmpireColorDesc = __t.object("EmpireColorDesc", {
+export const EmpireColorDesc = /*#__PURE__*/ __t.object("EmpireColorDesc", {
   id: __t.i32(),
   colorArgb: __t.u64(),
   color2Argb: __t.option(__t.u64()),
 });
 export type EmpireColorDesc = __Infer<typeof EmpireColorDesc>;
 
-export const EmpireCreateBuildingMsg = __t.object("EmpireCreateBuildingMsg", {
+export const EmpireCreateBuildingMsg = /*#__PURE__*/ __t.object("EmpireCreateBuildingMsg", {
   get location() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -2297,7 +2297,7 @@ export const EmpireCreateBuildingMsg = __t.object("EmpireCreateBuildingMsg", {
 });
 export type EmpireCreateBuildingMsg = __Infer<typeof EmpireCreateBuildingMsg>;
 
-export const EmpireCreateMsg = __t.object("EmpireCreateMsg", {
+export const EmpireCreateMsg = /*#__PURE__*/ __t.object("EmpireCreateMsg", {
   playerEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
   empireName: __t.string(),
@@ -2308,7 +2308,7 @@ export const EmpireCreateMsg = __t.object("EmpireCreateMsg", {
 });
 export type EmpireCreateMsg = __Infer<typeof EmpireCreateMsg>;
 
-export const EmpireCreateRequest = __t.object("EmpireCreateRequest", {
+export const EmpireCreateRequest = /*#__PURE__*/ __t.object("EmpireCreateRequest", {
   buildingEntityId: __t.u64(),
   empireName: __t.string(),
   iconId: __t.i32(),
@@ -2318,7 +2318,7 @@ export const EmpireCreateRequest = __t.object("EmpireCreateRequest", {
 });
 export type EmpireCreateRequest = __Infer<typeof EmpireCreateRequest>;
 
-export const EmpireDonateItemMsg = __t.object("EmpireDonateItemMsg", {
+export const EmpireDonateItemMsg = /*#__PURE__*/ __t.object("EmpireDonateItemMsg", {
   playerEntityId: __t.u64(),
   itemId: __t.i32(),
   isCargo: __t.bool(),
@@ -2327,27 +2327,27 @@ export const EmpireDonateItemMsg = __t.object("EmpireDonateItemMsg", {
 });
 export type EmpireDonateItemMsg = __Infer<typeof EmpireDonateItemMsg>;
 
-export const EmpireDonateItemRequest = __t.object("EmpireDonateItemRequest", {
+export const EmpireDonateItemRequest = /*#__PURE__*/ __t.object("EmpireDonateItemRequest", {
   get fromPocket() {
     return PocketKey;
   },
 });
 export type EmpireDonateItemRequest = __Infer<typeof EmpireDonateItemRequest>;
 
-export const EmpireIconDesc = __t.object("EmpireIconDesc", {
+export const EmpireIconDesc = /*#__PURE__*/ __t.object("EmpireIconDesc", {
   id: __t.i32(),
   iconUnicode: __t.string(),
   isShape: __t.bool(),
 });
 export type EmpireIconDesc = __Infer<typeof EmpireIconDesc>;
 
-export const EmpireLowercaseNameState = __t.object("EmpireLowercaseNameState", {
+export const EmpireLowercaseNameState = /*#__PURE__*/ __t.object("EmpireLowercaseNameState", {
   entityId: __t.u64(),
   nameLowercase: __t.string(),
 });
 export type EmpireLowercaseNameState = __Infer<typeof EmpireLowercaseNameState>;
 
-export const EmpireNodeSiegeState = __t.object("EmpireNodeSiegeState", {
+export const EmpireNodeSiegeState = /*#__PURE__*/ __t.object("EmpireNodeSiegeState", {
   entityId: __t.u64(),
   buildingEntityId: __t.u64(),
   empireEntityId: __t.u64(),
@@ -2358,7 +2358,7 @@ export const EmpireNodeSiegeState = __t.object("EmpireNodeSiegeState", {
 export type EmpireNodeSiegeState = __Infer<typeof EmpireNodeSiegeState>;
 
 // The tagged union or sum type for the algebraic type `EmpireNodeSiegeStateOp`.
-export const EmpireNodeSiegeStateOp = __t.enum("EmpireNodeSiegeStateOp", {
+export const EmpireNodeSiegeStateOp = /*#__PURE__*/ __t.enum("EmpireNodeSiegeStateOp", {
   get Insert() {
     return EmpireNodeSiegeState;
   },
@@ -2368,7 +2368,7 @@ export const EmpireNodeSiegeStateOp = __t.enum("EmpireNodeSiegeStateOp", {
 });
 export type EmpireNodeSiegeStateOp = __Infer<typeof EmpireNodeSiegeStateOp>;
 
-export const EmpireNodeState = __t.object("EmpireNodeState", {
+export const EmpireNodeState = /*#__PURE__*/ __t.object("EmpireNodeState", {
   entityId: __t.u64(),
   empireEntityId: __t.u64(),
   chunkIndex: __t.u64(),
@@ -2382,7 +2382,7 @@ export const EmpireNodeState = __t.object("EmpireNodeState", {
 export type EmpireNodeState = __Infer<typeof EmpireNodeState>;
 
 // The tagged union or sum type for the algebraic type `EmpireNodeStateOp`.
-export const EmpireNodeStateOp = __t.enum("EmpireNodeStateOp", {
+export const EmpireNodeStateOp = /*#__PURE__*/ __t.enum("EmpireNodeStateOp", {
   get Insert() {
     return EmpireNodeState;
   },
@@ -2392,7 +2392,7 @@ export const EmpireNodeStateOp = __t.enum("EmpireNodeStateOp", {
 });
 export type EmpireNodeStateOp = __Infer<typeof EmpireNodeStateOp>;
 
-export const EmpireNotificationDesc = __t.object("EmpireNotificationDesc", {
+export const EmpireNotificationDesc = /*#__PURE__*/ __t.object("EmpireNotificationDesc", {
   id: __t.i32(),
   get notificationType() {
     return EmpireNotificationType;
@@ -2404,7 +2404,7 @@ export const EmpireNotificationDesc = __t.object("EmpireNotificationDesc", {
 export type EmpireNotificationDesc = __Infer<typeof EmpireNotificationDesc>;
 
 // The tagged union or sum type for the algebraic type `EmpireNotificationType`.
-export const EmpireNotificationType = __t.enum("EmpireNotificationType", {
+export const EmpireNotificationType = /*#__PURE__*/ __t.enum("EmpireNotificationType", {
   None: __t.unit(),
   NewMember: __t.unit(),
   MarkedForSiege: __t.unit(),
@@ -2424,14 +2424,14 @@ export const EmpireNotificationType = __t.enum("EmpireNotificationType", {
 export type EmpireNotificationType = __Infer<typeof EmpireNotificationType>;
 
 // The tagged union or sum type for the algebraic type `EmpireOwnerType`.
-export const EmpireOwnerType = __t.enum("EmpireOwnerType", {
+export const EmpireOwnerType = /*#__PURE__*/ __t.enum("EmpireOwnerType", {
   Player: __t.unit(),
   Npc: __t.unit(),
 });
 export type EmpireOwnerType = __Infer<typeof EmpireOwnerType>;
 
 // The tagged union or sum type for the algebraic type `EmpirePermission`.
-export const EmpirePermission = __t.enum("EmpirePermission", {
+export const EmpirePermission = /*#__PURE__*/ __t.enum("EmpirePermission", {
   SupplyNode: __t.unit(),
   CollectHexiteCapsule: __t.unit(),
   BuildWatchtower: __t.unit(),
@@ -2446,7 +2446,7 @@ export const EmpirePermission = __t.enum("EmpirePermission", {
 });
 export type EmpirePermission = __Infer<typeof EmpirePermission>;
 
-export const EmpirePlayerDataState = __t.object("EmpirePlayerDataState", {
+export const EmpirePlayerDataState = /*#__PURE__*/ __t.object("EmpirePlayerDataState", {
   entityId: __t.u64(),
   empireEntityId: __t.u64(),
   rank: __t.u8(),
@@ -2457,7 +2457,7 @@ export const EmpirePlayerDataState = __t.object("EmpirePlayerDataState", {
 export type EmpirePlayerDataState = __Infer<typeof EmpirePlayerDataState>;
 
 // The tagged union or sum type for the algebraic type `EmpirePlayerDataStateOp`.
-export const EmpirePlayerDataStateOp = __t.enum("EmpirePlayerDataStateOp", {
+export const EmpirePlayerDataStateOp = /*#__PURE__*/ __t.enum("EmpirePlayerDataStateOp", {
   get Insert() {
     return EmpirePlayerDataState;
   },
@@ -2467,7 +2467,7 @@ export const EmpirePlayerDataStateOp = __t.enum("EmpirePlayerDataStateOp", {
 });
 export type EmpirePlayerDataStateOp = __Infer<typeof EmpirePlayerDataStateOp>;
 
-export const EmpireQueueSuppliesMsg = __t.object("EmpireQueueSuppliesMsg", {
+export const EmpireQueueSuppliesMsg = /*#__PURE__*/ __t.object("EmpireQueueSuppliesMsg", {
   playerEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -2475,12 +2475,12 @@ export const EmpireQueueSuppliesMsg = __t.object("EmpireQueueSuppliesMsg", {
 });
 export type EmpireQueueSuppliesMsg = __Infer<typeof EmpireQueueSuppliesMsg>;
 
-export const EmpireQueueSuppliesRequest = __t.object("EmpireQueueSuppliesRequest", {
+export const EmpireQueueSuppliesRequest = /*#__PURE__*/ __t.object("EmpireQueueSuppliesRequest", {
   buildingEntityId: __t.u64(),
 });
 export type EmpireQueueSuppliesRequest = __Infer<typeof EmpireQueueSuppliesRequest>;
 
-export const EmpireRankDesc = __t.object("EmpireRankDesc", {
+export const EmpireRankDesc = /*#__PURE__*/ __t.object("EmpireRankDesc", {
   rank: __t.i32(),
   title: __t.string(),
   maxCount: __t.option(__t.i32()),
@@ -2488,7 +2488,7 @@ export const EmpireRankDesc = __t.object("EmpireRankDesc", {
 });
 export type EmpireRankDesc = __Infer<typeof EmpireRankDesc>;
 
-export const EmpireRankState = __t.object("EmpireRankState", {
+export const EmpireRankState = /*#__PURE__*/ __t.object("EmpireRankState", {
   entityId: __t.u64(),
   empireEntityId: __t.u64(),
   rank: __t.u8(),
@@ -2498,7 +2498,7 @@ export const EmpireRankState = __t.object("EmpireRankState", {
 export type EmpireRankState = __Infer<typeof EmpireRankState>;
 
 // The tagged union or sum type for the algebraic type `EmpireRankStateOp`.
-export const EmpireRankStateOp = __t.enum("EmpireRankStateOp", {
+export const EmpireRankStateOp = /*#__PURE__*/ __t.enum("EmpireRankStateOp", {
   get Insert() {
     return EmpireRankState;
   },
@@ -2508,12 +2508,12 @@ export const EmpireRankStateOp = __t.enum("EmpireRankStateOp", {
 });
 export type EmpireRankStateOp = __Infer<typeof EmpireRankStateOp>;
 
-export const EmpireRemoveCrownMsg = __t.object("EmpireRemoveCrownMsg", {
+export const EmpireRemoveCrownMsg = /*#__PURE__*/ __t.object("EmpireRemoveCrownMsg", {
   playerEntityId: __t.u64(),
 });
 export type EmpireRemoveCrownMsg = __Infer<typeof EmpireRemoveCrownMsg>;
 
-export const EmpireResupplyNodeMsg = __t.object("EmpireResupplyNodeMsg", {
+export const EmpireResupplyNodeMsg = /*#__PURE__*/ __t.object("EmpireResupplyNodeMsg", {
   buildingEntityId: __t.u64(),
   suppliesCount: __t.i32(),
   playerEntityId: __t.u64(),
@@ -2521,7 +2521,7 @@ export const EmpireResupplyNodeMsg = __t.object("EmpireResupplyNodeMsg", {
 });
 export type EmpireResupplyNodeMsg = __Infer<typeof EmpireResupplyNodeMsg>;
 
-export const EmpireResupplyNodeRequest = __t.object("EmpireResupplyNodeRequest", {
+export const EmpireResupplyNodeRequest = /*#__PURE__*/ __t.object("EmpireResupplyNodeRequest", {
   buildingEntityId: __t.u64(),
   get fromPocket() {
     return PocketKey;
@@ -2529,7 +2529,7 @@ export const EmpireResupplyNodeRequest = __t.object("EmpireResupplyNodeRequest",
 });
 export type EmpireResupplyNodeRequest = __Infer<typeof EmpireResupplyNodeRequest>;
 
-export const EmpireResupplyNodeStartEvent = __t.object("EmpireResupplyNodeStartEvent", {
+export const EmpireResupplyNodeStartEvent = /*#__PURE__*/ __t.object("EmpireResupplyNodeStartEvent", {
   actorId: __t.u64(),
   get request() {
     return EmpireResupplyNodeRequest;
@@ -2537,7 +2537,7 @@ export const EmpireResupplyNodeStartEvent = __t.object("EmpireResupplyNodeStartE
 });
 export type EmpireResupplyNodeStartEvent = __Infer<typeof EmpireResupplyNodeStartEvent>;
 
-export const EmpireSettlementState = __t.object("EmpireSettlementState", {
+export const EmpireSettlementState = /*#__PURE__*/ __t.object("EmpireSettlementState", {
   buildingEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   empireEntityId: __t.u64(),
@@ -2551,7 +2551,7 @@ export const EmpireSettlementState = __t.object("EmpireSettlementState", {
 export type EmpireSettlementState = __Infer<typeof EmpireSettlementState>;
 
 // The tagged union or sum type for the algebraic type `EmpireSettlementStateOp`.
-export const EmpireSettlementStateOp = __t.enum("EmpireSettlementStateOp", {
+export const EmpireSettlementStateOp = /*#__PURE__*/ __t.enum("EmpireSettlementStateOp", {
   get Insert() {
     return EmpireSettlementState;
   },
@@ -2561,7 +2561,7 @@ export const EmpireSettlementStateOp = __t.enum("EmpireSettlementStateOp", {
 });
 export type EmpireSettlementStateOp = __Infer<typeof EmpireSettlementStateOp>;
 
-export const EmpireSiegeAddSuppliesMsg = __t.object("EmpireSiegeAddSuppliesMsg", {
+export const EmpireSiegeAddSuppliesMsg = /*#__PURE__*/ __t.object("EmpireSiegeAddSuppliesMsg", {
   siegeEntityId: __t.u64(),
   playerEntityId: __t.u64(),
   supplies: __t.i32(),
@@ -2569,7 +2569,7 @@ export const EmpireSiegeAddSuppliesMsg = __t.object("EmpireSiegeAddSuppliesMsg",
 });
 export type EmpireSiegeAddSuppliesMsg = __Infer<typeof EmpireSiegeAddSuppliesMsg>;
 
-export const EmpireStartSiegeMsg = __t.object("EmpireStartSiegeMsg", {
+export const EmpireStartSiegeMsg = /*#__PURE__*/ __t.object("EmpireStartSiegeMsg", {
   get buildingCoord() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -2582,7 +2582,7 @@ export const EmpireStartSiegeMsg = __t.object("EmpireStartSiegeMsg", {
 });
 export type EmpireStartSiegeMsg = __Infer<typeof EmpireStartSiegeMsg>;
 
-export const EmpireStartSiegeRequest = __t.object("EmpireStartSiegeRequest", {
+export const EmpireStartSiegeRequest = /*#__PURE__*/ __t.object("EmpireStartSiegeRequest", {
   buildingEntityId: __t.u64(),
   get coord() {
     return OffsetCoordinatesSmallMessage;
@@ -2591,7 +2591,7 @@ export const EmpireStartSiegeRequest = __t.object("EmpireStartSiegeRequest", {
 });
 export type EmpireStartSiegeRequest = __Infer<typeof EmpireStartSiegeRequest>;
 
-export const EmpireState = __t.object("EmpireState", {
+export const EmpireState = /*#__PURE__*/ __t.object("EmpireState", {
   entityId: __t.u64(),
   capitalBuildingEntityId: __t.u64(),
   name: __t.string(),
@@ -2609,7 +2609,7 @@ export const EmpireState = __t.object("EmpireState", {
 export type EmpireState = __Infer<typeof EmpireState>;
 
 // The tagged union or sum type for the algebraic type `EmpireStateOp`.
-export const EmpireStateOp = __t.enum("EmpireStateOp", {
+export const EmpireStateOp = /*#__PURE__*/ __t.enum("EmpireStateOp", {
   get Insert() {
     return EmpireState;
   },
@@ -2619,13 +2619,13 @@ export const EmpireStateOp = __t.enum("EmpireStateOp", {
 });
 export type EmpireStateOp = __Infer<typeof EmpireStateOp>;
 
-export const EmpireSuppliesDesc = __t.object("EmpireSuppliesDesc", {
+export const EmpireSuppliesDesc = /*#__PURE__*/ __t.object("EmpireSuppliesDesc", {
   cargoId: __t.i32(),
   energy: __t.i32(),
 });
 export type EmpireSuppliesDesc = __Infer<typeof EmpireSuppliesDesc>;
 
-export const EmpireTerritoryDesc = __t.object("EmpireTerritoryDesc", {
+export const EmpireTerritoryDesc = /*#__PURE__*/ __t.object("EmpireTerritoryDesc", {
   id: __t.u8(),
   chunks: __t.u16(),
   ranks: __t.byteArray(),
@@ -2633,12 +2633,12 @@ export const EmpireTerritoryDesc = __t.object("EmpireTerritoryDesc", {
 });
 export type EmpireTerritoryDesc = __Infer<typeof EmpireTerritoryDesc>;
 
-export const EmpireUpdateEmperorCrownMsg = __t.object("EmpireUpdateEmperorCrownMsg", {
+export const EmpireUpdateEmperorCrownMsg = /*#__PURE__*/ __t.object("EmpireUpdateEmperorCrownMsg", {
   empireEntityId: __t.u64(),
 });
 export type EmpireUpdateEmperorCrownMsg = __Infer<typeof EmpireUpdateEmperorCrownMsg>;
 
-export const EmpireWithdrawItemMsg = __t.object("EmpireWithdrawItemMsg", {
+export const EmpireWithdrawItemMsg = /*#__PURE__*/ __t.object("EmpireWithdrawItemMsg", {
   playerEntityId: __t.u64(),
   itemId: __t.i32(),
   isCargo: __t.bool(),
@@ -2646,7 +2646,7 @@ export const EmpireWithdrawItemMsg = __t.object("EmpireWithdrawItemMsg", {
 });
 export type EmpireWithdrawItemMsg = __Infer<typeof EmpireWithdrawItemMsg>;
 
-export const EndGracePeriodTimer = __t.object("EndGracePeriodTimer", {
+export const EndGracePeriodTimer = /*#__PURE__*/ __t.object("EndGracePeriodTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   identity: __t.identity(),
@@ -2656,7 +2656,7 @@ export const EndGracePeriodTimer = __t.object("EndGracePeriodTimer", {
 });
 export type EndGracePeriodTimer = __Infer<typeof EndGracePeriodTimer>;
 
-export const EnemyAiParamsDesc = __t.object("EnemyAiParamsDesc", {
+export const EnemyAiParamsDesc = /*#__PURE__*/ __t.object("EnemyAiParamsDesc", {
   id: __t.i32(),
   get enemyType() {
     return EnemyType;
@@ -2675,13 +2675,13 @@ export const EnemyAiParamsDesc = __t.object("EnemyAiParamsDesc", {
 });
 export type EnemyAiParamsDesc = __Infer<typeof EnemyAiParamsDesc>;
 
-export const EnemyClearAggroRequest = __t.object("EnemyClearAggroRequest", {
+export const EnemyClearAggroRequest = /*#__PURE__*/ __t.object("EnemyClearAggroRequest", {
   entityId: __t.u64(),
   aggroEntityId: __t.option(__t.u64()),
 });
 export type EnemyClearAggroRequest = __Infer<typeof EnemyClearAggroRequest>;
 
-export const EnemyDesc = __t.object("EnemyDesc", {
+export const EnemyDesc = /*#__PURE__*/ __t.object("EnemyDesc", {
   enemyType: __t.i32(),
   name: __t.string(),
   pathfindingId: __t.i32(),
@@ -2731,7 +2731,7 @@ export const EnemyDesc = __t.object("EnemyDesc", {
 });
 export type EnemyDesc = __Infer<typeof EnemyDesc>;
 
-export const EnemyDespawnEvent = __t.object("EnemyDespawnEvent", {
+export const EnemyDespawnEvent = /*#__PURE__*/ __t.object("EnemyDespawnEvent", {
   entityId: __t.u64(),
   get enemyType() {
     return EnemyType;
@@ -2747,7 +2747,7 @@ export const EnemyDespawnEvent = __t.object("EnemyDespawnEvent", {
 });
 export type EnemyDespawnEvent = __Infer<typeof EnemyDespawnEvent>;
 
-export const EnemyDespawnTimer = __t.object("EnemyDespawnTimer", {
+export const EnemyDespawnTimer = /*#__PURE__*/ __t.object("EnemyDespawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   attackerEntityId: __t.u64(),
@@ -2755,7 +2755,7 @@ export const EnemyDespawnTimer = __t.object("EnemyDespawnTimer", {
 });
 export type EnemyDespawnTimer = __Infer<typeof EnemyDespawnTimer>;
 
-export const EnemyMobMonitorState = __t.object("EnemyMobMonitorState", {
+export const EnemyMobMonitorState = /*#__PURE__*/ __t.object("EnemyMobMonitorState", {
   entityId: __t.u64(),
   get enemyType() {
     return EnemyType;
@@ -2767,14 +2767,14 @@ export const EnemyMobMonitorState = __t.object("EnemyMobMonitorState", {
 });
 export type EnemyMobMonitorState = __Infer<typeof EnemyMobMonitorState>;
 
-export const EnemyMoveEvent = __t.object("EnemyMoveEvent", {
+export const EnemyMoveEvent = /*#__PURE__*/ __t.object("EnemyMoveEvent", {
   get request() {
     return EnemyMoveRequest;
   },
 });
 export type EnemyMoveEvent = __Infer<typeof EnemyMoveEvent>;
 
-export const EnemyMoveRequest = __t.object("EnemyMoveRequest", {
+export const EnemyMoveRequest = /*#__PURE__*/ __t.object("EnemyMoveRequest", {
   entityId: __t.u64(),
   chunkIndex: __t.u64(),
   get origin() {
@@ -2788,13 +2788,13 @@ export const EnemyMoveRequest = __t.object("EnemyMoveRequest", {
 });
 export type EnemyMoveRequest = __Infer<typeof EnemyMoveRequest>;
 
-export const EnemyRegenLoopTimer = __t.object("EnemyRegenLoopTimer", {
+export const EnemyRegenLoopTimer = /*#__PURE__*/ __t.object("EnemyRegenLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type EnemyRegenLoopTimer = __Infer<typeof EnemyRegenLoopTimer>;
 
-export const EnemyScalingDesc = __t.object("EnemyScalingDesc", {
+export const EnemyScalingDesc = /*#__PURE__*/ __t.object("EnemyScalingDesc", {
   id: __t.i32(),
   enemyTypeId: __t.i32(),
   requiredPlayersCount: __t.i32(),
@@ -2807,19 +2807,19 @@ export const EnemyScalingDesc = __t.object("EnemyScalingDesc", {
 });
 export type EnemyScalingDesc = __Infer<typeof EnemyScalingDesc>;
 
-export const EnemyScalingState = __t.object("EnemyScalingState", {
+export const EnemyScalingState = /*#__PURE__*/ __t.object("EnemyScalingState", {
   entityId: __t.u64(),
   enemyScalingId: __t.i32(),
 });
 export type EnemyScalingState = __Infer<typeof EnemyScalingState>;
 
-export const EnemySetHealthRequest = __t.object("EnemySetHealthRequest", {
+export const EnemySetHealthRequest = /*#__PURE__*/ __t.object("EnemySetHealthRequest", {
   entityId: __t.u64(),
   health: __t.i32(),
 });
 export type EnemySetHealthRequest = __Infer<typeof EnemySetHealthRequest>;
 
-export const EnemySpawnLootRequest = __t.object("EnemySpawnLootRequest", {
+export const EnemySpawnLootRequest = /*#__PURE__*/ __t.object("EnemySpawnLootRequest", {
   enemyType: __t.i32(),
   playerEntityId: __t.u64(),
   get lootCoordinates() {
@@ -2828,7 +2828,7 @@ export const EnemySpawnLootRequest = __t.object("EnemySpawnLootRequest", {
 });
 export type EnemySpawnLootRequest = __Infer<typeof EnemySpawnLootRequest>;
 
-export const EnemySpawnRequest = __t.object("EnemySpawnRequest", {
+export const EnemySpawnRequest = /*#__PURE__*/ __t.object("EnemySpawnRequest", {
   get enemyType() {
     return EnemyType;
   },
@@ -2839,7 +2839,7 @@ export const EnemySpawnRequest = __t.object("EnemySpawnRequest", {
 });
 export type EnemySpawnRequest = __Infer<typeof EnemySpawnRequest>;
 
-export const EnemyState = __t.object("EnemyState", {
+export const EnemyState = /*#__PURE__*/ __t.object("EnemyState", {
   entityId: __t.u64(),
   herdEntityId: __t.u64(),
   direction: __t.i32(),
@@ -2854,7 +2854,7 @@ export const EnemyState = __t.object("EnemyState", {
 export type EnemyState = __Infer<typeof EnemyState>;
 
 // The tagged union or sum type for the algebraic type `EnemyStatus`.
-export const EnemyStatus = __t.enum("EnemyStatus", {
+export const EnemyStatus = /*#__PURE__*/ __t.enum("EnemyStatus", {
   Inactive: __t.unit(),
   Idle: __t.unit(),
   ReturningToIdle: __t.unit(),
@@ -2866,7 +2866,7 @@ export const EnemyStatus = __t.enum("EnemyStatus", {
 export type EnemyStatus = __Infer<typeof EnemyStatus>;
 
 // The tagged union or sum type for the algebraic type `EnemyType`.
-export const EnemyType = __t.enum("EnemyType", {
+export const EnemyType = /*#__PURE__*/ __t.enum("EnemyType", {
   None: __t.unit(),
   PracticeDummy: __t.unit(),
   GrassBird: __t.unit(),
@@ -2932,7 +2932,7 @@ export const EnemyType = __t.enum("EnemyType", {
 });
 export type EnemyType = __Infer<typeof EnemyType>;
 
-export const EntityAttackRequest = __t.object("EntityAttackRequest", {
+export const EntityAttackRequest = /*#__PURE__*/ __t.object("EntityAttackRequest", {
   attackerEntityId: __t.u64(),
   defenderEntityId: __t.u64(),
   combatActionId: __t.i32(),
@@ -2945,7 +2945,7 @@ export const EntityAttackRequest = __t.object("EntityAttackRequest", {
 });
 export type EntityAttackRequest = __Infer<typeof EntityAttackRequest>;
 
-export const EntityAttackStartEvent = __t.object("EntityAttackStartEvent", {
+export const EntityAttackStartEvent = /*#__PURE__*/ __t.object("EntityAttackStartEvent", {
   get request() {
     return EntityAttackRequest;
   },
@@ -2953,7 +2953,7 @@ export const EntityAttackStartEvent = __t.object("EntityAttackStartEvent", {
 export type EntityAttackStartEvent = __Infer<typeof EntityAttackStartEvent>;
 
 // The tagged union or sum type for the algebraic type `EntityType`.
-export const EntityType = __t.enum("EntityType", {
+export const EntityType = /*#__PURE__*/ __t.enum("EntityType", {
   None: __t.unit(),
   Player: __t.unit(),
   Enemy: __t.unit(),
@@ -2963,13 +2963,13 @@ export const EntityType = __t.enum("EntityType", {
 });
 export type EntityType = __Infer<typeof EntityType>;
 
-export const EnvironmentDamageEvent = __t.object("EnvironmentDamageEvent", {
+export const EnvironmentDamageEvent = /*#__PURE__*/ __t.object("EnvironmentDamageEvent", {
   playerEntityId: __t.u64(),
   damage: __t.f32(),
 });
 export type EnvironmentDamageEvent = __Infer<typeof EnvironmentDamageEvent>;
 
-export const EnvironmentDebuffDesc = __t.object("EnvironmentDebuffDesc", {
+export const EnvironmentDebuffDesc = /*#__PURE__*/ __t.object("EnvironmentDebuffDesc", {
   buffId: __t.i32(),
   get resistanceType() {
     return EnvironmentResistanceType;
@@ -2982,20 +2982,20 @@ export const EnvironmentDebuffDesc = __t.object("EnvironmentDebuffDesc", {
 });
 export type EnvironmentDebuffDesc = __Infer<typeof EnvironmentDebuffDesc>;
 
-export const EnvironmentDebuffLoopTimer = __t.object("EnvironmentDebuffLoopTimer", {
+export const EnvironmentDebuffLoopTimer = /*#__PURE__*/ __t.object("EnvironmentDebuffLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type EnvironmentDebuffLoopTimer = __Infer<typeof EnvironmentDebuffLoopTimer>;
 
 // The tagged union or sum type for the algebraic type `EnvironmentResistanceType`.
-export const EnvironmentResistanceType = __t.enum("EnvironmentResistanceType", {
+export const EnvironmentResistanceType = /*#__PURE__*/ __t.enum("EnvironmentResistanceType", {
   Cold: __t.unit(),
   Heat: __t.unit(),
 });
 export type EnvironmentResistanceType = __Infer<typeof EnvironmentResistanceType>;
 
-export const EquipmentDesc = __t.object("EquipmentDesc", {
+export const EquipmentDesc = /*#__PURE__*/ __t.object("EquipmentDesc", {
   itemId: __t.i32(),
   get slots() {
     return __t.array(EquipmentSlotType);
@@ -3024,12 +3024,12 @@ export const EquipmentDesc = __t.object("EquipmentDesc", {
 });
 export type EquipmentDesc = __Infer<typeof EquipmentDesc>;
 
-export const EquipmentPresetKnowledgeDesc = __t.object("EquipmentPresetKnowledgeDesc", {
+export const EquipmentPresetKnowledgeDesc = /*#__PURE__*/ __t.object("EquipmentPresetKnowledgeDesc", {
   knowledgeId: __t.i32(),
 });
 export type EquipmentPresetKnowledgeDesc = __Infer<typeof EquipmentPresetKnowledgeDesc>;
 
-export const EquipmentPresetState = __t.object("EquipmentPresetState", {
+export const EquipmentPresetState = /*#__PURE__*/ __t.object("EquipmentPresetState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   index: __t.i32(),
@@ -3040,7 +3040,7 @@ export const EquipmentPresetState = __t.object("EquipmentPresetState", {
 });
 export type EquipmentPresetState = __Infer<typeof EquipmentPresetState>;
 
-export const EquipmentSlot = __t.object("EquipmentSlot", {
+export const EquipmentSlot = /*#__PURE__*/ __t.object("EquipmentSlot", {
   get item() {
     return __t.option(ItemStack);
   },
@@ -3051,7 +3051,7 @@ export const EquipmentSlot = __t.object("EquipmentSlot", {
 export type EquipmentSlot = __Infer<typeof EquipmentSlot>;
 
 // The tagged union or sum type for the algebraic type `EquipmentSlotType`.
-export const EquipmentSlotType = __t.enum("EquipmentSlotType", {
+export const EquipmentSlotType = /*#__PURE__*/ __t.enum("EquipmentSlotType", {
   MainHand: __t.unit(),
   OffHand: __t.unit(),
   HeadArtifact: __t.unit(),
@@ -3092,7 +3092,7 @@ export const EquipmentSlotType = __t.enum("EquipmentSlotType", {
 });
 export type EquipmentSlotType = __Infer<typeof EquipmentSlotType>;
 
-export const EquipmentState = __t.object("EquipmentState", {
+export const EquipmentState = /*#__PURE__*/ __t.object("EquipmentState", {
   entityId: __t.u64(),
   get equipmentSlots() {
     return __t.array(EquipmentSlot);
@@ -3101,26 +3101,26 @@ export const EquipmentState = __t.object("EquipmentState", {
 export type EquipmentState = __Infer<typeof EquipmentState>;
 
 // The tagged union or sum type for the algebraic type `EquipmentVisualType`.
-export const EquipmentVisualType = __t.enum("EquipmentVisualType", {
+export const EquipmentVisualType = /*#__PURE__*/ __t.enum("EquipmentVisualType", {
   MainHand: __t.unit(),
   OffHand: __t.unit(),
   Clothing: __t.unit(),
 });
 export type EquipmentVisualType = __Infer<typeof EquipmentVisualType>;
 
-export const ExperienceStack = __t.object("ExperienceStack", {
+export const ExperienceStack = /*#__PURE__*/ __t.object("ExperienceStack", {
   skillId: __t.i32(),
   quantity: __t.i32(),
 });
 export type ExperienceStack = __Infer<typeof ExperienceStack>;
 
-export const ExperienceStackF32 = __t.object("ExperienceStackF32", {
+export const ExperienceStackF32 = /*#__PURE__*/ __t.object("ExperienceStackF32", {
   skillId: __t.i32(),
   quantity: __t.f32(),
 });
 export type ExperienceStackF32 = __Infer<typeof ExperienceStackF32>;
 
-export const ExperienceState = __t.object("ExperienceState", {
+export const ExperienceState = /*#__PURE__*/ __t.object("ExperienceState", {
   entityId: __t.u64(),
   get experienceStacks() {
     return __t.array(ExperienceStack);
@@ -3128,14 +3128,14 @@ export const ExperienceState = __t.object("ExperienceState", {
 });
 export type ExperienceState = __Infer<typeof ExperienceState>;
 
-export const ExplorationChunksState = __t.object("ExplorationChunksState", {
+export const ExplorationChunksState = /*#__PURE__*/ __t.object("ExplorationChunksState", {
   entityId: __t.u64(),
   bitmap: __t.array(__t.u64()),
   exploredChunksCount: __t.i32(),
 });
 export type ExplorationChunksState = __Infer<typeof ExplorationChunksState>;
 
-export const ExplorationChunksStateV2 = __t.object("ExplorationChunksStateV2", {
+export const ExplorationChunksStateV2 = /*#__PURE__*/ __t.object("ExplorationChunksStateV2", {
   entityId: __t.u64(),
   bitmap: __t.array(__t.u64()),
   exploredChunksCount: __t.i32(),
@@ -3143,7 +3143,7 @@ export const ExplorationChunksStateV2 = __t.object("ExplorationChunksStateV2", {
 });
 export type ExplorationChunksStateV2 = __Infer<typeof ExplorationChunksStateV2>;
 
-export const ExtractEvent = __t.object("ExtractEvent", {
+export const ExtractEvent = /*#__PURE__*/ __t.object("ExtractEvent", {
   actorEntityId: __t.u64(),
   targetEntityId: __t.u64(),
   damage: __t.i32(),
@@ -3151,7 +3151,7 @@ export const ExtractEvent = __t.object("ExtractEvent", {
 });
 export type ExtractEvent = __Infer<typeof ExtractEvent>;
 
-export const ExtractOutcomeState = __t.object("ExtractOutcomeState", {
+export const ExtractOutcomeState = /*#__PURE__*/ __t.object("ExtractOutcomeState", {
   entityId: __t.u64(),
   targetEntityId: __t.u64(),
   lastTimestamp: __t.timestamp(),
@@ -3159,7 +3159,7 @@ export const ExtractOutcomeState = __t.object("ExtractOutcomeState", {
 });
 export type ExtractOutcomeState = __Infer<typeof ExtractOutcomeState>;
 
-export const ExtractOutcomeStateV2 = __t.object("ExtractOutcomeStateV2", {
+export const ExtractOutcomeStateV2 = /*#__PURE__*/ __t.object("ExtractOutcomeStateV2", {
   entityId: __t.u64(),
   targetEntityId: __t.u64(),
   lastTimestamp: __t.timestamp(),
@@ -3168,7 +3168,7 @@ export const ExtractOutcomeStateV2 = __t.object("ExtractOutcomeStateV2", {
 });
 export type ExtractOutcomeStateV2 = __Infer<typeof ExtractOutcomeStateV2>;
 
-export const ExtractStartEvent = __t.object("ExtractStartEvent", {
+export const ExtractStartEvent = /*#__PURE__*/ __t.object("ExtractStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerExtractRequest;
@@ -3176,13 +3176,13 @@ export const ExtractStartEvent = __t.object("ExtractStartEvent", {
 });
 export type ExtractStartEvent = __Infer<typeof ExtractStartEvent>;
 
-export const ExtractionBuffRequirement = __t.object("ExtractionBuffRequirement", {
+export const ExtractionBuffRequirement = /*#__PURE__*/ __t.object("ExtractionBuffRequirement", {
   buffId: __t.i32(),
   consume: __t.bool(),
 });
 export type ExtractionBuffRequirement = __Infer<typeof ExtractionBuffRequirement>;
 
-export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
+export const ExtractionRecipeDesc = /*#__PURE__*/ __t.object("ExtractionRecipeDesc", {
   id: __t.i32(),
   resourceId: __t.i32(),
   cargoId: __t.i32(),
@@ -3229,7 +3229,7 @@ export const ExtractionRecipeDesc = __t.object("ExtractionRecipeDesc", {
 });
 export type ExtractionRecipeDesc = __Infer<typeof ExtractionRecipeDesc>;
 
-export const ExtractionSpawnedPlaceable = __t.object("ExtractionSpawnedPlaceable", {
+export const ExtractionSpawnedPlaceable = /*#__PURE__*/ __t.object("ExtractionSpawnedPlaceable", {
   placeableId: __t.i32(),
   chance: __t.f32(),
   radiusMin: __t.i32(),
@@ -3237,14 +3237,14 @@ export const ExtractionSpawnedPlaceable = __t.object("ExtractionSpawnedPlaceable
 });
 export type ExtractionSpawnedPlaceable = __Infer<typeof ExtractionSpawnedPlaceable>;
 
-export const FloatHexTileMessage = __t.object("FloatHexTileMessage", {
+export const FloatHexTileMessage = /*#__PURE__*/ __t.object("FloatHexTileMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type FloatHexTileMessage = __Infer<typeof FloatHexTileMessage>;
 
-export const FloatingPlatformDesc = __t.object("FloatingPlatformDesc", {
+export const FloatingPlatformDesc = /*#__PURE__*/ __t.object("FloatingPlatformDesc", {
   buildingId: __t.i32(),
   tier: __t.i32(),
   minWaterDepth: __t.i16(),
@@ -3258,7 +3258,7 @@ export const FloatingPlatformDesc = __t.object("FloatingPlatformDesc", {
 });
 export type FloatingPlatformDesc = __Infer<typeof FloatingPlatformDesc>;
 
-export const FoodDesc = __t.object("FoodDesc", {
+export const FoodDesc = /*#__PURE__*/ __t.object("FoodDesc", {
   itemId: __t.i32(),
   hp: __t.f32(),
   upToHp: __t.f32(),
@@ -3277,7 +3277,7 @@ export const FoodDesc = __t.object("FoodDesc", {
 });
 export type FoodDesc = __Infer<typeof FoodDesc>;
 
-export const FootprintTile = __t.object("FootprintTile", {
+export const FootprintTile = /*#__PURE__*/ __t.object("FootprintTile", {
   x: __t.i32(),
   z: __t.i32(),
   get footprintType() {
@@ -3286,7 +3286,7 @@ export const FootprintTile = __t.object("FootprintTile", {
 });
 export type FootprintTile = __Infer<typeof FootprintTile>;
 
-export const FootprintTileState = __t.object("FootprintTileState", {
+export const FootprintTileState = /*#__PURE__*/ __t.object("FootprintTileState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   get footprintType() {
@@ -3296,7 +3296,7 @@ export const FootprintTileState = __t.object("FootprintTileState", {
 export type FootprintTileState = __Infer<typeof FootprintTileState>;
 
 // The tagged union or sum type for the algebraic type `FootprintType`.
-export const FootprintType = __t.enum("FootprintType", {
+export const FootprintType = /*#__PURE__*/ __t.enum("FootprintType", {
   Hitbox: __t.unit(),
   Walkable: __t.unit(),
   Perimeter: __t.unit(),
@@ -3305,7 +3305,7 @@ export const FootprintType = __t.enum("FootprintType", {
 });
 export type FootprintType = __Infer<typeof FootprintType>;
 
-export const ForceGenerateTypes = __t.object("ForceGenerateTypes", {
+export const ForceGenerateTypes = /*#__PURE__*/ __t.object("ForceGenerateTypes", {
   get hexDirection() {
     return HexDirection;
   },
@@ -3330,7 +3330,7 @@ export const ForceGenerateTypes = __t.object("ForceGenerateTypes", {
 });
 export type ForceGenerateTypes = __Infer<typeof ForceGenerateTypes>;
 
-export const FurnitureEmoteDesc = __t.object("FurnitureEmoteDesc", {
+export const FurnitureEmoteDesc = /*#__PURE__*/ __t.object("FurnitureEmoteDesc", {
   emoteId: __t.i32(),
   emoteLocationObjectName: __t.string(),
   actionName: __t.string(),
@@ -3338,24 +3338,24 @@ export const FurnitureEmoteDesc = __t.object("FurnitureEmoteDesc", {
 });
 export type FurnitureEmoteDesc = __Infer<typeof FurnitureEmoteDesc>;
 
-export const GateDesc = __t.object("GateDesc", {
+export const GateDesc = /*#__PURE__*/ __t.object("GateDesc", {
   buildingId: __t.i32(),
   smallPostAssetName: __t.string(),
 });
 export type GateDesc = __Infer<typeof GateDesc>;
 
-export const GatedFeature = __t.object("GatedFeature", {
+export const GatedFeature = /*#__PURE__*/ __t.object("GatedFeature", {
   feature: __t.string(),
 });
 export type GatedFeature = __Infer<typeof GatedFeature>;
 
-export const GlobalDeleteEmpireBuildingMsg = __t.object("GlobalDeleteEmpireBuildingMsg", {
+export const GlobalDeleteEmpireBuildingMsg = /*#__PURE__*/ __t.object("GlobalDeleteEmpireBuildingMsg", {
   playerEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
 });
 export type GlobalDeleteEmpireBuildingMsg = __Infer<typeof GlobalDeleteEmpireBuildingMsg>;
 
-export const GlobalSearchState = __t.object("GlobalSearchState", {
+export const GlobalSearchState = /*#__PURE__*/ __t.object("GlobalSearchState", {
   entityId: __t.u64(),
   foundEntityId: __t.u64(),
   foundEntityName: __t.string(),
@@ -3365,7 +3365,7 @@ export const GlobalSearchState = __t.object("GlobalSearchState", {
 });
 export type GlobalSearchState = __Infer<typeof GlobalSearchState>;
 
-export const Globals = __t.object("Globals", {
+export const Globals = /*#__PURE__*/ __t.object("Globals", {
   version: __t.i32(),
   entityPkCounter: __t.u64(),
   dimensionCounter: __t.u32(),
@@ -3374,13 +3374,13 @@ export const Globals = __t.object("Globals", {
 export type Globals = __Infer<typeof Globals>;
 
 // The tagged union or sum type for the algebraic type `GracePeriodType`.
-export const GracePeriodType = __t.enum("GracePeriodType", {
+export const GracePeriodType = /*#__PURE__*/ __t.enum("GracePeriodType", {
   SignIn: __t.unit(),
   QueueJoin: __t.unit(),
 });
 export type GracePeriodType = __Infer<typeof GracePeriodType>;
 
-export const GrantHubItemMsg = __t.object("GrantHubItemMsg", {
+export const GrantHubItemMsg = /*#__PURE__*/ __t.object("GrantHubItemMsg", {
   playerIdentity: __t.identity(),
   get itemType() {
     return HubItemType;
@@ -3390,20 +3390,20 @@ export const GrantHubItemMsg = __t.object("GrantHubItemMsg", {
 });
 export type GrantHubItemMsg = __Infer<typeof GrantHubItemMsg>;
 
-export const GrowthLoopTimer = __t.object("GrowthLoopTimer", {
+export const GrowthLoopTimer = /*#__PURE__*/ __t.object("GrowthLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type GrowthLoopTimer = __Infer<typeof GrowthLoopTimer>;
 
-export const GrowthState = __t.object("GrowthState", {
+export const GrowthState = /*#__PURE__*/ __t.object("GrowthState", {
   entityId: __t.u64(),
   endTimestamp: __t.timestamp(),
   growthRecipeId: __t.i32(),
 });
 export type GrowthState = __Infer<typeof GrowthState>;
 
-export const GrowthTimer = __t.object("GrowthTimer", {
+export const GrowthTimer = /*#__PURE__*/ __t.object("GrowthTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
@@ -3411,13 +3411,13 @@ export const GrowthTimer = __t.object("GrowthTimer", {
 });
 export type GrowthTimer = __Infer<typeof GrowthTimer>;
 
-export const HandEquipmentVisual = __t.object("HandEquipmentVisual", {
+export const HandEquipmentVisual = /*#__PURE__*/ __t.object("HandEquipmentVisual", {
   mainHand: __t.bool(),
   prefabNames: __t.array(__t.string()),
 });
 export type HandEquipmentVisual = __Infer<typeof HandEquipmentVisual>;
 
-export const HealthState = __t.object("HealthState", {
+export const HealthState = /*#__PURE__*/ __t.object("HealthState", {
   entityId: __t.u64(),
   lastHealthDecreaseTimestamp: __t.timestamp(),
   health: __t.f32(),
@@ -3425,7 +3425,7 @@ export const HealthState = __t.object("HealthState", {
 });
 export type HealthState = __Infer<typeof HealthState>;
 
-export const HerdState = __t.object("HerdState", {
+export const HerdState = /*#__PURE__*/ __t.object("HerdState", {
   entityId: __t.u64(),
   enemyAiParamsDescId: __t.i32(),
   currentPopulation: __t.i32(),
@@ -3436,7 +3436,7 @@ export const HerdState = __t.object("HerdState", {
 export type HerdState = __Infer<typeof HerdState>;
 
 // The tagged union or sum type for the algebraic type `HexDirection`.
-export const HexDirection = __t.enum("HexDirection", {
+export const HexDirection = /*#__PURE__*/ __t.enum("HexDirection", {
   Ne: __t.unit(),
   Ene: __t.unit(),
   E: __t.unit(),
@@ -3452,7 +3452,7 @@ export const HexDirection = __t.enum("HexDirection", {
 });
 export type HexDirection = __Infer<typeof HexDirection>;
 
-export const HexiteExchangeEntryDesc = __t.object("HexiteExchangeEntryDesc", {
+export const HexiteExchangeEntryDesc = /*#__PURE__*/ __t.object("HexiteExchangeEntryDesc", {
   id: __t.i32(),
   imageAddress: __t.string(),
   shardAmount: __t.u32(),
@@ -3463,7 +3463,7 @@ export const HexiteExchangeEntryDesc = __t.object("HexiteExchangeEntryDesc", {
 });
 export type HexiteExchangeEntryDesc = __Infer<typeof HexiteExchangeEntryDesc>;
 
-export const HideDeployableTimer = __t.object("HideDeployableTimer", {
+export const HideDeployableTimer = /*#__PURE__*/ __t.object("HideDeployableTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
@@ -3471,14 +3471,14 @@ export const HideDeployableTimer = __t.object("HideDeployableTimer", {
 export type HideDeployableTimer = __Infer<typeof HideDeployableTimer>;
 
 // The tagged union or sum type for the algebraic type `HubItemType`.
-export const HubItemType = __t.enum("HubItemType", {
+export const HubItemType = /*#__PURE__*/ __t.enum("HubItemType", {
   HexiteShards: __t.unit(),
   Collectible: __t.unit(),
   PremiumItem: __t.unit(),
 });
 export type HubItemType = __Infer<typeof HubItemType>;
 
-export const IdentityRole = __t.object("IdentityRole", {
+export const IdentityRole = /*#__PURE__*/ __t.object("IdentityRole", {
   identity: __t.identity(),
   get role() {
     return Role;
@@ -3487,7 +3487,7 @@ export const IdentityRole = __t.object("IdentityRole", {
 export type IdentityRole = __Infer<typeof IdentityRole>;
 
 // The tagged union or sum type for the algebraic type `IdentityRoleOp`.
-export const IdentityRoleOp = __t.enum("IdentityRoleOp", {
+export const IdentityRoleOp = /*#__PURE__*/ __t.enum("IdentityRoleOp", {
   get Insert() {
     return IdentityRole;
   },
@@ -3497,7 +3497,7 @@ export const IdentityRoleOp = __t.enum("IdentityRoleOp", {
 });
 export type IdentityRoleOp = __Infer<typeof IdentityRoleOp>;
 
-export const InfrastructureBatchMetrics = __t.object("InfrastructureBatchMetrics", {
+export const InfrastructureBatchMetrics = /*#__PURE__*/ __t.object("InfrastructureBatchMetrics", {
   id: __t.u8(),
   timestamp: __t.timestamp(),
   scannedTiles: __t.u32(),
@@ -3511,20 +3511,20 @@ export const InfrastructureBatchMetrics = __t.object("InfrastructureBatchMetrics
 });
 export type InfrastructureBatchMetrics = __Infer<typeof InfrastructureBatchMetrics>;
 
-export const InfrastructureBatchTimer = __t.object("InfrastructureBatchTimer", {
+export const InfrastructureBatchTimer = /*#__PURE__*/ __t.object("InfrastructureBatchTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type InfrastructureBatchTimer = __Infer<typeof InfrastructureBatchTimer>;
 
-export const InfrastructureCoverage = __t.object("InfrastructureCoverage", {
+export const InfrastructureCoverage = /*#__PURE__*/ __t.object("InfrastructureCoverage", {
   id: __t.u64(),
   chunkIndex: __t.u64(),
   buildingEntityId: __t.u64(),
 });
 export type InfrastructureCoverage = __Infer<typeof InfrastructureCoverage>;
 
-export const InfrastructureFuel = __t.object("InfrastructureFuel", {
+export const InfrastructureFuel = /*#__PURE__*/ __t.object("InfrastructureFuel", {
   itemId: __t.i32(),
   fuel: __t.f32(),
   get outputs() {
@@ -3533,20 +3533,20 @@ export const InfrastructureFuel = __t.object("InfrastructureFuel", {
 });
 export type InfrastructureFuel = __Infer<typeof InfrastructureFuel>;
 
-export const InfrastructureFuelState = __t.object("InfrastructureFuelState", {
+export const InfrastructureFuelState = /*#__PURE__*/ __t.object("InfrastructureFuelState", {
   entityId: __t.u64(),
   fuel: __t.f32(),
   updatedAt: __t.timestamp(),
 });
 export type InfrastructureFuelState = __Infer<typeof InfrastructureFuelState>;
 
-export const InfrastructureIndexState = __t.object("InfrastructureIndexState", {
+export const InfrastructureIndexState = /*#__PURE__*/ __t.object("InfrastructureIndexState", {
   id: __t.u8(),
   dirty: __t.bool(),
 });
 export type InfrastructureIndexState = __Infer<typeof InfrastructureIndexState>;
 
-export const InfrastructurePending = __t.object("InfrastructurePending", {
+export const InfrastructurePending = /*#__PURE__*/ __t.object("InfrastructurePending", {
   entityId: __t.u64(),
   placeableId: __t.i32(),
   x: __t.i32(),
@@ -3556,14 +3556,14 @@ export const InfrastructurePending = __t.object("InfrastructurePending", {
 });
 export type InfrastructurePending = __Infer<typeof InfrastructurePending>;
 
-export const InfrastructureRule = __t.object("InfrastructureRule", {
+export const InfrastructureRule = /*#__PURE__*/ __t.object("InfrastructureRule", {
   id: __t.u64(),
   placeableId: __t.i32(),
   interactionId: __t.i32(),
 });
 export type InfrastructureRule = __Infer<typeof InfrastructureRule>;
 
-export const InfrastructureScanJob = __t.object("InfrastructureScanJob", {
+export const InfrastructureScanJob = /*#__PURE__*/ __t.object("InfrastructureScanJob", {
   entityId: __t.u64(),
   indexed: __t.bool(),
   nextTile: __t.u32(),
@@ -3571,7 +3571,7 @@ export const InfrastructureScanJob = __t.object("InfrastructureScanJob", {
 });
 export type InfrastructureScanJob = __Infer<typeof InfrastructureScanJob>;
 
-export const InputItemStack = __t.object("InputItemStack", {
+export const InputItemStack = /*#__PURE__*/ __t.object("InputItemStack", {
   itemId: __t.i32(),
   quantity: __t.i32(),
   get itemType() {
@@ -3582,7 +3582,7 @@ export const InputItemStack = __t.object("InputItemStack", {
 });
 export type InputItemStack = __Infer<typeof InputItemStack>;
 
-export const InterModuleMessage = __t.object("InterModuleMessage", {
+export const InterModuleMessage = /*#__PURE__*/ __t.object("InterModuleMessage", {
   id: __t.u64(),
   to: __t.u8(),
   get contents() {
@@ -3591,20 +3591,20 @@ export const InterModuleMessage = __t.object("InterModuleMessage", {
 });
 export type InterModuleMessage = __Infer<typeof InterModuleMessage>;
 
-export const InterModuleMessageCounter = __t.object("InterModuleMessageCounter", {
+export const InterModuleMessageCounter = /*#__PURE__*/ __t.object("InterModuleMessageCounter", {
   moduleId: __t.u8(),
   lastProcessedMessageId: __t.u64(),
 });
 export type InterModuleMessageCounter = __Infer<typeof InterModuleMessageCounter>;
 
-export const InterModuleMessageErrors = __t.object("InterModuleMessageErrors", {
+export const InterModuleMessageErrors = /*#__PURE__*/ __t.object("InterModuleMessageErrors", {
   senderModuleId: __t.u8(),
   messageId: __t.u64(),
   error: __t.string(),
 });
 export type InterModuleMessageErrors = __Infer<typeof InterModuleMessageErrors>;
 
-export const InterModuleMessageV2 = __t.object("InterModuleMessageV2", {
+export const InterModuleMessageV2 = /*#__PURE__*/ __t.object("InterModuleMessageV2", {
   id: __t.u64(),
   to: __t.u8(),
   get contents() {
@@ -3613,7 +3613,7 @@ export const InterModuleMessageV2 = __t.object("InterModuleMessageV2", {
 });
 export type InterModuleMessageV2 = __Infer<typeof InterModuleMessageV2>;
 
-export const InterModuleMessageV3 = __t.object("InterModuleMessageV3", {
+export const InterModuleMessageV3 = /*#__PURE__*/ __t.object("InterModuleMessageV3", {
   id: __t.u64(),
   to: __t.u8(),
   get contents() {
@@ -3622,7 +3622,7 @@ export const InterModuleMessageV3 = __t.object("InterModuleMessageV3", {
 });
 export type InterModuleMessageV3 = __Infer<typeof InterModuleMessageV3>;
 
-export const InterModuleMessageV4 = __t.object("InterModuleMessageV4", {
+export const InterModuleMessageV4 = /*#__PURE__*/ __t.object("InterModuleMessageV4", {
   id: __t.u64(),
   to: __t.u8(),
   get contents() {
@@ -3631,7 +3631,7 @@ export const InterModuleMessageV4 = __t.object("InterModuleMessageV4", {
 });
 export type InterModuleMessageV4 = __Infer<typeof InterModuleMessageV4>;
 
-export const InterModuleMessageV5 = __t.object("InterModuleMessageV5", {
+export const InterModuleMessageV5 = /*#__PURE__*/ __t.object("InterModuleMessageV5", {
   id: __t.u64(),
   to: __t.u8(),
   get contents() {
@@ -3640,13 +3640,13 @@ export const InterModuleMessageV5 = __t.object("InterModuleMessageV5", {
 });
 export type InterModuleMessageV5 = __Infer<typeof InterModuleMessageV5>;
 
-export const InterModuleResponseMessageCounter = __t.object("InterModuleResponseMessageCounter", {
+export const InterModuleResponseMessageCounter = /*#__PURE__*/ __t.object("InterModuleResponseMessageCounter", {
   dstModuleId: __t.u8(),
   lastProcessedMessageId: __t.u64(),
 });
 export type InterModuleResponseMessageCounter = __Infer<typeof InterModuleResponseMessageCounter>;
 
-export const InterModuleTableUpdates = __t.object("InterModuleTableUpdates", {
+export const InterModuleTableUpdates = /*#__PURE__*/ __t.object("InterModuleTableUpdates", {
   get blockedIdentity() {
     return __t.option(__t.array(BlockedIdentityOp));
   },
@@ -3722,7 +3722,7 @@ export const InterModuleTableUpdates = __t.object("InterModuleTableUpdates", {
 });
 export type InterModuleTableUpdates = __Infer<typeof InterModuleTableUpdates>;
 
-export const InterModuleTableUpdatesV2 = __t.object("InterModuleTableUpdatesV2", {
+export const InterModuleTableUpdatesV2 = /*#__PURE__*/ __t.object("InterModuleTableUpdatesV2", {
   get blockedIdentity() {
     return __t.option(__t.array(BlockedIdentityOp));
   },
@@ -3801,13 +3801,13 @@ export const InterModuleTableUpdatesV2 = __t.object("InterModuleTableUpdatesV2",
 });
 export type InterModuleTableUpdatesV2 = __Infer<typeof InterModuleTableUpdatesV2>;
 
-export const InteriorCollapseTriggerState = __t.object("InteriorCollapseTriggerState", {
+export const InteriorCollapseTriggerState = /*#__PURE__*/ __t.object("InteriorCollapseTriggerState", {
   entityId: __t.u64(),
   dimensionNetworkEntityId: __t.u64(),
 });
 export type InteriorCollapseTriggerState = __Infer<typeof InteriorCollapseTriggerState>;
 
-export const InteriorEnvironmentDesc = __t.object("InteriorEnvironmentDesc", {
+export const InteriorEnvironmentDesc = /*#__PURE__*/ __t.object("InteriorEnvironmentDesc", {
   id: __t.i32(),
   name: __t.string(),
   skyboxMaterial: __t.string(),
@@ -3827,7 +3827,7 @@ export const InteriorEnvironmentDesc = __t.object("InteriorEnvironmentDesc", {
 });
 export type InteriorEnvironmentDesc = __Infer<typeof InteriorEnvironmentDesc>;
 
-export const InteriorInstanceDesc = __t.object("InteriorInstanceDesc", {
+export const InteriorInstanceDesc = /*#__PURE__*/ __t.object("InteriorInstanceDesc", {
   id: __t.i32(),
   interiorShapeId: __t.i32(),
   tier: __t.i32(),
@@ -3847,7 +3847,7 @@ export const InteriorInstanceDesc = __t.object("InteriorInstanceDesc", {
 });
 export type InteriorInstanceDesc = __Infer<typeof InteriorInstanceDesc>;
 
-export const InteriorNetworkDesc = __t.object("InteriorNetworkDesc", {
+export const InteriorNetworkDesc = /*#__PURE__*/ __t.object("InteriorNetworkDesc", {
   buildingId: __t.i32(),
   get dimensionType() {
     return DimensionType;
@@ -3860,14 +3860,14 @@ export const InteriorNetworkDesc = __t.object("InteriorNetworkDesc", {
 });
 export type InteriorNetworkDesc = __Infer<typeof InteriorNetworkDesc>;
 
-export const InteriorPlayerCountState = __t.object("InteriorPlayerCountState", {
+export const InteriorPlayerCountState = /*#__PURE__*/ __t.object("InteriorPlayerCountState", {
   entityId: __t.u64(),
   dimensionNetworkEntityId: __t.u64(),
   playerCount: __t.u32(),
 });
 export type InteriorPlayerCountState = __Infer<typeof InteriorPlayerCountState>;
 
-export const InteriorPortalConnectionsDesc = __t.object("InteriorPortalConnectionsDesc", {
+export const InteriorPortalConnectionsDesc = /*#__PURE__*/ __t.object("InteriorPortalConnectionsDesc", {
   id: __t.i32(),
   entranceSpawnId: __t.i32(),
   entrancePortalId: __t.i32(),
@@ -3876,7 +3876,7 @@ export const InteriorPortalConnectionsDesc = __t.object("InteriorPortalConnectio
 });
 export type InteriorPortalConnectionsDesc = __Infer<typeof InteriorPortalConnectionsDesc>;
 
-export const InteriorSetCollapsedTimer = __t.object("InteriorSetCollapsedTimer", {
+export const InteriorSetCollapsedTimer = /*#__PURE__*/ __t.object("InteriorSetCollapsedTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   dimensionNetworkEntityId: __t.u64(),
@@ -3884,7 +3884,7 @@ export const InteriorSetCollapsedTimer = __t.object("InteriorSetCollapsedTimer",
 });
 export type InteriorSetCollapsedTimer = __Infer<typeof InteriorSetCollapsedTimer>;
 
-export const InteriorShapeDesc = __t.object("InteriorShapeDesc", {
+export const InteriorShapeDesc = /*#__PURE__*/ __t.object("InteriorShapeDesc", {
   id: __t.i32(),
   get footprint() {
     return __t.array(FootprintTile);
@@ -3896,7 +3896,7 @@ export const InteriorShapeDesc = __t.object("InteriorShapeDesc", {
 });
 export type InteriorShapeDesc = __Infer<typeof InteriorShapeDesc>;
 
-export const InteriorSpawnDesc = __t.object("InteriorSpawnDesc", {
+export const InteriorSpawnDesc = /*#__PURE__*/ __t.object("InteriorSpawnDesc", {
   id: __t.i32(),
   name: __t.string(),
   interiorInstanceId: __t.i32(),
@@ -3923,7 +3923,7 @@ export const InteriorSpawnDesc = __t.object("InteriorSpawnDesc", {
 });
 export type InteriorSpawnDesc = __Infer<typeof InteriorSpawnDesc>;
 
-export const InteriorSpawnDestroyTriggerDesc = __t.object("InteriorSpawnDestroyTriggerDesc", {
+export const InteriorSpawnDestroyTriggerDesc = /*#__PURE__*/ __t.object("InteriorSpawnDestroyTriggerDesc", {
   id: __t.i32(),
   name: __t.string(),
   destroyedInteriorSpawnIds: __t.array(__t.i32()),
@@ -3933,7 +3933,7 @@ export const InteriorSpawnDestroyTriggerDesc = __t.object("InteriorSpawnDestroyT
 });
 export type InteriorSpawnDestroyTriggerDesc = __Infer<typeof InteriorSpawnDestroyTriggerDesc>;
 
-export const InteriorSpawnRandomGroupDesc = __t.object("InteriorSpawnRandomGroupDesc", {
+export const InteriorSpawnRandomGroupDesc = /*#__PURE__*/ __t.object("InteriorSpawnRandomGroupDesc", {
   id: __t.i32(),
   name: __t.string(),
   resourceClumpIds: __t.array(__t.i32()),
@@ -3941,7 +3941,7 @@ export const InteriorSpawnRandomGroupDesc = __t.object("InteriorSpawnRandomGroup
 export type InteriorSpawnRandomGroupDesc = __Infer<typeof InteriorSpawnRandomGroupDesc>;
 
 // The tagged union or sum type for the algebraic type `InteriorSpawnType`.
-export const InteriorSpawnType = __t.enum("InteriorSpawnType", {
+export const InteriorSpawnType = /*#__PURE__*/ __t.enum("InteriorSpawnType", {
   Undefined: __t.unit(),
   Traveler: __t.unit(),
   Chest: __t.unit(),
@@ -3953,7 +3953,7 @@ export const InteriorSpawnType = __t.enum("InteriorSpawnType", {
 });
 export type InteriorSpawnType = __Infer<typeof InteriorSpawnType>;
 
-export const InteriorSpawnedResourceState = __t.object("InteriorSpawnedResourceState", {
+export const InteriorSpawnedResourceState = /*#__PURE__*/ __t.object("InteriorSpawnedResourceState", {
   entityId: __t.u64(),
   interiorSpawnDescId: __t.i32(),
   dimensionId: __t.u32(),
@@ -3962,7 +3962,7 @@ export const InteriorSpawnedResourceState = __t.object("InteriorSpawnedResourceS
 });
 export type InteriorSpawnedResourceState = __Infer<typeof InteriorSpawnedResourceState>;
 
-export const InventoryState = __t.object("InventoryState", {
+export const InventoryState = /*#__PURE__*/ __t.object("InventoryState", {
   entityId: __t.u64(),
   get pockets() {
     return __t.array(Pocket);
@@ -3975,13 +3975,13 @@ export const InventoryState = __t.object("InventoryState", {
 export type InventoryState = __Infer<typeof InventoryState>;
 
 // The tagged union or sum type for the algebraic type `ItemConversionLocationContext`.
-export const ItemConversionLocationContext = __t.enum("ItemConversionLocationContext", {
+export const ItemConversionLocationContext = /*#__PURE__*/ __t.enum("ItemConversionLocationContext", {
   None: __t.unit(),
   Water: __t.unit(),
 });
 export type ItemConversionLocationContext = __Infer<typeof ItemConversionLocationContext>;
 
-export const ItemConversionRecipeDesc = __t.object("ItemConversionRecipeDesc", {
+export const ItemConversionRecipeDesc = /*#__PURE__*/ __t.object("ItemConversionRecipeDesc", {
   id: __t.i32(),
   name: __t.string(),
   timeCost: __t.u32(),
@@ -4001,7 +4001,7 @@ export const ItemConversionRecipeDesc = __t.object("ItemConversionRecipeDesc", {
 });
 export type ItemConversionRecipeDesc = __Infer<typeof ItemConversionRecipeDesc>;
 
-export const ItemConvertStartEvent = __t.object("ItemConvertStartEvent", {
+export const ItemConvertStartEvent = /*#__PURE__*/ __t.object("ItemConvertStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerItemConvertRequest;
@@ -4009,7 +4009,7 @@ export const ItemConvertStartEvent = __t.object("ItemConvertStartEvent", {
 });
 export type ItemConvertStartEvent = __Infer<typeof ItemConvertStartEvent>;
 
-export const ItemDesc = __t.object("ItemDesc", {
+export const ItemDesc = /*#__PURE__*/ __t.object("ItemDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -4030,7 +4030,7 @@ export const ItemDesc = __t.object("ItemDesc", {
 });
 export type ItemDesc = __Infer<typeof ItemDesc>;
 
-export const ItemListDesc = __t.object("ItemListDesc", {
+export const ItemListDesc = /*#__PURE__*/ __t.object("ItemListDesc", {
   id: __t.i32(),
   name: __t.string(),
   get possibilities() {
@@ -4039,7 +4039,7 @@ export const ItemListDesc = __t.object("ItemListDesc", {
 });
 export type ItemListDesc = __Infer<typeof ItemListDesc>;
 
-export const ItemListPossibility = __t.object("ItemListPossibility", {
+export const ItemListPossibility = /*#__PURE__*/ __t.object("ItemListPossibility", {
   probability: __t.f32(),
   get items() {
     return __t.array(ItemStack);
@@ -4047,7 +4047,7 @@ export const ItemListPossibility = __t.object("ItemListPossibility", {
 });
 export type ItemListPossibility = __Infer<typeof ItemListPossibility>;
 
-export const ItemStack = __t.object("ItemStack", {
+export const ItemStack = /*#__PURE__*/ __t.object("ItemStack", {
   itemId: __t.i32(),
   quantity: __t.i32(),
   get itemType() {
@@ -4057,7 +4057,7 @@ export const ItemStack = __t.object("ItemStack", {
 });
 export type ItemStack = __Infer<typeof ItemStack>;
 
-export const ItemStackCompletionCondition = __t.object("ItemStackCompletionCondition", {
+export const ItemStackCompletionCondition = /*#__PURE__*/ __t.object("ItemStackCompletionCondition", {
   get itemStack() {
     return ItemStack;
   },
@@ -4066,13 +4066,13 @@ export const ItemStackCompletionCondition = __t.object("ItemStackCompletionCondi
 export type ItemStackCompletionCondition = __Infer<typeof ItemStackCompletionCondition>;
 
 // The tagged union or sum type for the algebraic type `ItemType`.
-export const ItemType = __t.enum("ItemType", {
+export const ItemType = /*#__PURE__*/ __t.enum("ItemType", {
   Item: __t.unit(),
   Cargo: __t.unit(),
 });
 export type ItemType = __Infer<typeof ItemType>;
 
-export const KnowledgeAchievementState = __t.object("KnowledgeAchievementState", {
+export const KnowledgeAchievementState = /*#__PURE__*/ __t.object("KnowledgeAchievementState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4080,7 +4080,7 @@ export const KnowledgeAchievementState = __t.object("KnowledgeAchievementState",
 });
 export type KnowledgeAchievementState = __Infer<typeof KnowledgeAchievementState>;
 
-export const KnowledgeBattleActionState = __t.object("KnowledgeBattleActionState", {
+export const KnowledgeBattleActionState = /*#__PURE__*/ __t.object("KnowledgeBattleActionState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4088,7 +4088,7 @@ export const KnowledgeBattleActionState = __t.object("KnowledgeBattleActionState
 });
 export type KnowledgeBattleActionState = __Infer<typeof KnowledgeBattleActionState>;
 
-export const KnowledgeBuildingState = __t.object("KnowledgeBuildingState", {
+export const KnowledgeBuildingState = /*#__PURE__*/ __t.object("KnowledgeBuildingState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4096,7 +4096,7 @@ export const KnowledgeBuildingState = __t.object("KnowledgeBuildingState", {
 });
 export type KnowledgeBuildingState = __Infer<typeof KnowledgeBuildingState>;
 
-export const KnowledgeCargoState = __t.object("KnowledgeCargoState", {
+export const KnowledgeCargoState = /*#__PURE__*/ __t.object("KnowledgeCargoState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4104,7 +4104,7 @@ export const KnowledgeCargoState = __t.object("KnowledgeCargoState", {
 });
 export type KnowledgeCargoState = __Infer<typeof KnowledgeCargoState>;
 
-export const KnowledgeClaimState = __t.object("KnowledgeClaimState", {
+export const KnowledgeClaimState = /*#__PURE__*/ __t.object("KnowledgeClaimState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntityEntry);
@@ -4112,7 +4112,7 @@ export const KnowledgeClaimState = __t.object("KnowledgeClaimState", {
 });
 export type KnowledgeClaimState = __Infer<typeof KnowledgeClaimState>;
 
-export const KnowledgeConstructionState = __t.object("KnowledgeConstructionState", {
+export const KnowledgeConstructionState = /*#__PURE__*/ __t.object("KnowledgeConstructionState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4120,7 +4120,7 @@ export const KnowledgeConstructionState = __t.object("KnowledgeConstructionState
 });
 export type KnowledgeConstructionState = __Infer<typeof KnowledgeConstructionState>;
 
-export const KnowledgeCraftState = __t.object("KnowledgeCraftState", {
+export const KnowledgeCraftState = /*#__PURE__*/ __t.object("KnowledgeCraftState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4128,7 +4128,7 @@ export const KnowledgeCraftState = __t.object("KnowledgeCraftState", {
 });
 export type KnowledgeCraftState = __Infer<typeof KnowledgeCraftState>;
 
-export const KnowledgeDeployableState = __t.object("KnowledgeDeployableState", {
+export const KnowledgeDeployableState = /*#__PURE__*/ __t.object("KnowledgeDeployableState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4136,7 +4136,7 @@ export const KnowledgeDeployableState = __t.object("KnowledgeDeployableState", {
 });
 export type KnowledgeDeployableState = __Infer<typeof KnowledgeDeployableState>;
 
-export const KnowledgeEnemyState = __t.object("KnowledgeEnemyState", {
+export const KnowledgeEnemyState = /*#__PURE__*/ __t.object("KnowledgeEnemyState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4144,7 +4144,7 @@ export const KnowledgeEnemyState = __t.object("KnowledgeEnemyState", {
 });
 export type KnowledgeEnemyState = __Infer<typeof KnowledgeEnemyState>;
 
-export const KnowledgeEntityEntry = __t.object("KnowledgeEntityEntry", {
+export const KnowledgeEntityEntry = /*#__PURE__*/ __t.object("KnowledgeEntityEntry", {
   entityId: __t.u64(),
   get state() {
     return KnowledgeState;
@@ -4152,7 +4152,7 @@ export const KnowledgeEntityEntry = __t.object("KnowledgeEntityEntry", {
 });
 export type KnowledgeEntityEntry = __Infer<typeof KnowledgeEntityEntry>;
 
-export const KnowledgeEntry = __t.object("KnowledgeEntry", {
+export const KnowledgeEntry = /*#__PURE__*/ __t.object("KnowledgeEntry", {
   id: __t.i32(),
   get state() {
     return KnowledgeState;
@@ -4160,7 +4160,7 @@ export const KnowledgeEntry = __t.object("KnowledgeEntry", {
 });
 export type KnowledgeEntry = __Infer<typeof KnowledgeEntry>;
 
-export const KnowledgeExtractState = __t.object("KnowledgeExtractState", {
+export const KnowledgeExtractState = /*#__PURE__*/ __t.object("KnowledgeExtractState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4168,7 +4168,7 @@ export const KnowledgeExtractState = __t.object("KnowledgeExtractState", {
 });
 export type KnowledgeExtractState = __Infer<typeof KnowledgeExtractState>;
 
-export const KnowledgeItemState = __t.object("KnowledgeItemState", {
+export const KnowledgeItemState = /*#__PURE__*/ __t.object("KnowledgeItemState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4176,7 +4176,7 @@ export const KnowledgeItemState = __t.object("KnowledgeItemState", {
 });
 export type KnowledgeItemState = __Infer<typeof KnowledgeItemState>;
 
-export const KnowledgeLocationEntry = __t.object("KnowledgeLocationEntry", {
+export const KnowledgeLocationEntry = /*#__PURE__*/ __t.object("KnowledgeLocationEntry", {
   get location() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -4186,7 +4186,7 @@ export const KnowledgeLocationEntry = __t.object("KnowledgeLocationEntry", {
 });
 export type KnowledgeLocationEntry = __Infer<typeof KnowledgeLocationEntry>;
 
-export const KnowledgeLoreState = __t.object("KnowledgeLoreState", {
+export const KnowledgeLoreState = /*#__PURE__*/ __t.object("KnowledgeLoreState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4194,7 +4194,7 @@ export const KnowledgeLoreState = __t.object("KnowledgeLoreState", {
 });
 export type KnowledgeLoreState = __Infer<typeof KnowledgeLoreState>;
 
-export const KnowledgeNpcState = __t.object("KnowledgeNpcState", {
+export const KnowledgeNpcState = /*#__PURE__*/ __t.object("KnowledgeNpcState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4202,7 +4202,7 @@ export const KnowledgeNpcState = __t.object("KnowledgeNpcState", {
 });
 export type KnowledgeNpcState = __Infer<typeof KnowledgeNpcState>;
 
-export const KnowledgePavingState = __t.object("KnowledgePavingState", {
+export const KnowledgePavingState = /*#__PURE__*/ __t.object("KnowledgePavingState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4210,7 +4210,7 @@ export const KnowledgePavingState = __t.object("KnowledgePavingState", {
 });
 export type KnowledgePavingState = __Infer<typeof KnowledgePavingState>;
 
-export const KnowledgePillarShapingState = __t.object("KnowledgePillarShapingState", {
+export const KnowledgePillarShapingState = /*#__PURE__*/ __t.object("KnowledgePillarShapingState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4218,7 +4218,7 @@ export const KnowledgePillarShapingState = __t.object("KnowledgePillarShapingSta
 });
 export type KnowledgePillarShapingState = __Infer<typeof KnowledgePillarShapingState>;
 
-export const KnowledgeResourcePlacementState = __t.object("KnowledgeResourcePlacementState", {
+export const KnowledgeResourcePlacementState = /*#__PURE__*/ __t.object("KnowledgeResourcePlacementState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4226,7 +4226,7 @@ export const KnowledgeResourcePlacementState = __t.object("KnowledgeResourcePlac
 });
 export type KnowledgeResourcePlacementState = __Infer<typeof KnowledgeResourcePlacementState>;
 
-export const KnowledgeResourceState = __t.object("KnowledgeResourceState", {
+export const KnowledgeResourceState = /*#__PURE__*/ __t.object("KnowledgeResourceState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4234,7 +4234,7 @@ export const KnowledgeResourceState = __t.object("KnowledgeResourceState", {
 });
 export type KnowledgeResourceState = __Infer<typeof KnowledgeResourceState>;
 
-export const KnowledgeRuinsState = __t.object("KnowledgeRuinsState", {
+export const KnowledgeRuinsState = /*#__PURE__*/ __t.object("KnowledgeRuinsState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeLocationEntry);
@@ -4242,7 +4242,7 @@ export const KnowledgeRuinsState = __t.object("KnowledgeRuinsState", {
 });
 export type KnowledgeRuinsState = __Infer<typeof KnowledgeRuinsState>;
 
-export const KnowledgeScrollDesc = __t.object("KnowledgeScrollDesc", {
+export const KnowledgeScrollDesc = /*#__PURE__*/ __t.object("KnowledgeScrollDesc", {
   itemId: __t.i32(),
   scrollType: __t.i32(),
   secondaryKnowledgeId: __t.i32(),
@@ -4254,13 +4254,13 @@ export const KnowledgeScrollDesc = __t.object("KnowledgeScrollDesc", {
 });
 export type KnowledgeScrollDesc = __Infer<typeof KnowledgeScrollDesc>;
 
-export const KnowledgeScrollTypeDesc = __t.object("KnowledgeScrollTypeDesc", {
+export const KnowledgeScrollTypeDesc = /*#__PURE__*/ __t.object("KnowledgeScrollTypeDesc", {
   id: __t.i32(),
   name: __t.string(),
 });
 export type KnowledgeScrollTypeDesc = __Infer<typeof KnowledgeScrollTypeDesc>;
 
-export const KnowledgeSecondaryState = __t.object("KnowledgeSecondaryState", {
+export const KnowledgeSecondaryState = /*#__PURE__*/ __t.object("KnowledgeSecondaryState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4268,7 +4268,7 @@ export const KnowledgeSecondaryState = __t.object("KnowledgeSecondaryState", {
 });
 export type KnowledgeSecondaryState = __Infer<typeof KnowledgeSecondaryState>;
 
-export const KnowledgeStatModifierDesc = __t.object("KnowledgeStatModifierDesc", {
+export const KnowledgeStatModifierDesc = /*#__PURE__*/ __t.object("KnowledgeStatModifierDesc", {
   secondaryKnowledgeId: __t.i32(),
   get stats() {
     return __t.array(CsvStatEntry);
@@ -4277,14 +4277,14 @@ export const KnowledgeStatModifierDesc = __t.object("KnowledgeStatModifierDesc",
 export type KnowledgeStatModifierDesc = __Infer<typeof KnowledgeStatModifierDesc>;
 
 // The tagged union or sum type for the algebraic type `KnowledgeState`.
-export const KnowledgeState = __t.enum("KnowledgeState", {
+export const KnowledgeState = /*#__PURE__*/ __t.enum("KnowledgeState", {
   Unknown: __t.unit(),
   Discovered: __t.unit(),
   Acquired: __t.unit(),
 });
 export type KnowledgeState = __Infer<typeof KnowledgeState>;
 
-export const KnowledgeVaultState = __t.object("KnowledgeVaultState", {
+export const KnowledgeVaultState = /*#__PURE__*/ __t.object("KnowledgeVaultState", {
   entityId: __t.u64(),
   get entries() {
     return __t.array(KnowledgeEntry);
@@ -4292,26 +4292,26 @@ export const KnowledgeVaultState = __t.object("KnowledgeVaultState", {
 });
 export type KnowledgeVaultState = __Infer<typeof KnowledgeVaultState>;
 
-export const LargeHexTileMessage = __t.object("LargeHexTileMessage", {
+export const LargeHexTileMessage = /*#__PURE__*/ __t.object("LargeHexTileMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type LargeHexTileMessage = __Infer<typeof LargeHexTileMessage>;
 
-export const LevelRequirement = __t.object("LevelRequirement", {
+export const LevelRequirement = /*#__PURE__*/ __t.object("LevelRequirement", {
   skillId: __t.i32(),
   level: __t.i32(),
 });
 export type LevelRequirement = __Infer<typeof LevelRequirement>;
 
-export const LightSourceState = __t.object("LightSourceState", {
+export const LightSourceState = /*#__PURE__*/ __t.object("LightSourceState", {
   entityId: __t.u64(),
   radius: __t.f32(),
 });
 export type LightSourceState = __Infer<typeof LightSourceState>;
 
-export const LocationCache = __t.object("LocationCache", {
+export const LocationCache = /*#__PURE__*/ __t.object("LocationCache", {
   version: __t.i32(),
   get tradingPostLocations() {
     return __t.array(SmallHexTileMessage);
@@ -4333,7 +4333,7 @@ export const LocationCache = __t.object("LocationCache", {
 });
 export type LocationCache = __Infer<typeof LocationCache>;
 
-export const LocationState = __t.object("LocationState", {
+export const LocationState = /*#__PURE__*/ __t.object("LocationState", {
   entityId: __t.u64(),
   chunkIndex: __t.u64(),
   x: __t.i32(),
@@ -4343,7 +4343,7 @@ export const LocationState = __t.object("LocationState", {
 export type LocationState = __Infer<typeof LocationState>;
 
 // The tagged union or sum type for the algebraic type `LocationStateOp`.
-export const LocationStateOp = __t.enum("LocationStateOp", {
+export const LocationStateOp = /*#__PURE__*/ __t.enum("LocationStateOp", {
   get Insert() {
     return LocationState;
   },
@@ -4353,7 +4353,7 @@ export const LocationStateOp = __t.enum("LocationStateOp", {
 });
 export type LocationStateOp = __Infer<typeof LocationStateOp>;
 
-export const LootChestDesc = __t.object("LootChestDesc", {
+export const LootChestDesc = /*#__PURE__*/ __t.object("LootChestDesc", {
   id: __t.i32(),
   name: __t.string(),
   chestRarity: __t.i32(),
@@ -4362,7 +4362,7 @@ export const LootChestDesc = __t.object("LootChestDesc", {
 });
 export type LootChestDesc = __Infer<typeof LootChestDesc>;
 
-export const LootChestDespawnTimer = __t.object("LootChestDespawnTimer", {
+export const LootChestDespawnTimer = /*#__PURE__*/ __t.object("LootChestDespawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   lootChestEntityId: __t.u64(),
@@ -4370,7 +4370,7 @@ export const LootChestDespawnTimer = __t.object("LootChestDespawnTimer", {
 });
 export type LootChestDespawnTimer = __Infer<typeof LootChestDespawnTimer>;
 
-export const LootChestSpawnTimer = __t.object("LootChestSpawnTimer", {
+export const LootChestSpawnTimer = /*#__PURE__*/ __t.object("LootChestSpawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   buildingSpawnId: __t.i32(),
@@ -4378,7 +4378,7 @@ export const LootChestSpawnTimer = __t.object("LootChestSpawnTimer", {
 });
 export type LootChestSpawnTimer = __Infer<typeof LootChestSpawnTimer>;
 
-export const LootChestState = __t.object("LootChestState", {
+export const LootChestState = /*#__PURE__*/ __t.object("LootChestState", {
   entityId: __t.u64(),
   buildingEntityId: __t.u64(),
   lootChestId: __t.i32(),
@@ -4387,13 +4387,13 @@ export const LootChestState = __t.object("LootChestState", {
 });
 export type LootChestState = __Infer<typeof LootChestState>;
 
-export const LootRarityDesc = __t.object("LootRarityDesc", {
+export const LootRarityDesc = /*#__PURE__*/ __t.object("LootRarityDesc", {
   id: __t.i32(),
   name: __t.string(),
 });
 export type LootRarityDesc = __Infer<typeof LootRarityDesc>;
 
-export const LootTableDesc = __t.object("LootTableDesc", {
+export const LootTableDesc = /*#__PURE__*/ __t.object("LootTableDesc", {
   id: __t.i32(),
   lootRarity: __t.i32(),
   get lootItemStacks() {
@@ -4402,7 +4402,7 @@ export const LootTableDesc = __t.object("LootTableDesc", {
 });
 export type LootTableDesc = __Infer<typeof LootTableDesc>;
 
-export const LostItemsState = __t.object("LostItemsState", {
+export const LostItemsState = /*#__PURE__*/ __t.object("LostItemsState", {
   inventoryEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
   get location() {
@@ -4412,13 +4412,13 @@ export const LostItemsState = __t.object("LostItemsState", {
 export type LostItemsState = __Infer<typeof LostItemsState>;
 
 // The tagged union or sum type for the algebraic type `MarketOrderType`.
-export const MarketOrderType = __t.enum("MarketOrderType", {
+export const MarketOrderType = /*#__PURE__*/ __t.enum("MarketOrderType", {
   BuyOrder: __t.unit(),
   SellOrder: __t.unit(),
 });
 export type MarketOrderType = __Infer<typeof MarketOrderType>;
 
-export const MarketTradeEvent = __t.object("MarketTradeEvent", {
+export const MarketTradeEvent = /*#__PURE__*/ __t.object("MarketTradeEvent", {
   claimEntityId: __t.u64(),
   listingEntityId: __t.u64(),
   get listingType() {
@@ -4437,7 +4437,7 @@ export const MarketTradeEvent = __t.object("MarketTradeEvent", {
 });
 export type MarketTradeEvent = __Infer<typeof MarketTradeEvent>;
 
-export const MarketplaceState = __t.object("MarketplaceState", {
+export const MarketplaceState = /*#__PURE__*/ __t.object("MarketplaceState", {
   buildingEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   get coordinates() {
@@ -4447,7 +4447,7 @@ export const MarketplaceState = __t.object("MarketplaceState", {
 export type MarketplaceState = __Infer<typeof MarketplaceState>;
 
 // The tagged union or sum type for the algebraic type `MessageContents`.
-export const MessageContents = __t.enum("MessageContents", {
+export const MessageContents = /*#__PURE__*/ __t.enum("MessageContents", {
   get TableUpdate() {
     return InterModuleTableUpdates;
   },
@@ -4563,7 +4563,7 @@ export const MessageContents = __t.enum("MessageContents", {
 export type MessageContents = __Infer<typeof MessageContents>;
 
 // The tagged union or sum type for the algebraic type `MessageContentsV2`.
-export const MessageContentsV2 = __t.enum("MessageContentsV2", {
+export const MessageContentsV2 = /*#__PURE__*/ __t.enum("MessageContentsV2", {
   get TableUpdate() {
     return InterModuleTableUpdates;
   },
@@ -4682,7 +4682,7 @@ export const MessageContentsV2 = __t.enum("MessageContentsV2", {
 export type MessageContentsV2 = __Infer<typeof MessageContentsV2>;
 
 // The tagged union or sum type for the algebraic type `MessageContentsV3`.
-export const MessageContentsV3 = __t.enum("MessageContentsV3", {
+export const MessageContentsV3 = /*#__PURE__*/ __t.enum("MessageContentsV3", {
   get TableUpdate() {
     return InterModuleTableUpdates;
   },
@@ -4801,7 +4801,7 @@ export const MessageContentsV3 = __t.enum("MessageContentsV3", {
 export type MessageContentsV3 = __Infer<typeof MessageContentsV3>;
 
 // The tagged union or sum type for the algebraic type `MessageContentsV4`.
-export const MessageContentsV4 = __t.enum("MessageContentsV4", {
+export const MessageContentsV4 = /*#__PURE__*/ __t.enum("MessageContentsV4", {
   get TableUpdate() {
     return InterModuleTableUpdatesV2;
   },
@@ -4920,7 +4920,7 @@ export const MessageContentsV4 = __t.enum("MessageContentsV4", {
 export type MessageContentsV4 = __Infer<typeof MessageContentsV4>;
 
 // The tagged union or sum type for the algebraic type `MessageContentsV5`.
-export const MessageContentsV5 = __t.enum("MessageContentsV5", {
+export const MessageContentsV5 = /*#__PURE__*/ __t.enum("MessageContentsV5", {
   get TableUpdate() {
     return InterModuleTableUpdatesV2;
   },
@@ -5038,20 +5038,20 @@ export const MessageContentsV5 = __t.enum("MessageContentsV5", {
 });
 export type MessageContentsV5 = __Infer<typeof MessageContentsV5>;
 
-export const MigrationAchievementsParams = __t.object("MigrationAchievementsParams", {
+export const MigrationAchievementsParams = /*#__PURE__*/ __t.object("MigrationAchievementsParams", {
   id: __t.i32(),
   allowDestructive: __t.bool(),
   grantIfAlreadyOwned: __t.bool(),
 });
 export type MigrationAchievementsParams = __Infer<typeof MigrationAchievementsParams>;
 
-export const MigrationBuildingDescParams = __t.object("MigrationBuildingDescParams", {
+export const MigrationBuildingDescParams = /*#__PURE__*/ __t.object("MigrationBuildingDescParams", {
   id: __t.i32(),
   allowBuildingHealthChange: __t.bool(),
 });
 export type MigrationBuildingDescParams = __Infer<typeof MigrationBuildingDescParams>;
 
-export const MobileEntityState = __t.object("MobileEntityState", {
+export const MobileEntityState = /*#__PURE__*/ __t.object("MobileEntityState", {
   entityId: __t.u64(),
   chunkIndex: __t.u64(),
   timestamp: __t.u64(),
@@ -5067,7 +5067,7 @@ export const MobileEntityState = __t.object("MobileEntityState", {
 });
 export type MobileEntityState = __Infer<typeof MobileEntityState>;
 
-export const ModerationActionLogEntry = __t.object("ModerationActionLogEntry", {
+export const ModerationActionLogEntry = /*#__PURE__*/ __t.object("ModerationActionLogEntry", {
   entityId: __t.u64(),
   reportEntityId: __t.u64(),
   reportedPlayerEntityId: __t.u64(),
@@ -5080,26 +5080,26 @@ export const ModerationActionLogEntry = __t.object("ModerationActionLogEntry", {
 });
 export type ModerationActionLogEntry = __Infer<typeof ModerationActionLogEntry>;
 
-export const MountingState = __t.object("MountingState", {
+export const MountingState = /*#__PURE__*/ __t.object("MountingState", {
   entityId: __t.u64(),
   deployableEntityId: __t.u64(),
   deployableSlot: __t.i32(),
 });
 export type MountingState = __Infer<typeof MountingState>;
 
-export const MoveValidationParamsDesc = __t.object("MoveValidationParamsDesc", {
+export const MoveValidationParamsDesc = /*#__PURE__*/ __t.object("MoveValidationParamsDesc", {
   strikeCountBeforeMoveValidationFailure: __t.i32(),
   strikeCounterTimeWindowSec: __t.i32(),
 });
 export type MoveValidationParamsDesc = __Infer<typeof MoveValidationParamsDesc>;
 
-export const MoveValidationStrikeCounterState = __t.object("MoveValidationStrikeCounterState", {
+export const MoveValidationStrikeCounterState = /*#__PURE__*/ __t.object("MoveValidationStrikeCounterState", {
   entityId: __t.u64(),
   validationFailureTimestamps: __t.array(__t.timestamp()),
 });
 export type MoveValidationStrikeCounterState = __Infer<typeof MoveValidationStrikeCounterState>;
 
-export const MovementSpeed = __t.object("MovementSpeed", {
+export const MovementSpeed = /*#__PURE__*/ __t.object("MovementSpeed", {
   get surfaceType() {
     return SurfaceType;
   },
@@ -5108,7 +5108,7 @@ export const MovementSpeed = __t.object("MovementSpeed", {
 export type MovementSpeed = __Infer<typeof MovementSpeed>;
 
 // The tagged union or sum type for the algebraic type `MovementType`.
-export const MovementType = __t.enum("MovementType", {
+export const MovementType = /*#__PURE__*/ __t.enum("MovementType", {
   None: __t.unit(),
   Ground: __t.unit(),
   Water: __t.unit(),
@@ -5117,20 +5117,20 @@ export const MovementType = __t.enum("MovementType", {
 export type MovementType = __Infer<typeof MovementType>;
 
 // The tagged union or sum type for the algebraic type `NotificationSeverity`.
-export const NotificationSeverity = __t.enum("NotificationSeverity", {
+export const NotificationSeverity = /*#__PURE__*/ __t.enum("NotificationSeverity", {
   Info: __t.unit(),
   ActionDenied: __t.unit(),
   ReducerError: __t.unit(),
 });
 export type NotificationSeverity = __Infer<typeof NotificationSeverity>;
 
-export const NpcAiLoopTimer = __t.object("NpcAiLoopTimer", {
+export const NpcAiLoopTimer = /*#__PURE__*/ __t.object("NpcAiLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type NpcAiLoopTimer = __Infer<typeof NpcAiLoopTimer>;
 
-export const NpcDesc = __t.object("NpcDesc", {
+export const NpcDesc = /*#__PURE__*/ __t.object("NpcDesc", {
   npcType: __t.i32(),
   name: __t.string(),
   population: __t.f32(),
@@ -5144,7 +5144,7 @@ export const NpcDesc = __t.object("NpcDesc", {
 });
 export type NpcDesc = __Infer<typeof NpcDesc>;
 
-export const NpcPlaceWatchtowersMsg = __t.object("NpcPlaceWatchtowersMsg", {
+export const NpcPlaceWatchtowersMsg = /*#__PURE__*/ __t.object("NpcPlaceWatchtowersMsg", {
   get watchtowers() {
     return __t.array(NpcWatchtowerPlacement);
   },
@@ -5153,7 +5153,7 @@ export const NpcPlaceWatchtowersMsg = __t.object("NpcPlaceWatchtowersMsg", {
 });
 export type NpcPlaceWatchtowersMsg = __Infer<typeof NpcPlaceWatchtowersMsg>;
 
-export const NpcState = __t.object("NpcState", {
+export const NpcState = /*#__PURE__*/ __t.object("NpcState", {
   entityId: __t.u64(),
   get npcType() {
     return NpcType;
@@ -5169,7 +5169,7 @@ export const NpcState = __t.object("NpcState", {
 export type NpcState = __Infer<typeof NpcState>;
 
 // The tagged union or sum type for the algebraic type `NpcType`.
-export const NpcType = __t.enum("NpcType", {
+export const NpcType = /*#__PURE__*/ __t.enum("NpcType", {
   None: __t.unit(),
   Rumbagh: __t.unit(),
   Svim: __t.unit(),
@@ -5181,7 +5181,7 @@ export const NpcType = __t.enum("NpcType", {
 });
 export type NpcType = __Infer<typeof NpcType>;
 
-export const NpcWatchtowerPlacement = __t.object("NpcWatchtowerPlacement", {
+export const NpcWatchtowerPlacement = /*#__PURE__*/ __t.object("NpcWatchtowerPlacement", {
   buildingEntityId: __t.u64(),
   get location() {
     return OffsetCoordinatesSmallMessage;
@@ -5190,33 +5190,33 @@ export const NpcWatchtowerPlacement = __t.object("NpcWatchtowerPlacement", {
 });
 export type NpcWatchtowerPlacement = __Infer<typeof NpcWatchtowerPlacement>;
 
-export const OffsetCoordinatesFloat = __t.object("OffsetCoordinatesFloat", {
+export const OffsetCoordinatesFloat = /*#__PURE__*/ __t.object("OffsetCoordinatesFloat", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type OffsetCoordinatesFloat = __Infer<typeof OffsetCoordinatesFloat>;
 
-export const OffsetCoordinatesLargeMessage = __t.object("OffsetCoordinatesLargeMessage", {
+export const OffsetCoordinatesLargeMessage = /*#__PURE__*/ __t.object("OffsetCoordinatesLargeMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type OffsetCoordinatesLargeMessage = __Infer<typeof OffsetCoordinatesLargeMessage>;
 
-export const OffsetCoordinatesSmallMessage = __t.object("OffsetCoordinatesSmallMessage", {
+export const OffsetCoordinatesSmallMessage = /*#__PURE__*/ __t.object("OffsetCoordinatesSmallMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type OffsetCoordinatesSmallMessage = __Infer<typeof OffsetCoordinatesSmallMessage>;
 
-export const OnClaimMembersChangedMsg = __t.object("OnClaimMembersChangedMsg", {
+export const OnClaimMembersChangedMsg = /*#__PURE__*/ __t.object("OnClaimMembersChangedMsg", {
   claimEntityId: __t.u64(),
 });
 export type OnClaimMembersChangedMsg = __Infer<typeof OnClaimMembersChangedMsg>;
 
-export const OnDeployableRecoveredMsg = __t.object("OnDeployableRecoveredMsg", {
+export const OnDeployableRecoveredMsg = /*#__PURE__*/ __t.object("OnDeployableRecoveredMsg", {
   playerEntityId: __t.u64(),
   deployableEntityId: __t.u64(),
   deployableDescId: __t.i32(),
@@ -5229,7 +5229,7 @@ export const OnDeployableRecoveredMsg = __t.object("OnDeployableRecoveredMsg", {
 });
 export type OnDeployableRecoveredMsg = __Infer<typeof OnDeployableRecoveredMsg>;
 
-export const OnDeployableRecoveredMsgV2 = __t.object("OnDeployableRecoveredMsgV2", {
+export const OnDeployableRecoveredMsgV2 = /*#__PURE__*/ __t.object("OnDeployableRecoveredMsgV2", {
   playerEntityId: __t.u64(),
   deployableEntityId: __t.u64(),
   deployableDescId: __t.i32(),
@@ -5242,7 +5242,7 @@ export const OnDeployableRecoveredMsgV2 = __t.object("OnDeployableRecoveredMsgV2
 });
 export type OnDeployableRecoveredMsgV2 = __Infer<typeof OnDeployableRecoveredMsgV2>;
 
-export const OnDurabilityZeroTimer = __t.object("OnDurabilityZeroTimer", {
+export const OnDurabilityZeroTimer = /*#__PURE__*/ __t.object("OnDurabilityZeroTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
@@ -5253,7 +5253,7 @@ export const OnDurabilityZeroTimer = __t.object("OnDurabilityZeroTimer", {
 });
 export type OnDurabilityZeroTimer = __Infer<typeof OnDurabilityZeroTimer>;
 
-export const OnEmpireBuildingDeletedMsg = __t.object("OnEmpireBuildingDeletedMsg", {
+export const OnEmpireBuildingDeletedMsg = /*#__PURE__*/ __t.object("OnEmpireBuildingDeletedMsg", {
   playerEntityId: __t.u64(),
   buildingEntityId: __t.u64(),
   ignorePortals: __t.bool(),
@@ -5261,30 +5261,30 @@ export const OnEmpireBuildingDeletedMsg = __t.object("OnEmpireBuildingDeletedMsg
 });
 export type OnEmpireBuildingDeletedMsg = __Infer<typeof OnEmpireBuildingDeletedMsg>;
 
-export const OnPlayerJoinedEmpireMsg = __t.object("OnPlayerJoinedEmpireMsg", {
+export const OnPlayerJoinedEmpireMsg = /*#__PURE__*/ __t.object("OnPlayerJoinedEmpireMsg", {
   playerEntityId: __t.u64(),
   empireEntityId: __t.u64(),
 });
 export type OnPlayerJoinedEmpireMsg = __Infer<typeof OnPlayerJoinedEmpireMsg>;
 
-export const OnPlayerLeftEmpireMsg = __t.object("OnPlayerLeftEmpireMsg", {
+export const OnPlayerLeftEmpireMsg = /*#__PURE__*/ __t.object("OnPlayerLeftEmpireMsg", {
   playerEntityId: __t.u64(),
   empireEntityId: __t.u64(),
 });
 export type OnPlayerLeftEmpireMsg = __Infer<typeof OnPlayerLeftEmpireMsg>;
 
-export const OnPlayerNameSetMsg = __t.object("OnPlayerNameSetMsg", {
+export const OnPlayerNameSetMsg = /*#__PURE__*/ __t.object("OnPlayerNameSetMsg", {
   playerEntityId: __t.u64(),
   name: __t.string(),
 });
 export type OnPlayerNameSetMsg = __Infer<typeof OnPlayerNameSetMsg>;
 
-export const OnRegionPlayerCreatedMsg = __t.object("OnRegionPlayerCreatedMsg", {
+export const OnRegionPlayerCreatedMsg = /*#__PURE__*/ __t.object("OnRegionPlayerCreatedMsg", {
   playerEntityId: __t.u64(),
 });
 export type OnRegionPlayerCreatedMsg = __Infer<typeof OnRegionPlayerCreatedMsg>;
 
-export const OnboardingRewardDesc = __t.object("OnboardingRewardDesc", {
+export const OnboardingRewardDesc = /*#__PURE__*/ __t.object("OnboardingRewardDesc", {
   stateId: __t.u16(),
   get itemStackRewards() {
     return __t.array(ItemStack);
@@ -5292,7 +5292,7 @@ export const OnboardingRewardDesc = __t.object("OnboardingRewardDesc", {
 });
 export type OnboardingRewardDesc = __Infer<typeof OnboardingRewardDesc>;
 
-export const OnboardingState = __t.object("OnboardingState", {
+export const OnboardingState = /*#__PURE__*/ __t.object("OnboardingState", {
   entityId: __t.u64(),
   completedStates: __t.array(__t.u16()),
   currentQuests: __t.array(__t.u16()),
@@ -5300,12 +5300,12 @@ export const OnboardingState = __t.object("OnboardingState", {
 });
 export type OnboardingState = __Infer<typeof OnboardingState>;
 
-export const OnlineTimestamp = __t.object("OnlineTimestamp", {
+export const OnlineTimestamp = /*#__PURE__*/ __t.object("OnlineTimestamp", {
   value: __t.i32(),
 });
 export type OnlineTimestamp = __Infer<typeof OnlineTimestamp>;
 
-export const ParametersDesc = __t.object("ParametersDesc", {
+export const ParametersDesc = /*#__PURE__*/ __t.object("ParametersDesc", {
   version: __t.i32(),
   get defaultSpeed() {
     return __t.array(MovementSpeed);
@@ -5415,7 +5415,7 @@ export const ParametersDesc = __t.object("ParametersDesc", {
 });
 export type ParametersDesc = __Infer<typeof ParametersDesc>;
 
-export const ParametersPlayerMoveDesc = __t.object("ParametersPlayerMoveDesc", {
+export const ParametersPlayerMoveDesc = /*#__PURE__*/ __t.object("ParametersPlayerMoveDesc", {
   version: __t.i32(),
   get defaultSpeed() {
     return __t.array(MovementSpeed);
@@ -5423,7 +5423,7 @@ export const ParametersPlayerMoveDesc = __t.object("ParametersPlayerMoveDesc", {
 });
 export type ParametersPlayerMoveDesc = __Infer<typeof ParametersPlayerMoveDesc>;
 
-export const PartialExperienceState = __t.object("PartialExperienceState", {
+export const PartialExperienceState = /*#__PURE__*/ __t.object("PartialExperienceState", {
   entityId: __t.u64(),
   get experienceStacks() {
     return __t.array(ExperienceStackF32);
@@ -5431,7 +5431,7 @@ export const PartialExperienceState = __t.object("PartialExperienceState", {
 });
 export type PartialExperienceState = __Infer<typeof PartialExperienceState>;
 
-export const PassiveCraftState = __t.object("PassiveCraftState", {
+export const PassiveCraftState = /*#__PURE__*/ __t.object("PassiveCraftState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   recipeId: __t.i32(),
@@ -5445,21 +5445,21 @@ export const PassiveCraftState = __t.object("PassiveCraftState", {
 export type PassiveCraftState = __Infer<typeof PassiveCraftState>;
 
 // The tagged union or sum type for the algebraic type `PassiveCraftStatus`.
-export const PassiveCraftStatus = __t.enum("PassiveCraftStatus", {
+export const PassiveCraftStatus = /*#__PURE__*/ __t.enum("PassiveCraftStatus", {
   Queued: __t.unit(),
   Processing: __t.unit(),
   Complete: __t.unit(),
 });
 export type PassiveCraftStatus = __Infer<typeof PassiveCraftStatus>;
 
-export const PassiveCraftTimer = __t.object("PassiveCraftTimer", {
+export const PassiveCraftTimer = /*#__PURE__*/ __t.object("PassiveCraftTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   craftEntityId: __t.u64(),
 });
 export type PassiveCraftTimer = __Infer<typeof PassiveCraftTimer>;
 
-export const PathfindingDesc = __t.object("PathfindingDesc", {
+export const PathfindingDesc = /*#__PURE__*/ __t.object("PathfindingDesc", {
   id: __t.i32(),
   canWalkOnLand: __t.bool(),
   canSwim: __t.bool(),
@@ -5477,7 +5477,7 @@ export const PathfindingDesc = __t.object("PathfindingDesc", {
 });
 export type PathfindingDesc = __Infer<typeof PathfindingDesc>;
 
-export const PathfindingTraversalOption = __t.object("PathfindingTraversalOption", {
+export const PathfindingTraversalOption = /*#__PURE__*/ __t.object("PathfindingTraversalOption", {
   maxElevationDifference: __t.i32(),
   get moveType() {
     return TraversalSettings;
@@ -5485,14 +5485,14 @@ export const PathfindingTraversalOption = __t.object("PathfindingTraversalOption
 });
 export type PathfindingTraversalOption = __Infer<typeof PathfindingTraversalOption>;
 
-export const PavedTileState = __t.object("PavedTileState", {
+export const PavedTileState = /*#__PURE__*/ __t.object("PavedTileState", {
   entityId: __t.u64(),
   tileTypeId: __t.i32(),
   relatedEntityId: __t.u64(),
 });
 export type PavedTileState = __Infer<typeof PavedTileState>;
 
-export const PavingDestroyTileStartEvent = __t.object("PavingDestroyTileStartEvent", {
+export const PavingDestroyTileStartEvent = /*#__PURE__*/ __t.object("PavingDestroyTileStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPavingDestroyTileRequest;
@@ -5500,7 +5500,7 @@ export const PavingDestroyTileStartEvent = __t.object("PavingDestroyTileStartEve
 });
 export type PavingDestroyTileStartEvent = __Infer<typeof PavingDestroyTileStartEvent>;
 
-export const PavingPlaceTileStartEvent = __t.object("PavingPlaceTileStartEvent", {
+export const PavingPlaceTileStartEvent = /*#__PURE__*/ __t.object("PavingPlaceTileStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPavingPlaceTileRequest;
@@ -5508,7 +5508,7 @@ export const PavingPlaceTileStartEvent = __t.object("PavingPlaceTileStartEvent",
 });
 export type PavingPlaceTileStartEvent = __Infer<typeof PavingPlaceTileStartEvent>;
 
-export const PavingTileDesc = __t.object("PavingTileDesc", {
+export const PavingTileDesc = /*#__PURE__*/ __t.object("PavingTileDesc", {
   id: __t.i32(),
   name: __t.string(),
   get consumedItemStacks() {
@@ -5534,7 +5534,7 @@ export const PavingTileDesc = __t.object("PavingTileDesc", {
 export type PavingTileDesc = __Infer<typeof PavingTileDesc>;
 
 // The tagged union or sum type for the algebraic type `Permission`.
-export const Permission = __t.enum("Permission", {
+export const Permission = /*#__PURE__*/ __t.enum("Permission", {
   PendingVisitor: __t.unit(),
   Visitor: __t.unit(),
   Usage: __t.unit(),
@@ -5547,7 +5547,7 @@ export const Permission = __t.enum("Permission", {
 export type Permission = __Infer<typeof Permission>;
 
 // The tagged union or sum type for the algebraic type `PermissionGroup`.
-export const PermissionGroup = __t.enum("PermissionGroup", {
+export const PermissionGroup = /*#__PURE__*/ __t.enum("PermissionGroup", {
   Player: __t.unit(),
   Claim: __t.unit(),
   Empire: __t.unit(),
@@ -5555,7 +5555,7 @@ export const PermissionGroup = __t.enum("PermissionGroup", {
 });
 export type PermissionGroup = __Infer<typeof PermissionGroup>;
 
-export const PermissionState = __t.object("PermissionState", {
+export const PermissionState = /*#__PURE__*/ __t.object("PermissionState", {
   entityId: __t.u64(),
   ordainedEntityId: __t.u64(),
   allowedEntityId: __t.u64(),
@@ -5564,7 +5564,7 @@ export const PermissionState = __t.object("PermissionState", {
 });
 export type PermissionState = __Infer<typeof PermissionState>;
 
-export const PillarShapingDesc = __t.object("PillarShapingDesc", {
+export const PillarShapingDesc = /*#__PURE__*/ __t.object("PillarShapingDesc", {
   id: __t.i32(),
   name: __t.string(),
   get consumedItemStacks() {
@@ -5586,7 +5586,7 @@ export const PillarShapingDesc = __t.object("PillarShapingDesc", {
 });
 export type PillarShapingDesc = __Infer<typeof PillarShapingDesc>;
 
-export const PillarShapingDestroyStartEvent = __t.object("PillarShapingDestroyStartEvent", {
+export const PillarShapingDestroyStartEvent = /*#__PURE__*/ __t.object("PillarShapingDestroyStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPillarShapingDestroyRequest;
@@ -5594,7 +5594,7 @@ export const PillarShapingDestroyStartEvent = __t.object("PillarShapingDestroySt
 });
 export type PillarShapingDestroyStartEvent = __Infer<typeof PillarShapingDestroyStartEvent>;
 
-export const PillarShapingPlacePillarStartEvent = __t.object("PillarShapingPlacePillarStartEvent", {
+export const PillarShapingPlacePillarStartEvent = /*#__PURE__*/ __t.object("PillarShapingPlacePillarStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPillarShapingPlaceRequest;
@@ -5602,13 +5602,13 @@ export const PillarShapingPlacePillarStartEvent = __t.object("PillarShapingPlace
 });
 export type PillarShapingPlacePillarStartEvent = __Infer<typeof PillarShapingPlacePillarStartEvent>;
 
-export const PillarShapingState = __t.object("PillarShapingState", {
+export const PillarShapingState = /*#__PURE__*/ __t.object("PillarShapingState", {
   entityId: __t.u64(),
   pillarTypeId: __t.i32(),
 });
 export type PillarShapingState = __Infer<typeof PillarShapingState>;
 
-export const PlaceableDesc = __t.object("PlaceableDesc", {
+export const PlaceableDesc = /*#__PURE__*/ __t.object("PlaceableDesc", {
   id: __t.i32(),
   name: __t.string(),
   tag: __t.string(),
@@ -5631,7 +5631,7 @@ export const PlaceableDesc = __t.object("PlaceableDesc", {
 });
 export type PlaceableDesc = __Infer<typeof PlaceableDesc>;
 
-export const PlaceableGroupDesc = __t.object("PlaceableGroupDesc", {
+export const PlaceableGroupDesc = /*#__PURE__*/ __t.object("PlaceableGroupDesc", {
   id: __t.i32(),
   name: __t.string(),
   placementLimit: __t.u16(),
@@ -5639,7 +5639,7 @@ export const PlaceableGroupDesc = __t.object("PlaceableGroupDesc", {
 });
 export type PlaceableGroupDesc = __Infer<typeof PlaceableGroupDesc>;
 
-export const PlaceableGrowthDesc = __t.object("PlaceableGrowthDesc", {
+export const PlaceableGrowthDesc = /*#__PURE__*/ __t.object("PlaceableGrowthDesc", {
   id: __t.i32(),
   placeableId: __t.i32(),
   time: __t.array(__t.f32()),
@@ -5653,13 +5653,13 @@ export const PlaceableGrowthDesc = __t.object("PlaceableGrowthDesc", {
 });
 export type PlaceableGrowthDesc = __Infer<typeof PlaceableGrowthDesc>;
 
-export const PlaceableGrowthOutcome = __t.object("PlaceableGrowthOutcome", {
+export const PlaceableGrowthOutcome = /*#__PURE__*/ __t.object("PlaceableGrowthOutcome", {
   probability: __t.f32(),
   placeableId: __t.i32(),
 });
 export type PlaceableGrowthOutcome = __Infer<typeof PlaceableGrowthOutcome>;
 
-export const PlaceableGrowthOutcomeV2 = __t.object("PlaceableGrowthOutcomeV2", {
+export const PlaceableGrowthOutcomeV2 = /*#__PURE__*/ __t.object("PlaceableGrowthOutcomeV2", {
   probability: __t.f32(),
   placeableId: __t.i32(),
   radiusMin: __t.i32(),
@@ -5667,7 +5667,7 @@ export const PlaceableGrowthOutcomeV2 = __t.object("PlaceableGrowthOutcomeV2", {
 });
 export type PlaceableGrowthOutcomeV2 = __Infer<typeof PlaceableGrowthOutcomeV2>;
 
-export const PlaceableInteractStartEvent = __t.object("PlaceableInteractStartEvent", {
+export const PlaceableInteractStartEvent = /*#__PURE__*/ __t.object("PlaceableInteractStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPlaceableInteractRequest;
@@ -5675,7 +5675,7 @@ export const PlaceableInteractStartEvent = __t.object("PlaceableInteractStartEve
 });
 export type PlaceableInteractStartEvent = __Infer<typeof PlaceableInteractStartEvent>;
 
-export const PlaceableInteractionDesc = __t.object("PlaceableInteractionDesc", {
+export const PlaceableInteractionDesc = /*#__PURE__*/ __t.object("PlaceableInteractionDesc", {
   id: __t.i32(),
   verbPhrase: __t.string(),
   placeableId: __t.i32(),
@@ -5718,7 +5718,7 @@ export const PlaceableInteractionDesc = __t.object("PlaceableInteractionDesc", {
 });
 export type PlaceableInteractionDesc = __Infer<typeof PlaceableInteractionDesc>;
 
-export const PlaceablePlaceStartEvent = __t.object("PlaceablePlaceStartEvent", {
+export const PlaceablePlaceStartEvent = /*#__PURE__*/ __t.object("PlaceablePlaceStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerPlaceablePlaceRequest;
@@ -5726,7 +5726,7 @@ export const PlaceablePlaceStartEvent = __t.object("PlaceablePlaceStartEvent", {
 });
 export type PlaceablePlaceStartEvent = __Infer<typeof PlaceablePlaceStartEvent>;
 
-export const PlaceablePlacementDesc = __t.object("PlaceablePlacementDesc", {
+export const PlaceablePlacementDesc = /*#__PURE__*/ __t.object("PlaceablePlacementDesc", {
   id: __t.i32(),
   placedPlaceableId: __t.i32(),
   get inputItem() {
@@ -5773,14 +5773,14 @@ export const PlaceablePlacementDesc = __t.object("PlaceablePlacementDesc", {
 });
 export type PlaceablePlacementDesc = __Infer<typeof PlaceablePlacementDesc>;
 
-export const PlaceableSelfBuffChance = __t.object("PlaceableSelfBuffChance", {
+export const PlaceableSelfBuffChance = /*#__PURE__*/ __t.object("PlaceableSelfBuffChance", {
   buffId: __t.i32(),
   chance: __t.f32(),
   duration: __t.option(__t.i32()),
 });
 export type PlaceableSelfBuffChance = __Infer<typeof PlaceableSelfBuffChance>;
 
-export const PlaceableState = __t.object("PlaceableState", {
+export const PlaceableState = /*#__PURE__*/ __t.object("PlaceableState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   placeableId: __t.i32(),
@@ -5788,17 +5788,17 @@ export const PlaceableState = __t.object("PlaceableState", {
 });
 export type PlaceableState = __Infer<typeof PlaceableState>;
 
-export const PlayerAchievementClaimRequest = __t.object("PlayerAchievementClaimRequest", {
+export const PlayerAchievementClaimRequest = /*#__PURE__*/ __t.object("PlayerAchievementClaimRequest", {
   achievementId: __t.i32(),
 });
 export type PlayerAchievementClaimRequest = __Infer<typeof PlayerAchievementClaimRequest>;
 
-export const PlayerAcquireKnowledgeFromEntitiesRequest = __t.object("PlayerAcquireKnowledgeFromEntitiesRequest", {
+export const PlayerAcquireKnowledgeFromEntitiesRequest = /*#__PURE__*/ __t.object("PlayerAcquireKnowledgeFromEntitiesRequest", {
   discoveredEntitiesId: __t.array(__t.u64()),
 });
 export type PlayerAcquireKnowledgeFromEntitiesRequest = __Infer<typeof PlayerAcquireKnowledgeFromEntitiesRequest>;
 
-export const PlayerActionDesc = __t.object("PlayerActionDesc", {
+export const PlayerActionDesc = /*#__PURE__*/ __t.object("PlayerActionDesc", {
   actionTypeId: __t.i32(),
   get layer() {
     return PlayerActionLayer;
@@ -5808,14 +5808,14 @@ export const PlayerActionDesc = __t.object("PlayerActionDesc", {
 export type PlayerActionDesc = __Infer<typeof PlayerActionDesc>;
 
 // The tagged union or sum type for the algebraic type `PlayerActionLayer`.
-export const PlayerActionLayer = __t.enum("PlayerActionLayer", {
+export const PlayerActionLayer = /*#__PURE__*/ __t.enum("PlayerActionLayer", {
   Base: __t.unit(),
   UpperBody: __t.unit(),
 });
 export type PlayerActionLayer = __Infer<typeof PlayerActionLayer>;
 
 // The tagged union or sum type for the algebraic type `PlayerActionResult`.
-export const PlayerActionResult = __t.enum("PlayerActionResult", {
+export const PlayerActionResult = /*#__PURE__*/ __t.enum("PlayerActionResult", {
   Success: __t.unit(),
   TimingFail: __t.unit(),
   Fail: __t.unit(),
@@ -5823,7 +5823,7 @@ export const PlayerActionResult = __t.enum("PlayerActionResult", {
 });
 export type PlayerActionResult = __Infer<typeof PlayerActionResult>;
 
-export const PlayerActionState = __t.object("PlayerActionState", {
+export const PlayerActionState = /*#__PURE__*/ __t.object("PlayerActionState", {
   autoId: __t.u64(),
   chunkIndex: __t.u64(),
   entityId: __t.u64(),
@@ -5849,7 +5849,7 @@ export const PlayerActionState = __t.object("PlayerActionState", {
 export type PlayerActionState = __Infer<typeof PlayerActionState>;
 
 // The tagged union or sum type for the algebraic type `PlayerActionType`.
-export const PlayerActionType = __t.enum("PlayerActionType", {
+export const PlayerActionType = /*#__PURE__*/ __t.enum("PlayerActionType", {
   None: __t.unit(),
   Attack: __t.unit(),
   DestroyPaving: __t.unit(),
@@ -5887,14 +5887,14 @@ export const PlayerActionType = __t.enum("PlayerActionType", {
 });
 export type PlayerActionType = __Infer<typeof PlayerActionType>;
 
-export const PlayerBarterStallOrderAccept = __t.object("PlayerBarterStallOrderAccept", {
+export const PlayerBarterStallOrderAccept = /*#__PURE__*/ __t.object("PlayerBarterStallOrderAccept", {
   tradeOrderEntityId: __t.u64(),
   shopEntityId: __t.u64(),
   amount: __t.i32(),
 });
 export type PlayerBarterStallOrderAccept = __Infer<typeof PlayerBarterStallOrderAccept>;
 
-export const PlayerBarterStallOrderCreateRequest = __t.object("PlayerBarterStallOrderCreateRequest", {
+export const PlayerBarterStallOrderCreateRequest = /*#__PURE__*/ __t.object("PlayerBarterStallOrderCreateRequest", {
   shopEntityId: __t.u64(),
   remainingStock: __t.i32(),
   get offerItems() {
@@ -5906,19 +5906,19 @@ export const PlayerBarterStallOrderCreateRequest = __t.object("PlayerBarterStall
 });
 export type PlayerBarterStallOrderCreateRequest = __Infer<typeof PlayerBarterStallOrderCreateRequest>;
 
-export const PlayerBarterStallOrderDeleteRequest = __t.object("PlayerBarterStallOrderDeleteRequest", {
+export const PlayerBarterStallOrderDeleteRequest = /*#__PURE__*/ __t.object("PlayerBarterStallOrderDeleteRequest", {
   shopEntityId: __t.u64(),
   tradeOrderEntityId: __t.u64(),
 });
 export type PlayerBarterStallOrderDeleteRequest = __Infer<typeof PlayerBarterStallOrderDeleteRequest>;
 
-export const PlayerBuildingDeconstructRequest = __t.object("PlayerBuildingDeconstructRequest", {
+export const PlayerBuildingDeconstructRequest = /*#__PURE__*/ __t.object("PlayerBuildingDeconstructRequest", {
   buildingEntityId: __t.u64(),
   timestamp: __t.u64(),
 });
 export type PlayerBuildingDeconstructRequest = __Infer<typeof PlayerBuildingDeconstructRequest>;
 
-export const PlayerBuildingMoveRequest = __t.object("PlayerBuildingMoveRequest", {
+export const PlayerBuildingMoveRequest = /*#__PURE__*/ __t.object("PlayerBuildingMoveRequest", {
   buildingEntityId: __t.u64(),
   get newCoordinates() {
     return OffsetCoordinatesSmallMessage;
@@ -5927,19 +5927,19 @@ export const PlayerBuildingMoveRequest = __t.object("PlayerBuildingMoveRequest",
 });
 export type PlayerBuildingMoveRequest = __Infer<typeof PlayerBuildingMoveRequest>;
 
-export const PlayerBuildingRepairRequest = __t.object("PlayerBuildingRepairRequest", {
+export const PlayerBuildingRepairRequest = /*#__PURE__*/ __t.object("PlayerBuildingRepairRequest", {
   buildingEntityId: __t.u64(),
   timestamp: __t.u64(),
 });
 export type PlayerBuildingRepairRequest = __Infer<typeof PlayerBuildingRepairRequest>;
 
-export const PlayerBuildingSetNicknameRequest = __t.object("PlayerBuildingSetNicknameRequest", {
+export const PlayerBuildingSetNicknameRequest = /*#__PURE__*/ __t.object("PlayerBuildingSetNicknameRequest", {
   buildingEntityId: __t.u64(),
   nickname: __t.string(),
 });
 export type PlayerBuildingSetNicknameRequest = __Infer<typeof PlayerBuildingSetNicknameRequest>;
 
-export const PlayerChatPostMessageRequest = __t.object("PlayerChatPostMessageRequest", {
+export const PlayerChatPostMessageRequest = /*#__PURE__*/ __t.object("PlayerChatPostMessageRequest", {
   text: __t.string(),
   get channelId() {
     return ChatChannel;
@@ -5949,13 +5949,13 @@ export const PlayerChatPostMessageRequest = __t.object("PlayerChatPostMessageReq
 });
 export type PlayerChatPostMessageRequest = __Infer<typeof PlayerChatPostMessageRequest>;
 
-export const PlayerClaimAddMemberRequest = __t.object("PlayerClaimAddMemberRequest", {
+export const PlayerClaimAddMemberRequest = /*#__PURE__*/ __t.object("PlayerClaimAddMemberRequest", {
   playerName: __t.string(),
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimAddMemberRequest = __Infer<typeof PlayerClaimAddMemberRequest>;
 
-export const PlayerClaimAddRecruitmentRequest = __t.object("PlayerClaimAddRecruitmentRequest", {
+export const PlayerClaimAddRecruitmentRequest = /*#__PURE__*/ __t.object("PlayerClaimAddRecruitmentRequest", {
   claimEntityId: __t.u64(),
   stock: __t.i32(),
   requiredSkillId: __t.i32(),
@@ -5964,7 +5964,7 @@ export const PlayerClaimAddRecruitmentRequest = __t.object("PlayerClaimAddRecrui
 });
 export type PlayerClaimAddRecruitmentRequest = __Infer<typeof PlayerClaimAddRecruitmentRequest>;
 
-export const PlayerClaimAddTileRequest = __t.object("PlayerClaimAddTileRequest", {
+export const PlayerClaimAddTileRequest = /*#__PURE__*/ __t.object("PlayerClaimAddTileRequest", {
   claimEntityId: __t.u64(),
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
@@ -5972,47 +5972,47 @@ export const PlayerClaimAddTileRequest = __t.object("PlayerClaimAddTileRequest",
 });
 export type PlayerClaimAddTileRequest = __Infer<typeof PlayerClaimAddTileRequest>;
 
-export const PlayerClaimApplyForRecruitmentRequest = __t.object("PlayerClaimApplyForRecruitmentRequest", {
+export const PlayerClaimApplyForRecruitmentRequest = /*#__PURE__*/ __t.object("PlayerClaimApplyForRecruitmentRequest", {
   recruitmentEntityId: __t.u64(),
 });
 export type PlayerClaimApplyForRecruitmentRequest = __Infer<typeof PlayerClaimApplyForRecruitmentRequest>;
 
-export const PlayerClaimDepositToTreasuryRequest = __t.object("PlayerClaimDepositToTreasuryRequest", {
+export const PlayerClaimDepositToTreasuryRequest = /*#__PURE__*/ __t.object("PlayerClaimDepositToTreasuryRequest", {
   claimEntityId: __t.u64(),
   amount: __t.u32(),
 });
 export type PlayerClaimDepositToTreasuryRequest = __Infer<typeof PlayerClaimDepositToTreasuryRequest>;
 
-export const PlayerClaimLeaveRequest = __t.object("PlayerClaimLeaveRequest", {
+export const PlayerClaimLeaveRequest = /*#__PURE__*/ __t.object("PlayerClaimLeaveRequest", {
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimLeaveRequest = __Infer<typeof PlayerClaimLeaveRequest>;
 
-export const PlayerClaimRemoveMemberRequest = __t.object("PlayerClaimRemoveMemberRequest", {
+export const PlayerClaimRemoveMemberRequest = /*#__PURE__*/ __t.object("PlayerClaimRemoveMemberRequest", {
   playerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimRemoveMemberRequest = __Infer<typeof PlayerClaimRemoveMemberRequest>;
 
-export const PlayerClaimRemoveRecruitmentRequest = __t.object("PlayerClaimRemoveRecruitmentRequest", {
+export const PlayerClaimRemoveRecruitmentRequest = /*#__PURE__*/ __t.object("PlayerClaimRemoveRecruitmentRequest", {
   recruitmentEntityId: __t.u64(),
 });
 export type PlayerClaimRemoveRecruitmentRequest = __Infer<typeof PlayerClaimRemoveRecruitmentRequest>;
 
-export const PlayerClaimRemoveTileRequest = __t.object("PlayerClaimRemoveTileRequest", {
+export const PlayerClaimRemoveTileRequest = /*#__PURE__*/ __t.object("PlayerClaimRemoveTileRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
 });
 export type PlayerClaimRemoveTileRequest = __Infer<typeof PlayerClaimRemoveTileRequest>;
 
-export const PlayerClaimRenameRequest = __t.object("PlayerClaimRenameRequest", {
+export const PlayerClaimRenameRequest = /*#__PURE__*/ __t.object("PlayerClaimRenameRequest", {
   claimEntityId: __t.u64(),
   claimName: __t.string(),
 });
 export type PlayerClaimRenameRequest = __Infer<typeof PlayerClaimRenameRequest>;
 
-export const PlayerClaimSetMemberPermissionsRequest = __t.object("PlayerClaimSetMemberPermissionsRequest", {
+export const PlayerClaimSetMemberPermissionsRequest = /*#__PURE__*/ __t.object("PlayerClaimSetMemberPermissionsRequest", {
   playerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   inventory: __t.bool(),
@@ -6022,35 +6022,35 @@ export const PlayerClaimSetMemberPermissionsRequest = __t.object("PlayerClaimSet
 });
 export type PlayerClaimSetMemberPermissionsRequest = __Infer<typeof PlayerClaimSetMemberPermissionsRequest>;
 
-export const PlayerClaimTakeOwnershipRequest = __t.object("PlayerClaimTakeOwnershipRequest", {
+export const PlayerClaimTakeOwnershipRequest = /*#__PURE__*/ __t.object("PlayerClaimTakeOwnershipRequest", {
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimTakeOwnershipRequest = __Infer<typeof PlayerClaimTakeOwnershipRequest>;
 
-export const PlayerClaimTechCancelRequest = __t.object("PlayerClaimTechCancelRequest", {
+export const PlayerClaimTechCancelRequest = /*#__PURE__*/ __t.object("PlayerClaimTechCancelRequest", {
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimTechCancelRequest = __Infer<typeof PlayerClaimTechCancelRequest>;
 
-export const PlayerClaimTechLearnRequest = __t.object("PlayerClaimTechLearnRequest", {
+export const PlayerClaimTechLearnRequest = /*#__PURE__*/ __t.object("PlayerClaimTechLearnRequest", {
   claimEntityId: __t.u64(),
   techId: __t.i32(),
 });
 export type PlayerClaimTechLearnRequest = __Infer<typeof PlayerClaimTechLearnRequest>;
 
-export const PlayerClaimTransferOwnershipRequest = __t.object("PlayerClaimTransferOwnershipRequest", {
+export const PlayerClaimTransferOwnershipRequest = /*#__PURE__*/ __t.object("PlayerClaimTransferOwnershipRequest", {
   newOwnerEntityId: __t.u64(),
   claimEntityId: __t.u64(),
 });
 export type PlayerClaimTransferOwnershipRequest = __Infer<typeof PlayerClaimTransferOwnershipRequest>;
 
-export const PlayerClaimWithdrawFromTreasuryRequest = __t.object("PlayerClaimWithdrawFromTreasuryRequest", {
+export const PlayerClaimWithdrawFromTreasuryRequest = /*#__PURE__*/ __t.object("PlayerClaimWithdrawFromTreasuryRequest", {
   claimEntityId: __t.u64(),
   amount: __t.u32(),
 });
 export type PlayerClaimWithdrawFromTreasuryRequest = __Infer<typeof PlayerClaimWithdrawFromTreasuryRequest>;
 
-export const PlayerClimbRequest = __t.object("PlayerClimbRequest", {
+export const PlayerClimbRequest = /*#__PURE__*/ __t.object("PlayerClimbRequest", {
   get destination() {
     return OffsetCoordinatesFloat;
   },
@@ -6062,7 +6062,7 @@ export const PlayerClimbRequest = __t.object("PlayerClimbRequest", {
 });
 export type PlayerClimbRequest = __Infer<typeof PlayerClimbRequest>;
 
-export const PlayerClimbStartEvent = __t.object("PlayerClimbStartEvent", {
+export const PlayerClimbStartEvent = /*#__PURE__*/ __t.object("PlayerClimbStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerClimbRequest;
@@ -6070,57 +6070,57 @@ export const PlayerClimbStartEvent = __t.object("PlayerClimbStartEvent", {
 });
 export type PlayerClimbStartEvent = __Infer<typeof PlayerClimbStartEvent>;
 
-export const PlayerClosedListingCollectRequest = __t.object("PlayerClosedListingCollectRequest", {
+export const PlayerClosedListingCollectRequest = /*#__PURE__*/ __t.object("PlayerClosedListingCollectRequest", {
   buildingEntityId: __t.u64(),
   auctionListingEntityId: __t.u64(),
 });
 export type PlayerClosedListingCollectRequest = __Infer<typeof PlayerClosedListingCollectRequest>;
 
-export const PlayerCollectibleActivateRequest = __t.object("PlayerCollectibleActivateRequest", {
+export const PlayerCollectibleActivateRequest = /*#__PURE__*/ __t.object("PlayerCollectibleActivateRequest", {
   vaultIndex: __t.i32(),
   activated: __t.bool(),
 });
 export type PlayerCollectibleActivateRequest = __Infer<typeof PlayerCollectibleActivateRequest>;
 
-export const PlayerCompleteTaskRequest = __t.object("PlayerCompleteTaskRequest", {
+export const PlayerCompleteTaskRequest = /*#__PURE__*/ __t.object("PlayerCompleteTaskRequest", {
   taskEntityId: __t.u64(),
   npcEntityId: __t.u64(),
 });
 export type PlayerCompleteTaskRequest = __Infer<typeof PlayerCompleteTaskRequest>;
 
-export const PlayerConvertCollectibleToDeedRequest = __t.object("PlayerConvertCollectibleToDeedRequest", {
+export const PlayerConvertCollectibleToDeedRequest = /*#__PURE__*/ __t.object("PlayerConvertCollectibleToDeedRequest", {
   vaultIndex: __t.i32(),
 });
 export type PlayerConvertCollectibleToDeedRequest = __Infer<typeof PlayerConvertCollectibleToDeedRequest>;
 
-export const PlayerConvertDeedToCollectibleRequest = __t.object("PlayerConvertDeedToCollectibleRequest", {
+export const PlayerConvertDeedToCollectibleRequest = /*#__PURE__*/ __t.object("PlayerConvertDeedToCollectibleRequest", {
   pocketIndex: __t.i32(),
 });
 export type PlayerConvertDeedToCollectibleRequest = __Infer<typeof PlayerConvertDeedToCollectibleRequest>;
 
-export const PlayerCraftCancelRequest = __t.object("PlayerCraftCancelRequest", {
+export const PlayerCraftCancelRequest = /*#__PURE__*/ __t.object("PlayerCraftCancelRequest", {
   pocketId: __t.u64(),
 });
 export type PlayerCraftCancelRequest = __Infer<typeof PlayerCraftCancelRequest>;
 
-export const PlayerCraftCollectAllRequest = __t.object("PlayerCraftCollectAllRequest", {
+export const PlayerCraftCollectAllRequest = /*#__PURE__*/ __t.object("PlayerCraftCollectAllRequest", {
   buildingEntityId: __t.u64(),
 });
 export type PlayerCraftCollectAllRequest = __Infer<typeof PlayerCraftCollectAllRequest>;
 
-export const PlayerCraftCollectRequest = __t.object("PlayerCraftCollectRequest", {
+export const PlayerCraftCollectRequest = /*#__PURE__*/ __t.object("PlayerCraftCollectRequest", {
   pocketId: __t.u64(),
   recipeId: __t.i32(),
 });
 export type PlayerCraftCollectRequest = __Infer<typeof PlayerCraftCollectRequest>;
 
-export const PlayerCraftContinueRequest = __t.object("PlayerCraftContinueRequest", {
+export const PlayerCraftContinueRequest = /*#__PURE__*/ __t.object("PlayerCraftContinueRequest", {
   progressiveActionEntityId: __t.u64(),
   timestamp: __t.u64(),
 });
 export type PlayerCraftContinueRequest = __Infer<typeof PlayerCraftContinueRequest>;
 
-export const PlayerCraftInitiateRequest = __t.object("PlayerCraftInitiateRequest", {
+export const PlayerCraftInitiateRequest = /*#__PURE__*/ __t.object("PlayerCraftInitiateRequest", {
   recipeId: __t.i32(),
   buildingEntityId: __t.u64(),
   count: __t.i32(),
@@ -6129,17 +6129,17 @@ export const PlayerCraftInitiateRequest = __t.object("PlayerCraftInitiateRequest
 });
 export type PlayerCraftInitiateRequest = __Infer<typeof PlayerCraftInitiateRequest>;
 
-export const PlayerCreateMsg = __t.object("PlayerCreateMsg", {
+export const PlayerCreateMsg = /*#__PURE__*/ __t.object("PlayerCreateMsg", {
   identity: __t.identity(),
 });
 export type PlayerCreateMsg = __Infer<typeof PlayerCreateMsg>;
 
-export const PlayerDeathEvent = __t.object("PlayerDeathEvent", {
+export const PlayerDeathEvent = /*#__PURE__*/ __t.object("PlayerDeathEvent", {
   playerEntityId: __t.u64(),
 });
 export type PlayerDeathEvent = __Infer<typeof PlayerDeathEvent>;
 
-export const PlayerDeathStartEvent = __t.object("PlayerDeathStartEvent", {
+export const PlayerDeathStartEvent = /*#__PURE__*/ __t.object("PlayerDeathStartEvent", {
   actorId: __t.u64(),
   get timer() {
     return PlayerDeathTimer;
@@ -6147,14 +6147,14 @@ export const PlayerDeathStartEvent = __t.object("PlayerDeathStartEvent", {
 });
 export type PlayerDeathStartEvent = __Infer<typeof PlayerDeathStartEvent>;
 
-export const PlayerDeathTimer = __t.object("PlayerDeathTimer", {
+export const PlayerDeathTimer = /*#__PURE__*/ __t.object("PlayerDeathTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
 });
 export type PlayerDeathTimer = __Infer<typeof PlayerDeathTimer>;
 
-export const PlayerDeployableDismountRequest = __t.object("PlayerDeployableDismountRequest", {
+export const PlayerDeployableDismountRequest = /*#__PURE__*/ __t.object("PlayerDeployableDismountRequest", {
   deployableEntityId: __t.u64(),
   playerEntityId: __t.u64(),
   get coordinates() {
@@ -6167,12 +6167,12 @@ export const PlayerDeployableDismountRequest = __t.object("PlayerDeployableDismo
 });
 export type PlayerDeployableDismountRequest = __Infer<typeof PlayerDeployableDismountRequest>;
 
-export const PlayerDeployableMountRequest = __t.object("PlayerDeployableMountRequest", {
+export const PlayerDeployableMountRequest = /*#__PURE__*/ __t.object("PlayerDeployableMountRequest", {
   deployableEntityId: __t.u64(),
 });
 export type PlayerDeployableMountRequest = __Infer<typeof PlayerDeployableMountRequest>;
 
-export const PlayerDeployableMoveRequest = __t.object("PlayerDeployableMoveRequest", {
+export const PlayerDeployableMoveRequest = /*#__PURE__*/ __t.object("PlayerDeployableMoveRequest", {
   deployableEntityId: __t.u64(),
   timestamp: __t.u64(),
   get destination() {
@@ -6185,17 +6185,17 @@ export const PlayerDeployableMoveRequest = __t.object("PlayerDeployableMoveReque
 });
 export type PlayerDeployableMoveRequest = __Infer<typeof PlayerDeployableMoveRequest>;
 
-export const PlayerDiscoverEntitiesRequest = __t.object("PlayerDiscoverEntitiesRequest", {
+export const PlayerDiscoverEntitiesRequest = /*#__PURE__*/ __t.object("PlayerDiscoverEntitiesRequest", {
   discoveredEntitiesId: __t.array(__t.u64()),
 });
 export type PlayerDiscoverEntitiesRequest = __Infer<typeof PlayerDiscoverEntitiesRequest>;
 
-export const PlayerDismissAlertRequest = __t.object("PlayerDismissAlertRequest", {
+export const PlayerDismissAlertRequest = /*#__PURE__*/ __t.object("PlayerDismissAlertRequest", {
   alertEntityId: __t.u64(),
 });
 export type PlayerDismissAlertRequest = __Infer<typeof PlayerDismissAlertRequest>;
 
-export const PlayerDroppedInventoryPickUpRequest = __t.object("PlayerDroppedInventoryPickUpRequest", {
+export const PlayerDroppedInventoryPickUpRequest = /*#__PURE__*/ __t.object("PlayerDroppedInventoryPickUpRequest", {
   droppedInventoryEntityId: __t.u64(),
   itemId: __t.i32(),
   pocketIndex: __t.i32(),
@@ -6203,12 +6203,12 @@ export const PlayerDroppedInventoryPickUpRequest = __t.object("PlayerDroppedInve
 });
 export type PlayerDroppedInventoryPickUpRequest = __Infer<typeof PlayerDroppedInventoryPickUpRequest>;
 
-export const PlayerEatRequest = __t.object("PlayerEatRequest", {
+export const PlayerEatRequest = /*#__PURE__*/ __t.object("PlayerEatRequest", {
   pocketIndex: __t.i32(),
 });
 export type PlayerEatRequest = __Infer<typeof PlayerEatRequest>;
 
-export const PlayerEditOrderRequest = __t.object("PlayerEditOrderRequest", {
+export const PlayerEditOrderRequest = /*#__PURE__*/ __t.object("PlayerEditOrderRequest", {
   buildingEntityId: __t.u64(),
   orderEntityId: __t.u64(),
   coins: __t.i32(),
@@ -6216,7 +6216,7 @@ export const PlayerEditOrderRequest = __t.object("PlayerEditOrderRequest", {
 });
 export type PlayerEditOrderRequest = __Infer<typeof PlayerEditOrderRequest>;
 
-export const PlayerEmoteRequest = __t.object("PlayerEmoteRequest", {
+export const PlayerEmoteRequest = /*#__PURE__*/ __t.object("PlayerEmoteRequest", {
   emoteId: __t.i32(),
   get face() {
     return __t.option(OffsetCoordinatesSmallMessage);
@@ -6224,7 +6224,7 @@ export const PlayerEmoteRequest = __t.object("PlayerEmoteRequest", {
 });
 export type PlayerEmoteRequest = __Infer<typeof PlayerEmoteRequest>;
 
-export const PlayerEquipmentAddRequest = __t.object("PlayerEquipmentAddRequest", {
+export const PlayerEquipmentAddRequest = /*#__PURE__*/ __t.object("PlayerEquipmentAddRequest", {
   get fromPocket() {
     return __t.option(PocketKey);
   },
@@ -6232,7 +6232,7 @@ export const PlayerEquipmentAddRequest = __t.object("PlayerEquipmentAddRequest",
 });
 export type PlayerEquipmentAddRequest = __Infer<typeof PlayerEquipmentAddRequest>;
 
-export const PlayerEquipmentRemoveRequest = __t.object("PlayerEquipmentRemoveRequest", {
+export const PlayerEquipmentRemoveRequest = /*#__PURE__*/ __t.object("PlayerEquipmentRemoveRequest", {
   slot: __t.i32(),
   get toPocket() {
     return __t.option(PocketKey);
@@ -6241,7 +6241,7 @@ export const PlayerEquipmentRemoveRequest = __t.object("PlayerEquipmentRemoveReq
 });
 export type PlayerEquipmentRemoveRequest = __Infer<typeof PlayerEquipmentRemoveRequest>;
 
-export const PlayerExtractRequest = __t.object("PlayerExtractRequest", {
+export const PlayerExtractRequest = /*#__PURE__*/ __t.object("PlayerExtractRequest", {
   recipeId: __t.i32(),
   targetEntityId: __t.u64(),
   timestamp: __t.u64(),
@@ -6249,14 +6249,14 @@ export const PlayerExtractRequest = __t.object("PlayerExtractRequest", {
 });
 export type PlayerExtractRequest = __Infer<typeof PlayerExtractRequest>;
 
-export const PlayerHousingCustomizationState = __t.object("PlayerHousingCustomizationState", {
+export const PlayerHousingCustomizationState = /*#__PURE__*/ __t.object("PlayerHousingCustomizationState", {
   entityId: __t.u64(),
   wallCollectibleId: __t.i32(),
   floorCollectibleId: __t.i32(),
 });
 export type PlayerHousingCustomizationState = __Infer<typeof PlayerHousingCustomizationState>;
 
-export const PlayerHousingDesc = __t.object("PlayerHousingDesc", {
+export const PlayerHousingDesc = /*#__PURE__*/ __t.object("PlayerHousingDesc", {
   secondaryKnowledgeId: __t.i32(),
   rank: __t.i32(),
   name: __t.string(),
@@ -6264,19 +6264,19 @@ export const PlayerHousingDesc = __t.object("PlayerHousingDesc", {
 });
 export type PlayerHousingDesc = __Infer<typeof PlayerHousingDesc>;
 
-export const PlayerHousingEnterRequest = __t.object("PlayerHousingEnterRequest", {
+export const PlayerHousingEnterRequest = /*#__PURE__*/ __t.object("PlayerHousingEnterRequest", {
   buildingEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
 });
 export type PlayerHousingEnterRequest = __Infer<typeof PlayerHousingEnterRequest>;
 
-export const PlayerHousingEvictPlayerRequest = __t.object("PlayerHousingEvictPlayerRequest", {
+export const PlayerHousingEvictPlayerRequest = /*#__PURE__*/ __t.object("PlayerHousingEvictPlayerRequest", {
   buildingEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
 });
 export type PlayerHousingEvictPlayerRequest = __Infer<typeof PlayerHousingEvictPlayerRequest>;
 
-export const PlayerHousingEvictPlayerTimer = __t.object("PlayerHousingEvictPlayerTimer", {
+export const PlayerHousingEvictPlayerTimer = /*#__PURE__*/ __t.object("PlayerHousingEvictPlayerTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   buildingEntityId: __t.u64(),
@@ -6284,26 +6284,26 @@ export const PlayerHousingEvictPlayerTimer = __t.object("PlayerHousingEvictPlaye
 });
 export type PlayerHousingEvictPlayerTimer = __Infer<typeof PlayerHousingEvictPlayerTimer>;
 
-export const PlayerHousingIncomeLoopTimer = __t.object("PlayerHousingIncomeLoopTimer", {
+export const PlayerHousingIncomeLoopTimer = /*#__PURE__*/ __t.object("PlayerHousingIncomeLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   firstTick: __t.bool(),
 });
 export type PlayerHousingIncomeLoopTimer = __Infer<typeof PlayerHousingIncomeLoopTimer>;
 
-export const PlayerHousingMovingCostState = __t.object("PlayerHousingMovingCostState", {
+export const PlayerHousingMovingCostState = /*#__PURE__*/ __t.object("PlayerHousingMovingCostState", {
   entityId: __t.u64(),
   movingTimeCostMinutes: __t.i32(),
 });
 export type PlayerHousingMovingCostState = __Infer<typeof PlayerHousingMovingCostState>;
 
-export const PlayerHousingRequestAccessRequest = __t.object("PlayerHousingRequestAccessRequest", {
+export const PlayerHousingRequestAccessRequest = /*#__PURE__*/ __t.object("PlayerHousingRequestAccessRequest", {
   buildingEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
 });
 export type PlayerHousingRequestAccessRequest = __Infer<typeof PlayerHousingRequestAccessRequest>;
 
-export const PlayerHousingState = __t.object("PlayerHousingState", {
+export const PlayerHousingState = /*#__PURE__*/ __t.object("PlayerHousingState", {
   entityId: __t.u64(),
   entranceBuildingEntityId: __t.u64(),
   networkEntityId: __t.u64(),
@@ -6316,7 +6316,7 @@ export const PlayerHousingState = __t.object("PlayerHousingState", {
 export type PlayerHousingState = __Infer<typeof PlayerHousingState>;
 
 // The tagged union or sum type for the algebraic type `PlayerHousingStateOp`.
-export const PlayerHousingStateOp = __t.enum("PlayerHousingStateOp", {
+export const PlayerHousingStateOp = /*#__PURE__*/ __t.enum("PlayerHousingStateOp", {
   get Insert() {
     return PlayerHousingState;
   },
@@ -6326,7 +6326,7 @@ export const PlayerHousingStateOp = __t.enum("PlayerHousingStateOp", {
 });
 export type PlayerHousingStateOp = __Infer<typeof PlayerHousingStateOp>;
 
-export const PlayerItemConvertRequest = __t.object("PlayerItemConvertRequest", {
+export const PlayerItemConvertRequest = /*#__PURE__*/ __t.object("PlayerItemConvertRequest", {
   conversionRecipeId: __t.u32(),
   locationContext: __t.u32(),
   count: __t.u32(),
@@ -6334,14 +6334,14 @@ export const PlayerItemConvertRequest = __t.object("PlayerItemConvertRequest", {
 });
 export type PlayerItemConvertRequest = __Infer<typeof PlayerItemConvertRequest>;
 
-export const PlayerItemDropRequest = __t.object("PlayerItemDropRequest", {
+export const PlayerItemDropRequest = /*#__PURE__*/ __t.object("PlayerItemDropRequest", {
   get pocket() {
     return PocketKey;
   },
 });
 export type PlayerItemDropRequest = __Infer<typeof PlayerItemDropRequest>;
 
-export const PlayerItemStackMoveAllRequest = __t.object("PlayerItemStackMoveAllRequest", {
+export const PlayerItemStackMoveAllRequest = /*#__PURE__*/ __t.object("PlayerItemStackMoveAllRequest", {
   get fromPocket() {
     return PocketKey;
   },
@@ -6351,7 +6351,7 @@ export const PlayerItemStackMoveAllRequest = __t.object("PlayerItemStackMoveAllR
 });
 export type PlayerItemStackMoveAllRequest = __Infer<typeof PlayerItemStackMoveAllRequest>;
 
-export const PlayerItemStackMoveRequest = __t.object("PlayerItemStackMoveRequest", {
+export const PlayerItemStackMoveRequest = /*#__PURE__*/ __t.object("PlayerItemStackMoveRequest", {
   get fromPocket() {
     return PocketKey;
   },
@@ -6362,7 +6362,7 @@ export const PlayerItemStackMoveRequest = __t.object("PlayerItemStackMoveRequest
 });
 export type PlayerItemStackMoveRequest = __Infer<typeof PlayerItemStackMoveRequest>;
 
-export const PlayerItemStackSplitRequest = __t.object("PlayerItemStackSplitRequest", {
+export const PlayerItemStackSplitRequest = /*#__PURE__*/ __t.object("PlayerItemStackSplitRequest", {
   get fromPocket() {
     return PocketKey;
   },
@@ -6371,19 +6371,19 @@ export const PlayerItemStackSplitRequest = __t.object("PlayerItemStackSplitReque
 });
 export type PlayerItemStackSplitRequest = __Infer<typeof PlayerItemStackSplitRequest>;
 
-export const PlayerItemUseRequest = __t.object("PlayerItemUseRequest", {
+export const PlayerItemUseRequest = /*#__PURE__*/ __t.object("PlayerItemUseRequest", {
   pocketIndex: __t.i32(),
   argEntityId: __t.u64(),
 });
 export type PlayerItemUseRequest = __Infer<typeof PlayerItemUseRequest>;
 
-export const PlayerLowercaseUsernameState = __t.object("PlayerLowercaseUsernameState", {
+export const PlayerLowercaseUsernameState = /*#__PURE__*/ __t.object("PlayerLowercaseUsernameState", {
   entityId: __t.u64(),
   usernameLowercase: __t.string(),
 });
 export type PlayerLowercaseUsernameState = __Infer<typeof PlayerLowercaseUsernameState>;
 
-export const PlayerMoveEvent = __t.object("PlayerMoveEvent", {
+export const PlayerMoveEvent = /*#__PURE__*/ __t.object("PlayerMoveEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerMoveRequest;
@@ -6391,7 +6391,7 @@ export const PlayerMoveEvent = __t.object("PlayerMoveEvent", {
 });
 export type PlayerMoveEvent = __Infer<typeof PlayerMoveEvent>;
 
-export const PlayerMoveRequest = __t.object("PlayerMoveRequest", {
+export const PlayerMoveRequest = /*#__PURE__*/ __t.object("PlayerMoveRequest", {
   timestamp: __t.u64(),
   get destination() {
     return __t.option(OffsetCoordinatesFloat);
@@ -6405,13 +6405,13 @@ export const PlayerMoveRequest = __t.object("PlayerMoveRequest", {
 });
 export type PlayerMoveRequest = __Infer<typeof PlayerMoveRequest>;
 
-export const PlayerNoteState = __t.object("PlayerNoteState", {
+export const PlayerNoteState = /*#__PURE__*/ __t.object("PlayerNoteState", {
   entityId: __t.u64(),
   text: __t.string(),
 });
 export type PlayerNoteState = __Infer<typeof PlayerNoteState>;
 
-export const PlayerNotificationEvent = __t.object("PlayerNotificationEvent", {
+export const PlayerNotificationEvent = /*#__PURE__*/ __t.object("PlayerNotificationEvent", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
@@ -6422,31 +6422,31 @@ export const PlayerNotificationEvent = __t.object("PlayerNotificationEvent", {
 });
 export type PlayerNotificationEvent = __Infer<typeof PlayerNotificationEvent>;
 
-export const PlayerOrderCancelRequest = __t.object("PlayerOrderCancelRequest", {
+export const PlayerOrderCancelRequest = /*#__PURE__*/ __t.object("PlayerOrderCancelRequest", {
   buildingEntityId: __t.u64(),
   auctionListingEntityId: __t.u64(),
 });
 export type PlayerOrderCancelRequest = __Infer<typeof PlayerOrderCancelRequest>;
 
-export const PlayerOrderCollectRequest = __t.object("PlayerOrderCollectRequest", {
+export const PlayerOrderCollectRequest = /*#__PURE__*/ __t.object("PlayerOrderCollectRequest", {
   buildingEntityId: __t.u64(),
   closedListingEntityId: __t.u64(),
 });
 export type PlayerOrderCollectRequest = __Infer<typeof PlayerOrderCollectRequest>;
 
-export const PlayerPassiveCraftQueueRequest = __t.object("PlayerPassiveCraftQueueRequest", {
+export const PlayerPassiveCraftQueueRequest = /*#__PURE__*/ __t.object("PlayerPassiveCraftQueueRequest", {
   recipeId: __t.i32(),
   buildingEntityId: __t.u64(),
 });
 export type PlayerPassiveCraftQueueRequest = __Infer<typeof PlayerPassiveCraftQueueRequest>;
 
-export const PlayerPausePlayTimerRequest = __t.object("PlayerPausePlayTimerRequest", {
+export const PlayerPausePlayTimerRequest = /*#__PURE__*/ __t.object("PlayerPausePlayTimerRequest", {
   playerEntityId: __t.u64(),
   paused: __t.bool(),
 });
 export type PlayerPausePlayTimerRequest = __Infer<typeof PlayerPausePlayTimerRequest>;
 
-export const PlayerPavingDestroyTileRequest = __t.object("PlayerPavingDestroyTileRequest", {
+export const PlayerPavingDestroyTileRequest = /*#__PURE__*/ __t.object("PlayerPavingDestroyTileRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -6454,7 +6454,7 @@ export const PlayerPavingDestroyTileRequest = __t.object("PlayerPavingDestroyTil
 });
 export type PlayerPavingDestroyTileRequest = __Infer<typeof PlayerPavingDestroyTileRequest>;
 
-export const PlayerPavingPlaceTileRequest = __t.object("PlayerPavingPlaceTileRequest", {
+export const PlayerPavingPlaceTileRequest = /*#__PURE__*/ __t.object("PlayerPavingPlaceTileRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -6463,7 +6463,7 @@ export const PlayerPavingPlaceTileRequest = __t.object("PlayerPavingPlaceTileReq
 });
 export type PlayerPavingPlaceTileRequest = __Infer<typeof PlayerPavingPlaceTileRequest>;
 
-export const PlayerPermissionEditRequest = __t.object("PlayerPermissionEditRequest", {
+export const PlayerPermissionEditRequest = /*#__PURE__*/ __t.object("PlayerPermissionEditRequest", {
   ordainedEntityId: __t.u64(),
   allowedEntityId: __t.u64(),
   get permission() {
@@ -6475,7 +6475,7 @@ export const PlayerPermissionEditRequest = __t.object("PlayerPermissionEditReque
 });
 export type PlayerPermissionEditRequest = __Infer<typeof PlayerPermissionEditRequest>;
 
-export const PlayerPillarShapingDestroyRequest = __t.object("PlayerPillarShapingDestroyRequest", {
+export const PlayerPillarShapingDestroyRequest = /*#__PURE__*/ __t.object("PlayerPillarShapingDestroyRequest", {
   get coordinates() {
     return OffsetCoordinatesLargeMessage;
   },
@@ -6483,7 +6483,7 @@ export const PlayerPillarShapingDestroyRequest = __t.object("PlayerPillarShaping
 });
 export type PlayerPillarShapingDestroyRequest = __Infer<typeof PlayerPillarShapingDestroyRequest>;
 
-export const PlayerPillarShapingPlaceRequest = __t.object("PlayerPillarShapingPlaceRequest", {
+export const PlayerPillarShapingPlaceRequest = /*#__PURE__*/ __t.object("PlayerPillarShapingPlaceRequest", {
   get coordinates() {
     return OffsetCoordinatesLargeMessage;
   },
@@ -6492,14 +6492,14 @@ export const PlayerPillarShapingPlaceRequest = __t.object("PlayerPillarShapingPl
 });
 export type PlayerPillarShapingPlaceRequest = __Infer<typeof PlayerPillarShapingPlaceRequest>;
 
-export const PlayerPlaceableInteractRequest = __t.object("PlayerPlaceableInteractRequest", {
+export const PlayerPlaceableInteractRequest = /*#__PURE__*/ __t.object("PlayerPlaceableInteractRequest", {
   interactionId: __t.i32(),
   targetEntityId: __t.u64(),
   timestamp: __t.u64(),
 });
 export type PlayerPlaceableInteractRequest = __Infer<typeof PlayerPlaceableInteractRequest>;
 
-export const PlayerPlaceablePlaceRequest = __t.object("PlayerPlaceablePlaceRequest", {
+export const PlayerPlaceablePlaceRequest = /*#__PURE__*/ __t.object("PlayerPlaceablePlaceRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -6510,7 +6510,7 @@ export const PlayerPlaceablePlaceRequest = __t.object("PlayerPlaceablePlaceReque
 });
 export type PlayerPlaceablePlaceRequest = __Infer<typeof PlayerPlaceablePlaceRequest>;
 
-export const PlayerPocketSwapContentsRequest = __t.object("PlayerPocketSwapContentsRequest", {
+export const PlayerPocketSwapContentsRequest = /*#__PURE__*/ __t.object("PlayerPocketSwapContentsRequest", {
   get fromPocket() {
     return PocketKey;
   },
@@ -6521,12 +6521,12 @@ export const PlayerPocketSwapContentsRequest = __t.object("PlayerPocketSwapConte
 });
 export type PlayerPocketSwapContentsRequest = __Infer<typeof PlayerPocketSwapContentsRequest>;
 
-export const PlayerPortalEnterRequest = __t.object("PlayerPortalEnterRequest", {
+export const PlayerPortalEnterRequest = /*#__PURE__*/ __t.object("PlayerPortalEnterRequest", {
   portalEntityId: __t.u64(),
 });
 export type PlayerPortalEnterRequest = __Infer<typeof PlayerPortalEnterRequest>;
 
-export const PlayerPostOrderRequest = __t.object("PlayerPostOrderRequest", {
+export const PlayerPostOrderRequest = /*#__PURE__*/ __t.object("PlayerPostOrderRequest", {
   buildingEntityId: __t.u64(),
   itemId: __t.i32(),
   get itemType() {
@@ -6539,13 +6539,13 @@ export const PlayerPostOrderRequest = __t.object("PlayerPostOrderRequest", {
 });
 export type PlayerPostOrderRequest = __Infer<typeof PlayerPostOrderRequest>;
 
-export const PlayerPrefsState = __t.object("PlayerPrefsState", {
+export const PlayerPrefsState = /*#__PURE__*/ __t.object("PlayerPrefsState", {
   entityId: __t.u64(),
   defaultDeployableCollectibleId: __t.i32(),
 });
 export type PlayerPrefsState = __Infer<typeof PlayerPrefsState>;
 
-export const PlayerProjectSiteAddMaterialsRequest = __t.object("PlayerProjectSiteAddMaterialsRequest", {
+export const PlayerProjectSiteAddMaterialsRequest = /*#__PURE__*/ __t.object("PlayerProjectSiteAddMaterialsRequest", {
   ownerEntityId: __t.u64(),
   get pockets() {
     return __t.array(PocketKey);
@@ -6553,18 +6553,18 @@ export const PlayerProjectSiteAddMaterialsRequest = __t.object("PlayerProjectSit
 });
 export type PlayerProjectSiteAddMaterialsRequest = __Infer<typeof PlayerProjectSiteAddMaterialsRequest>;
 
-export const PlayerProjectSiteAdvanceProjectRequest = __t.object("PlayerProjectSiteAdvanceProjectRequest", {
+export const PlayerProjectSiteAdvanceProjectRequest = /*#__PURE__*/ __t.object("PlayerProjectSiteAdvanceProjectRequest", {
   ownerEntityId: __t.u64(),
   timestamp: __t.u64(),
 });
 export type PlayerProjectSiteAdvanceProjectRequest = __Infer<typeof PlayerProjectSiteAdvanceProjectRequest>;
 
-export const PlayerProjectSiteCancelRequest = __t.object("PlayerProjectSiteCancelRequest", {
+export const PlayerProjectSiteCancelRequest = /*#__PURE__*/ __t.object("PlayerProjectSiteCancelRequest", {
   ownerEntityId: __t.u64(),
 });
 export type PlayerProjectSiteCancelRequest = __Infer<typeof PlayerProjectSiteCancelRequest>;
 
-export const PlayerProjectSitePlaceRequest = __t.object("PlayerProjectSitePlaceRequest", {
+export const PlayerProjectSitePlaceRequest = /*#__PURE__*/ __t.object("PlayerProjectSitePlaceRequest", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -6574,19 +6574,19 @@ export const PlayerProjectSitePlaceRequest = __t.object("PlayerProjectSitePlaceR
 });
 export type PlayerProjectSitePlaceRequest = __Infer<typeof PlayerProjectSitePlaceRequest>;
 
-export const PlayerQueueState = __t.object("PlayerQueueState", {
+export const PlayerQueueState = /*#__PURE__*/ __t.object("PlayerQueueState", {
   index: __t.u64(),
   entityId: __t.u64(),
 });
 export type PlayerQueueState = __Infer<typeof PlayerQueueState>;
 
-export const PlayerRegenLoopTimer = __t.object("PlayerRegenLoopTimer", {
+export const PlayerRegenLoopTimer = /*#__PURE__*/ __t.object("PlayerRegenLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type PlayerRegenLoopTimer = __Infer<typeof PlayerRegenLoopTimer>;
 
-export const PlayerRegionTransferEvent = __t.object("PlayerRegionTransferEvent", {
+export const PlayerRegionTransferEvent = /*#__PURE__*/ __t.object("PlayerRegionTransferEvent", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
@@ -6594,7 +6594,7 @@ export const PlayerRegionTransferEvent = __t.object("PlayerRegionTransferEvent",
 });
 export type PlayerRegionTransferEvent = __Infer<typeof PlayerRegionTransferEvent>;
 
-export const PlayerReportState = __t.object("PlayerReportState", {
+export const PlayerReportState = /*#__PURE__*/ __t.object("PlayerReportState", {
   entityId: __t.u64(),
   reporterEntityId: __t.u64(),
   reportedPlayerEntityId: __t.u64(),
@@ -6615,7 +6615,7 @@ export const PlayerReportState = __t.object("PlayerReportState", {
 export type PlayerReportState = __Infer<typeof PlayerReportState>;
 
 // The tagged union or sum type for the algebraic type `PlayerReportStateOp`.
-export const PlayerReportStateOp = __t.enum("PlayerReportStateOp", {
+export const PlayerReportStateOp = /*#__PURE__*/ __t.enum("PlayerReportStateOp", {
   get Insert() {
     return PlayerReportState;
   },
@@ -6625,13 +6625,13 @@ export const PlayerReportStateOp = __t.enum("PlayerReportStateOp", {
 });
 export type PlayerReportStateOp = __Infer<typeof PlayerReportStateOp>;
 
-export const PlayerReportStateTimestamp = __t.object("PlayerReportStateTimestamp", {
+export const PlayerReportStateTimestamp = /*#__PURE__*/ __t.object("PlayerReportStateTimestamp", {
   entityId: __t.u64(),
   timestamp: __t.i32(),
 });
 export type PlayerReportStateTimestamp = __Infer<typeof PlayerReportStateTimestamp>;
 
-export const PlayerRetrieveLostItemRequest = __t.object("PlayerRetrieveLostItemRequest", {
+export const PlayerRetrieveLostItemRequest = /*#__PURE__*/ __t.object("PlayerRetrieveLostItemRequest", {
   buildingEntityId: __t.u64(),
   itemId: __t.i32(),
   isCargo: __t.bool(),
@@ -6641,12 +6641,12 @@ export const PlayerRetrieveLostItemRequest = __t.object("PlayerRetrieveLostItemR
 });
 export type PlayerRetrieveLostItemRequest = __Infer<typeof PlayerRetrieveLostItemRequest>;
 
-export const PlayerScrollReadRequest = __t.object("PlayerScrollReadRequest", {
+export const PlayerScrollReadRequest = /*#__PURE__*/ __t.object("PlayerScrollReadRequest", {
   pocketIndex: __t.i32(),
 });
 export type PlayerScrollReadRequest = __Infer<typeof PlayerScrollReadRequest>;
 
-export const PlayerSessionLog = __t.object("PlayerSessionLog", {
+export const PlayerSessionLog = /*#__PURE__*/ __t.object("PlayerSessionLog", {
   id: __t.u64(),
   entityId: __t.u64(),
   signInTimestamp: __t.i32(),
@@ -6654,42 +6654,42 @@ export const PlayerSessionLog = __t.object("PlayerSessionLog", {
 });
 export type PlayerSessionLog = __Infer<typeof PlayerSessionLog>;
 
-export const PlayerSessionLogCleanupLoopTimer = __t.object("PlayerSessionLogCleanupLoopTimer", {
+export const PlayerSessionLogCleanupLoopTimer = /*#__PURE__*/ __t.object("PlayerSessionLogCleanupLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type PlayerSessionLogCleanupLoopTimer = __Infer<typeof PlayerSessionLogCleanupLoopTimer>;
 
-export const PlayerSetDefaultDeployableRequest = __t.object("PlayerSetDefaultDeployableRequest", {
+export const PlayerSetDefaultDeployableRequest = /*#__PURE__*/ __t.object("PlayerSetDefaultDeployableRequest", {
   deployableCollectibleId: __t.i32(),
 });
 export type PlayerSetDefaultDeployableRequest = __Infer<typeof PlayerSetDefaultDeployableRequest>;
 
-export const PlayerSetHomeRequest = __t.object("PlayerSetHomeRequest", {
+export const PlayerSetHomeRequest = /*#__PURE__*/ __t.object("PlayerSetHomeRequest", {
   targetEntityId: __t.u64(),
 });
 export type PlayerSetHomeRequest = __Infer<typeof PlayerSetHomeRequest>;
 
-export const PlayerSetNameOutcomeEvent = __t.object("PlayerSetNameOutcomeEvent", {
+export const PlayerSetNameOutcomeEvent = /*#__PURE__*/ __t.object("PlayerSetNameOutcomeEvent", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
 });
 export type PlayerSetNameOutcomeEvent = __Infer<typeof PlayerSetNameOutcomeEvent>;
 
-export const PlayerSettingsState = __t.object("PlayerSettingsState", {
+export const PlayerSettingsState = /*#__PURE__*/ __t.object("PlayerSettingsState", {
   entityId: __t.u64(),
   fillPlayerInventory: __t.bool(),
   fillDeployableInventoryFirst: __t.bool(),
 });
 export type PlayerSettingsState = __Infer<typeof PlayerSettingsState>;
 
-export const PlayerSignInRequest = __t.object("PlayerSignInRequest", {
+export const PlayerSignInRequest = /*#__PURE__*/ __t.object("PlayerSignInRequest", {
   ownerEntityId: __t.u64(),
 });
 export type PlayerSignInRequest = __Infer<typeof PlayerSignInRequest>;
 
-export const PlayerSignedOutEvent = __t.object("PlayerSignedOutEvent", {
+export const PlayerSignedOutEvent = /*#__PURE__*/ __t.object("PlayerSignedOutEvent", {
   identity: __t.identity(),
   get reason() {
     return PlayerSignedOutReason;
@@ -6698,24 +6698,24 @@ export const PlayerSignedOutEvent = __t.object("PlayerSignedOutEvent", {
 export type PlayerSignedOutEvent = __Infer<typeof PlayerSignedOutEvent>;
 
 // The tagged union or sum type for the algebraic type `PlayerSignedOutReason`.
-export const PlayerSignedOutReason = __t.enum("PlayerSignedOutReason", {
+export const PlayerSignedOutReason = /*#__PURE__*/ __t.enum("PlayerSignedOutReason", {
   Inactivity: __t.unit(),
   AdminAction: __t.unit(),
   ServerAction: __t.unit(),
 });
 export type PlayerSignedOutReason = __Infer<typeof PlayerSignedOutReason>;
 
-export const PlayerSkipQueueMsg = __t.object("PlayerSkipQueueMsg", {
+export const PlayerSkipQueueMsg = /*#__PURE__*/ __t.object("PlayerSkipQueueMsg", {
   playerIdentity: __t.identity(),
 });
 export type PlayerSkipQueueMsg = __Infer<typeof PlayerSkipQueueMsg>;
 
-export const PlayerSleepRequest = __t.object("PlayerSleepRequest", {
+export const PlayerSleepRequest = /*#__PURE__*/ __t.object("PlayerSleepRequest", {
   dummy: __t.i32(),
 });
 export type PlayerSleepRequest = __Infer<typeof PlayerSleepRequest>;
 
-export const PlayerState = __t.object("PlayerState", {
+export const PlayerState = /*#__PURE__*/ __t.object("PlayerState", {
   get teleportLocation() {
     return TeleportLocation;
   },
@@ -6729,17 +6729,17 @@ export const PlayerState = __t.object("PlayerState", {
 });
 export type PlayerState = __Infer<typeof PlayerState>;
 
-export const PlayerTeleportEvent = __t.object("PlayerTeleportEvent", {
+export const PlayerTeleportEvent = /*#__PURE__*/ __t.object("PlayerTeleportEvent", {
   actorId: __t.u64(),
 });
 export type PlayerTeleportEvent = __Infer<typeof PlayerTeleportEvent>;
 
-export const PlayerTeleportHomeRequest = __t.object("PlayerTeleportHomeRequest", {
+export const PlayerTeleportHomeRequest = /*#__PURE__*/ __t.object("PlayerTeleportHomeRequest", {
   dummy: __t.i32(),
 });
 export type PlayerTeleportHomeRequest = __Infer<typeof PlayerTeleportHomeRequest>;
 
-export const PlayerTeleportHomeStartEvent = __t.object("PlayerTeleportHomeStartEvent", {
+export const PlayerTeleportHomeStartEvent = /*#__PURE__*/ __t.object("PlayerTeleportHomeStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerTeleportHomeRequest;
@@ -6747,13 +6747,13 @@ export const PlayerTeleportHomeStartEvent = __t.object("PlayerTeleportHomeStartE
 });
 export type PlayerTeleportHomeStartEvent = __Infer<typeof PlayerTeleportHomeStartEvent>;
 
-export const PlayerTeleportWaystoneRequest = __t.object("PlayerTeleportWaystoneRequest", {
+export const PlayerTeleportWaystoneRequest = /*#__PURE__*/ __t.object("PlayerTeleportWaystoneRequest", {
   entityIdFrom: __t.u64(),
   entityIdTo: __t.u64(),
 });
 export type PlayerTeleportWaystoneRequest = __Infer<typeof PlayerTeleportWaystoneRequest>;
 
-export const PlayerTeleportWaystoneStartEvent = __t.object("PlayerTeleportWaystoneStartEvent", {
+export const PlayerTeleportWaystoneStartEvent = /*#__PURE__*/ __t.object("PlayerTeleportWaystoneStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerTeleportWaystoneRequest;
@@ -6761,14 +6761,14 @@ export const PlayerTeleportWaystoneStartEvent = __t.object("PlayerTeleportWaysto
 });
 export type PlayerTeleportWaystoneStartEvent = __Infer<typeof PlayerTeleportWaystoneStartEvent>;
 
-export const PlayerTerraformCancelRequest = __t.object("PlayerTerraformCancelRequest", {
+export const PlayerTerraformCancelRequest = /*#__PURE__*/ __t.object("PlayerTerraformCancelRequest", {
   get coordinates() {
     return OffsetCoordinatesLargeMessage;
   },
 });
 export type PlayerTerraformCancelRequest = __Infer<typeof PlayerTerraformCancelRequest>;
 
-export const PlayerTerraformRequest = __t.object("PlayerTerraformRequest", {
+export const PlayerTerraformRequest = /*#__PURE__*/ __t.object("PlayerTerraformRequest", {
   get coordinates() {
     return OffsetCoordinatesLargeMessage;
   },
@@ -6777,7 +6777,7 @@ export const PlayerTerraformRequest = __t.object("PlayerTerraformRequest", {
 });
 export type PlayerTerraformRequest = __Infer<typeof PlayerTerraformRequest>;
 
-export const PlayerTerraformSetFinalTargetRequest = __t.object("PlayerTerraformSetFinalTargetRequest", {
+export const PlayerTerraformSetFinalTargetRequest = /*#__PURE__*/ __t.object("PlayerTerraformSetFinalTargetRequest", {
   get coordinates() {
     return OffsetCoordinatesLargeMessage;
   },
@@ -6785,23 +6785,23 @@ export const PlayerTerraformSetFinalTargetRequest = __t.object("PlayerTerraformS
 });
 export type PlayerTerraformSetFinalTargetRequest = __Infer<typeof PlayerTerraformSetFinalTargetRequest>;
 
-export const PlayerTimestampState = __t.object("PlayerTimestampState", {
+export const PlayerTimestampState = /*#__PURE__*/ __t.object("PlayerTimestampState", {
   entityId: __t.u64(),
   timestamp: __t.timestamp(),
 });
 export type PlayerTimestampState = __Infer<typeof PlayerTimestampState>;
 
-export const PlayerTradeAcceptRequest = __t.object("PlayerTradeAcceptRequest", {
+export const PlayerTradeAcceptRequest = /*#__PURE__*/ __t.object("PlayerTradeAcceptRequest", {
   sessionEntityId: __t.u64(),
 });
 export type PlayerTradeAcceptRequest = __Infer<typeof PlayerTradeAcceptRequest>;
 
-export const PlayerTradeAcceptSessionRequest = __t.object("PlayerTradeAcceptSessionRequest", {
+export const PlayerTradeAcceptSessionRequest = /*#__PURE__*/ __t.object("PlayerTradeAcceptSessionRequest", {
   sessionEntityId: __t.u64(),
 });
 export type PlayerTradeAcceptSessionRequest = __Infer<typeof PlayerTradeAcceptSessionRequest>;
 
-export const PlayerTradeAddItemRequest = __t.object("PlayerTradeAddItemRequest", {
+export const PlayerTradeAddItemRequest = /*#__PURE__*/ __t.object("PlayerTradeAddItemRequest", {
   sessionEntityId: __t.u64(),
   pocketIndex: __t.i32(),
   inventoryPocketIndex: __t.i32(),
@@ -6809,35 +6809,35 @@ export const PlayerTradeAddItemRequest = __t.object("PlayerTradeAddItemRequest",
 });
 export type PlayerTradeAddItemRequest = __Infer<typeof PlayerTradeAddItemRequest>;
 
-export const PlayerTradeDeclineRequest = __t.object("PlayerTradeDeclineRequest", {
+export const PlayerTradeDeclineRequest = /*#__PURE__*/ __t.object("PlayerTradeDeclineRequest", {
   sessionEntityId: __t.u64(),
 });
 export type PlayerTradeDeclineRequest = __Infer<typeof PlayerTradeDeclineRequest>;
 
-export const PlayerTradeDeclineSessionRequest = __t.object("PlayerTradeDeclineSessionRequest", {
+export const PlayerTradeDeclineSessionRequest = /*#__PURE__*/ __t.object("PlayerTradeDeclineSessionRequest", {
   sessionEntityId: __t.u64(),
 });
 export type PlayerTradeDeclineSessionRequest = __Infer<typeof PlayerTradeDeclineSessionRequest>;
 
-export const PlayerTradeInitiateSessionRequest = __t.object("PlayerTradeInitiateSessionRequest", {
+export const PlayerTradeInitiateSessionRequest = /*#__PURE__*/ __t.object("PlayerTradeInitiateSessionRequest", {
   acceptorEntityId: __t.u64(),
 });
 export type PlayerTradeInitiateSessionRequest = __Infer<typeof PlayerTradeInitiateSessionRequest>;
 
-export const PlayerTradeRemoveItemRequest = __t.object("PlayerTradeRemoveItemRequest", {
+export const PlayerTradeRemoveItemRequest = /*#__PURE__*/ __t.object("PlayerTradeRemoveItemRequest", {
   sessionEntityId: __t.u64(),
   pocketIndex: __t.i32(),
 });
 export type PlayerTradeRemoveItemRequest = __Infer<typeof PlayerTradeRemoveItemRequest>;
 
-export const PlayerTradeSwapPocketsRequest = __t.object("PlayerTradeSwapPocketsRequest", {
+export const PlayerTradeSwapPocketsRequest = /*#__PURE__*/ __t.object("PlayerTradeSwapPocketsRequest", {
   sessionEntityId: __t.u64(),
   fromIndex: __t.i32(),
   toIndex: __t.i32(),
 });
 export type PlayerTradeSwapPocketsRequest = __Infer<typeof PlayerTradeSwapPocketsRequest>;
 
-export const PlayerUseElevatorTimer = __t.object("PlayerUseElevatorTimer", {
+export const PlayerUseElevatorTimer = /*#__PURE__*/ __t.object("PlayerUseElevatorTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityId: __t.u64(),
@@ -6846,34 +6846,34 @@ export const PlayerUseElevatorTimer = __t.object("PlayerUseElevatorTimer", {
 });
 export type PlayerUseElevatorTimer = __Infer<typeof PlayerUseElevatorTimer>;
 
-export const PlayerUsernameState = __t.object("PlayerUsernameState", {
+export const PlayerUsernameState = /*#__PURE__*/ __t.object("PlayerUsernameState", {
   entityId: __t.u64(),
   username: __t.string(),
 });
 export type PlayerUsernameState = __Infer<typeof PlayerUsernameState>;
 
 // The tagged union or sum type for the algebraic type `PlayerVoteAnswer`.
-export const PlayerVoteAnswer = __t.enum("PlayerVoteAnswer", {
+export const PlayerVoteAnswer = /*#__PURE__*/ __t.enum("PlayerVoteAnswer", {
   None: __t.unit(),
   No: __t.unit(),
   Yes: __t.unit(),
 });
 export type PlayerVoteAnswer = __Infer<typeof PlayerVoteAnswer>;
 
-export const PlayerVoteAnswerRequest = __t.object("PlayerVoteAnswerRequest", {
+export const PlayerVoteAnswerRequest = /*#__PURE__*/ __t.object("PlayerVoteAnswerRequest", {
   voteEntityId: __t.u64(),
   accept: __t.bool(),
 });
 export type PlayerVoteAnswerRequest = __Infer<typeof PlayerVoteAnswerRequest>;
 
-export const PlayerVoteConcludeTimer = __t.object("PlayerVoteConcludeTimer", {
+export const PlayerVoteConcludeTimer = /*#__PURE__*/ __t.object("PlayerVoteConcludeTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   voteEntityId: __t.u64(),
 });
 export type PlayerVoteConcludeTimer = __Infer<typeof PlayerVoteConcludeTimer>;
 
-export const PlayerVoteState = __t.object("PlayerVoteState", {
+export const PlayerVoteState = /*#__PURE__*/ __t.object("PlayerVoteState", {
   entityId: __t.u64(),
   get voteType() {
     return PlayerVoteType;
@@ -6895,12 +6895,12 @@ export const PlayerVoteState = __t.object("PlayerVoteState", {
 export type PlayerVoteState = __Infer<typeof PlayerVoteState>;
 
 // The tagged union or sum type for the algebraic type `PlayerVoteType`.
-export const PlayerVoteType = __t.enum("PlayerVoteType", {
+export const PlayerVoteType = /*#__PURE__*/ __t.enum("PlayerVoteType", {
   Duel: __t.unit(),
 });
 export type PlayerVoteType = __Infer<typeof PlayerVoteType>;
 
-export const Pocket = __t.object("Pocket", {
+export const Pocket = /*#__PURE__*/ __t.object("Pocket", {
   volume: __t.i32(),
   get contents() {
     return __t.option(ItemStack);
@@ -6909,13 +6909,13 @@ export const Pocket = __t.object("Pocket", {
 });
 export type Pocket = __Infer<typeof Pocket>;
 
-export const PocketKey = __t.object("PocketKey", {
+export const PocketKey = /*#__PURE__*/ __t.object("PocketKey", {
   inventoryEntityId: __t.u64(),
   pocketIndex: __t.i32(),
 });
 export type PocketKey = __Infer<typeof PocketKey>;
 
-export const PortalState = __t.object("PortalState", {
+export const PortalState = /*#__PURE__*/ __t.object("PortalState", {
   entityId: __t.u64(),
   targetBuildingEntityId: __t.u64(),
   destinationX: __t.i32(),
@@ -6926,7 +6926,7 @@ export const PortalState = __t.object("PortalState", {
 });
 export type PortalState = __Infer<typeof PortalState>;
 
-export const PremiumItemDesc = __t.object("PremiumItemDesc", {
+export const PremiumItemDesc = /*#__PURE__*/ __t.object("PremiumItemDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -6940,7 +6940,7 @@ export const PremiumItemDesc = __t.object("PremiumItemDesc", {
 });
 export type PremiumItemDesc = __Infer<typeof PremiumItemDesc>;
 
-export const PremiumServiceDesc = __t.object("PremiumServiceDesc", {
+export const PremiumServiceDesc = /*#__PURE__*/ __t.object("PremiumServiceDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -6955,19 +6955,19 @@ export const PremiumServiceDesc = __t.object("PremiumServiceDesc", {
 export type PremiumServiceDesc = __Infer<typeof PremiumServiceDesc>;
 
 // The tagged union or sum type for the algebraic type `PremiumServiceType`.
-export const PremiumServiceType = __t.enum("PremiumServiceType", {
+export const PremiumServiceType = /*#__PURE__*/ __t.enum("PremiumServiceType", {
   CharacterRename: __t.unit(),
 });
 export type PremiumServiceType = __Infer<typeof PremiumServiceType>;
 
-export const PreviousEmpireNameState = __t.object("PreviousEmpireNameState", {
+export const PreviousEmpireNameState = /*#__PURE__*/ __t.object("PreviousEmpireNameState", {
   emperorIdentity: __t.identity(),
   empireName: __t.string(),
   empireLowerCaseName: __t.string(),
 });
 export type PreviousEmpireNameState = __Infer<typeof PreviousEmpireNameState>;
 
-export const PreviousPlayerSkillsState = __t.object("PreviousPlayerSkillsState", {
+export const PreviousPlayerSkillsState = /*#__PURE__*/ __t.object("PreviousPlayerSkillsState", {
   identity: __t.identity(),
   get experienceStacks() {
     return __t.array(ExperienceStack);
@@ -6975,14 +6975,14 @@ export const PreviousPlayerSkillsState = __t.object("PreviousPlayerSkillsState",
 });
 export type PreviousPlayerSkillsState = __Infer<typeof PreviousPlayerSkillsState>;
 
-export const PreviousPlayerUsernameState = __t.object("PreviousPlayerUsernameState", {
+export const PreviousPlayerUsernameState = /*#__PURE__*/ __t.object("PreviousPlayerUsernameState", {
   identity: __t.identity(),
   name: __t.string(),
   lowerCaseName: __t.string(),
 });
 export type PreviousPlayerUsernameState = __Infer<typeof PreviousPlayerUsernameState>;
 
-export const PrivateParametersDesc = __t.object("PrivateParametersDesc", {
+export const PrivateParametersDesc = /*#__PURE__*/ __t.object("PrivateParametersDesc", {
   version: __t.i32(),
   get moveValidation() {
     return MoveValidationParamsDesc;
@@ -6990,7 +6990,7 @@ export const PrivateParametersDesc = __t.object("PrivateParametersDesc", {
 });
 export type PrivateParametersDesc = __Infer<typeof PrivateParametersDesc>;
 
-export const ProbabilisticItemStack = __t.object("ProbabilisticItemStack", {
+export const ProbabilisticItemStack = /*#__PURE__*/ __t.object("ProbabilisticItemStack", {
   get itemStack() {
     return __t.option(ItemStack);
   },
@@ -6998,7 +6998,7 @@ export const ProbabilisticItemStack = __t.object("ProbabilisticItemStack", {
 });
 export type ProbabilisticItemStack = __Infer<typeof ProbabilisticItemStack>;
 
-export const ProgressiveActionState = __t.object("ProgressiveActionState", {
+export const ProgressiveActionState = /*#__PURE__*/ __t.object("ProgressiveActionState", {
   entityId: __t.u64(),
   buildingEntityId: __t.u64(),
   functionType: __t.i32(),
@@ -7013,7 +7013,7 @@ export const ProgressiveActionState = __t.object("ProgressiveActionState", {
 export type ProgressiveActionState = __Infer<typeof ProgressiveActionState>;
 
 // The tagged union or sum type for the algebraic type `ProgressiveActionStatus`.
-export const ProgressiveActionStatus = __t.enum("ProgressiveActionStatus", {
+export const ProgressiveActionStatus = /*#__PURE__*/ __t.enum("ProgressiveActionStatus", {
   None: __t.unit(),
   Active: __t.unit(),
   Suspended: __t.unit(),
@@ -7021,7 +7021,7 @@ export const ProgressiveActionStatus = __t.enum("ProgressiveActionStatus", {
 });
 export type ProgressiveActionStatus = __Infer<typeof ProgressiveActionStatus>;
 
-export const ProjectSiteAdvanceProjectStartEvent = __t.object("ProjectSiteAdvanceProjectStartEvent", {
+export const ProjectSiteAdvanceProjectStartEvent = /*#__PURE__*/ __t.object("ProjectSiteAdvanceProjectStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerProjectSiteAdvanceProjectRequest;
@@ -7029,7 +7029,7 @@ export const ProjectSiteAdvanceProjectStartEvent = __t.object("ProjectSiteAdvanc
 });
 export type ProjectSiteAdvanceProjectStartEvent = __Infer<typeof ProjectSiteAdvanceProjectStartEvent>;
 
-export const ProjectSiteState = __t.object("ProjectSiteState", {
+export const ProjectSiteState = /*#__PURE__*/ __t.object("ProjectSiteState", {
   entityId: __t.u64(),
   constructionRecipeId: __t.i32(),
   resourcePlacementRecipeId: __t.i32(),
@@ -7047,14 +7047,14 @@ export const ProjectSiteState = __t.object("ProjectSiteState", {
 });
 export type ProjectSiteState = __Infer<typeof ProjectSiteState>;
 
-export const ProspectStartEvent = __t.object("ProspectStartEvent", {
+export const ProspectStartEvent = /*#__PURE__*/ __t.object("ProspectStartEvent", {
   actorId: __t.u64(),
   prospectingId: __t.i32(),
   timestamp: __t.u64(),
 });
 export type ProspectStartEvent = __Infer<typeof ProspectStartEvent>;
 
-export const ProspectingDesc = __t.object("ProspectingDesc", {
+export const ProspectingDesc = /*#__PURE__*/ __t.object("ProspectingDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -7099,13 +7099,13 @@ export const ProspectingDesc = __t.object("ProspectingDesc", {
 });
 export type ProspectingDesc = __Infer<typeof ProspectingDesc>;
 
-export const ProspectingParticipant = __t.object("ProspectingParticipant", {
+export const ProspectingParticipant = /*#__PURE__*/ __t.object("ProspectingParticipant", {
   playerName: __t.string(),
   node: __t.i32(),
 });
 export type ProspectingParticipant = __Infer<typeof ProspectingParticipant>;
 
-export const ProspectingState = __t.object("ProspectingState", {
+export const ProspectingState = /*#__PURE__*/ __t.object("ProspectingState", {
   entityId: __t.u64(),
   prospectingId: __t.i32(),
   crumbTrailEntityId: __t.u64(),
@@ -7119,14 +7119,14 @@ export const ProspectingState = __t.object("ProspectingState", {
 });
 export type ProspectingState = __Infer<typeof ProspectingState>;
 
-export const PublicProgressiveActionState = __t.object("PublicProgressiveActionState", {
+export const PublicProgressiveActionState = /*#__PURE__*/ __t.object("PublicProgressiveActionState", {
   entityId: __t.u64(),
   buildingEntityId: __t.u64(),
   ownerEntityId: __t.u64(),
 });
 export type PublicProgressiveActionState = __Infer<typeof PublicProgressiveActionState>;
 
-export const QuestChainDesc = __t.object("QuestChainDesc", {
+export const QuestChainDesc = /*#__PURE__*/ __t.object("QuestChainDesc", {
   id: __t.i32(),
   name: __t.string(),
   isHint: __t.bool(),
@@ -7146,7 +7146,7 @@ export const QuestChainDesc = __t.object("QuestChainDesc", {
 });
 export type QuestChainDesc = __Infer<typeof QuestChainDesc>;
 
-export const QuestChainState = __t.object("QuestChainState", {
+export const QuestChainState = /*#__PURE__*/ __t.object("QuestChainState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   questChainDescId: __t.i32(),
@@ -7157,7 +7157,7 @@ export const QuestChainState = __t.object("QuestChainState", {
 });
 export type QuestChainState = __Infer<typeof QuestChainState>;
 
-export const QuestDropDesc = __t.object("QuestDropDesc", {
+export const QuestDropDesc = /*#__PURE__*/ __t.object("QuestDropDesc", {
   id: __t.i32(),
   extractionId: __t.i32(),
   enemyId: __t.i32(),
@@ -7171,7 +7171,7 @@ export const QuestDropDesc = __t.object("QuestDropDesc", {
 export type QuestDropDesc = __Infer<typeof QuestDropDesc>;
 
 // The tagged union or sum type for the algebraic type `QuestRequirement`.
-export const QuestRequirement = __t.enum("QuestRequirement", {
+export const QuestRequirement = /*#__PURE__*/ __t.enum("QuestRequirement", {
   get PaddingNone() {
     return ColumnPad4U64;
   },
@@ -7189,7 +7189,7 @@ export const QuestRequirement = __t.enum("QuestRequirement", {
 export type QuestRequirement = __Infer<typeof QuestRequirement>;
 
 // The tagged union or sum type for the algebraic type `QuestReward`.
-export const QuestReward = __t.enum("QuestReward", {
+export const QuestReward = /*#__PURE__*/ __t.enum("QuestReward", {
   get PaddingNone() {
     return ColumnPad4U64;
   },
@@ -7205,7 +7205,7 @@ export const QuestReward = __t.enum("QuestReward", {
 });
 export type QuestReward = __Infer<typeof QuestReward>;
 
-export const QuestStageDesc = __t.object("QuestStageDesc", {
+export const QuestStageDesc = /*#__PURE__*/ __t.object("QuestStageDesc", {
   id: __t.i32(),
   chainDescId: __t.i32(),
   name: __t.string(),
@@ -7216,7 +7216,7 @@ export const QuestStageDesc = __t.object("QuestStageDesc", {
 export type QuestStageDesc = __Infer<typeof QuestStageDesc>;
 
 // The tagged union or sum type for the algebraic type `Rarity`.
-export const Rarity = __t.enum("Rarity", {
+export const Rarity = /*#__PURE__*/ __t.enum("Rarity", {
   Default: __t.unit(),
   Common: __t.unit(),
   Uncommon: __t.unit(),
@@ -7227,21 +7227,21 @@ export const Rarity = __t.enum("Rarity", {
 });
 export type Rarity = __Infer<typeof Rarity>;
 
-export const RecoverDeployableMsg = __t.object("RecoverDeployableMsg", {
+export const RecoverDeployableMsg = /*#__PURE__*/ __t.object("RecoverDeployableMsg", {
   playerEntityId: __t.u64(),
   deployableEntityId: __t.u64(),
   deployableDescId: __t.i32(),
 });
 export type RecoverDeployableMsg = __Infer<typeof RecoverDeployableMsg>;
 
-export const RefreshPlayerKnowledgesTimer = __t.object("RefreshPlayerKnowledgesTimer", {
+export const RefreshPlayerKnowledgesTimer = /*#__PURE__*/ __t.object("RefreshPlayerKnowledgesTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   playerEntityIds: __t.array(__t.u64()),
 });
 export type RefreshPlayerKnowledgesTimer = __Infer<typeof RefreshPlayerKnowledgesTimer>;
 
-export const RegionConnectionInfo = __t.object("RegionConnectionInfo", {
+export const RegionConnectionInfo = /*#__PURE__*/ __t.object("RegionConnectionInfo", {
   id: __t.u8(),
   host: __t.string(),
   module: __t.string(),
@@ -7249,7 +7249,7 @@ export const RegionConnectionInfo = __t.object("RegionConnectionInfo", {
 export type RegionConnectionInfo = __Infer<typeof RegionConnectionInfo>;
 
 // The tagged union or sum type for the algebraic type `RegionConnectionInfoOp`.
-export const RegionConnectionInfoOp = __t.enum("RegionConnectionInfoOp", {
+export const RegionConnectionInfoOp = /*#__PURE__*/ __t.enum("RegionConnectionInfoOp", {
   get Insert() {
     return RegionConnectionInfo;
   },
@@ -7259,7 +7259,7 @@ export const RegionConnectionInfoOp = __t.enum("RegionConnectionInfoOp", {
 });
 export type RegionConnectionInfoOp = __Infer<typeof RegionConnectionInfoOp>;
 
-export const RegionControlInfo = __t.object("RegionControlInfo", {
+export const RegionControlInfo = /*#__PURE__*/ __t.object("RegionControlInfo", {
   regionId: __t.u8(),
   initialized: __t.bool(),
   allowPlayers: __t.bool(),
@@ -7268,7 +7268,7 @@ export const RegionControlInfo = __t.object("RegionControlInfo", {
 export type RegionControlInfo = __Infer<typeof RegionControlInfo>;
 
 // The tagged union or sum type for the algebraic type `RegionControlInfoOp`.
-export const RegionControlInfoOp = __t.enum("RegionControlInfoOp", {
+export const RegionControlInfoOp = /*#__PURE__*/ __t.enum("RegionControlInfoOp", {
   get Insert() {
     return RegionControlInfo;
   },
@@ -7278,19 +7278,19 @@ export const RegionControlInfoOp = __t.enum("RegionControlInfoOp", {
 });
 export type RegionControlInfoOp = __Infer<typeof RegionControlInfoOp>;
 
-export const RegionDestroySiegeEngineMsg = __t.object("RegionDestroySiegeEngineMsg", {
+export const RegionDestroySiegeEngineMsg = /*#__PURE__*/ __t.object("RegionDestroySiegeEngineMsg", {
   deployableEntityId: __t.u64(),
 });
 export type RegionDestroySiegeEngineMsg = __Infer<typeof RegionDestroySiegeEngineMsg>;
 
-export const RegionExplorationInfo = __t.object("RegionExplorationInfo", {
+export const RegionExplorationInfo = /*#__PURE__*/ __t.object("RegionExplorationInfo", {
   regionId: __t.u8(),
   countsTowardAchievements: __t.bool(),
 });
 export type RegionExplorationInfo = __Infer<typeof RegionExplorationInfo>;
 
 // The tagged union or sum type for the algebraic type `RegionExplorationInfoOp`.
-export const RegionExplorationInfoOp = __t.enum("RegionExplorationInfoOp", {
+export const RegionExplorationInfoOp = /*#__PURE__*/ __t.enum("RegionExplorationInfoOp", {
   get Insert() {
     return RegionExplorationInfo;
   },
@@ -7300,7 +7300,7 @@ export const RegionExplorationInfoOp = __t.enum("RegionExplorationInfoOp", {
 });
 export type RegionExplorationInfoOp = __Infer<typeof RegionExplorationInfoOp>;
 
-export const RegionModerationConfigState = __t.object("RegionModerationConfigState", {
+export const RegionModerationConfigState = /*#__PURE__*/ __t.object("RegionModerationConfigState", {
   id: __t.u8(),
   maxMessagesPerTimePeriod: __t.u32(),
   rateLimitWindowSec: __t.i32(),
@@ -7308,7 +7308,7 @@ export const RegionModerationConfigState = __t.object("RegionModerationConfigSta
 });
 export type RegionModerationConfigState = __Infer<typeof RegionModerationConfigState>;
 
-export const RegionPopulationInfo = __t.object("RegionPopulationInfo", {
+export const RegionPopulationInfo = /*#__PURE__*/ __t.object("RegionPopulationInfo", {
   regionId: __t.u8(),
   signedInPlayers: __t.u32(),
   playersInQueue: __t.u32(),
@@ -7316,7 +7316,7 @@ export const RegionPopulationInfo = __t.object("RegionPopulationInfo", {
 export type RegionPopulationInfo = __Infer<typeof RegionPopulationInfo>;
 
 // The tagged union or sum type for the algebraic type `RegionPopulationInfoOp`.
-export const RegionPopulationInfoOp = __t.enum("RegionPopulationInfoOp", {
+export const RegionPopulationInfoOp = /*#__PURE__*/ __t.enum("RegionPopulationInfoOp", {
   get Insert() {
     return RegionPopulationInfo;
   },
@@ -7326,13 +7326,13 @@ export const RegionPopulationInfoOp = __t.enum("RegionPopulationInfoOp", {
 });
 export type RegionPopulationInfoOp = __Infer<typeof RegionPopulationInfoOp>;
 
-export const RegionPopulationLoopTimer = __t.object("RegionPopulationLoopTimer", {
+export const RegionPopulationLoopTimer = /*#__PURE__*/ __t.object("RegionPopulationLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type RegionPopulationLoopTimer = __Infer<typeof RegionPopulationLoopTimer>;
 
-export const RegionSignInParameters = __t.object("RegionSignInParameters", {
+export const RegionSignInParameters = /*#__PURE__*/ __t.object("RegionSignInParameters", {
   regionId: __t.u8(),
   isSigningInBlocked: __t.bool(),
   maxSignedInPlayers: __t.u64(),
@@ -7343,7 +7343,7 @@ export const RegionSignInParameters = __t.object("RegionSignInParameters", {
 export type RegionSignInParameters = __Infer<typeof RegionSignInParameters>;
 
 // The tagged union or sum type for the algebraic type `RegionSignInParametersOp`.
-export const RegionSignInParametersOp = __t.enum("RegionSignInParametersOp", {
+export const RegionSignInParametersOp = /*#__PURE__*/ __t.enum("RegionSignInParametersOp", {
   get Insert() {
     return RegionSignInParameters;
   },
@@ -7353,60 +7353,60 @@ export const RegionSignInParametersOp = __t.enum("RegionSignInParametersOp", {
 });
 export type RegionSignInParametersOp = __Infer<typeof RegionSignInParametersOp>;
 
-export const RentAddListingRequest = __t.object("RentAddListingRequest", {
+export const RentAddListingRequest = /*#__PURE__*/ __t.object("RentAddListingRequest", {
   rentEntityId: __t.u64(),
 });
 export type RentAddListingRequest = __Infer<typeof RentAddListingRequest>;
 
-export const RentAddTenantRequest = __t.object("RentAddTenantRequest", {
+export const RentAddTenantRequest = /*#__PURE__*/ __t.object("RentAddTenantRequest", {
   rentEntityId: __t.u64(),
   tenantEntityId: __t.u64(),
 });
 export type RentAddTenantRequest = __Infer<typeof RentAddTenantRequest>;
 
-export const RentCollectorLoopTimer = __t.object("RentCollectorLoopTimer", {
+export const RentCollectorLoopTimer = /*#__PURE__*/ __t.object("RentCollectorLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   firstTick: __t.bool(),
 });
 export type RentCollectorLoopTimer = __Infer<typeof RentCollectorLoopTimer>;
 
-export const RentDepositCoinsRequest = __t.object("RentDepositCoinsRequest", {
+export const RentDepositCoinsRequest = /*#__PURE__*/ __t.object("RentDepositCoinsRequest", {
   rentEntityId: __t.u64(),
   amount: __t.u32(),
 });
 export type RentDepositCoinsRequest = __Infer<typeof RentDepositCoinsRequest>;
 
-export const RentEvictRequest = __t.object("RentEvictRequest", {
+export const RentEvictRequest = /*#__PURE__*/ __t.object("RentEvictRequest", {
   rentEntityId: __t.u64(),
 });
 export type RentEvictRequest = __Infer<typeof RentEvictRequest>;
 
-export const RentEvictTimer = __t.object("RentEvictTimer", {
+export const RentEvictTimer = /*#__PURE__*/ __t.object("RentEvictTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   rentEntityId: __t.u64(),
 });
 export type RentEvictTimer = __Infer<typeof RentEvictTimer>;
 
-export const RentPurchaseRequest = __t.object("RentPurchaseRequest", {
+export const RentPurchaseRequest = /*#__PURE__*/ __t.object("RentPurchaseRequest", {
   rentEntityId: __t.u64(),
 });
 export type RentPurchaseRequest = __Infer<typeof RentPurchaseRequest>;
 
-export const RentRemoveTenantRequest = __t.object("RentRemoveTenantRequest", {
+export const RentRemoveTenantRequest = /*#__PURE__*/ __t.object("RentRemoveTenantRequest", {
   rentEntityId: __t.u64(),
   tenantEntityId: __t.u64(),
 });
 export type RentRemoveTenantRequest = __Infer<typeof RentRemoveTenantRequest>;
 
-export const RentSetDailyRateRequest = __t.object("RentSetDailyRateRequest", {
+export const RentSetDailyRateRequest = /*#__PURE__*/ __t.object("RentSetDailyRateRequest", {
   rentEntityId: __t.u64(),
   dailyRate: __t.u32(),
 });
 export type RentSetDailyRateRequest = __Infer<typeof RentSetDailyRateRequest>;
 
-export const RentState = __t.object("RentState", {
+export const RentState = /*#__PURE__*/ __t.object("RentState", {
   entityId: __t.u64(),
   dimensionNetworkId: __t.u64(),
   claimEntityId: __t.u64(),
@@ -7419,56 +7419,56 @@ export const RentState = __t.object("RentState", {
 });
 export type RentState = __Infer<typeof RentState>;
 
-export const RentTerminateRequest = __t.object("RentTerminateRequest", {
+export const RentTerminateRequest = /*#__PURE__*/ __t.object("RentTerminateRequest", {
   rentEntityId: __t.u64(),
 });
 export type RentTerminateRequest = __Infer<typeof RentTerminateRequest>;
 
-export const RentUnlistRequest = __t.object("RentUnlistRequest", {
+export const RentUnlistRequest = /*#__PURE__*/ __t.object("RentUnlistRequest", {
   rentEntityId: __t.u64(),
 });
 export type RentUnlistRequest = __Infer<typeof RentUnlistRequest>;
 
-export const ReplaceIdentityMsg = __t.object("ReplaceIdentityMsg", {
+export const ReplaceIdentityMsg = /*#__PURE__*/ __t.object("ReplaceIdentityMsg", {
   oldIdentity: __t.identity(),
   newIdentity: __t.identity(),
 });
 export type ReplaceIdentityMsg = __Infer<typeof ReplaceIdentityMsg>;
 
-export const ReportEntityMessage = __t.object("ReportEntityMessage", {
+export const ReportEntityMessage = /*#__PURE__*/ __t.object("ReportEntityMessage", {
   entityId: __t.u64(),
   reportType: __t.string(),
   message: __t.string(),
 });
 export type ReportEntityMessage = __Infer<typeof ReportEntityMessage>;
 
-export const ReportPlayerChatMessage = __t.object("ReportPlayerChatMessage", {
+export const ReportPlayerChatMessage = /*#__PURE__*/ __t.object("ReportPlayerChatMessage", {
   chatMessageId: __t.u64(),
   reportType: __t.string(),
   message: __t.string(),
 });
 export type ReportPlayerChatMessage = __Infer<typeof ReportPlayerChatMessage>;
 
-export const ReportPlayerMessage = __t.object("ReportPlayerMessage", {
+export const ReportPlayerMessage = /*#__PURE__*/ __t.object("ReportPlayerMessage", {
   playerEntityId: __t.u64(),
   reportType: __t.string(),
   message: __t.string(),
 });
 export type ReportPlayerMessage = __Infer<typeof ReportPlayerMessage>;
 
-export const ReservedNameDesc = __t.object("ReservedNameDesc", {
+export const ReservedNameDesc = /*#__PURE__*/ __t.object("ReservedNameDesc", {
   name: __t.string(),
 });
 export type ReservedNameDesc = __Infer<typeof ReservedNameDesc>;
 
-export const ResetChunkIndexTimer = __t.object("ResetChunkIndexTimer", {
+export const ResetChunkIndexTimer = /*#__PURE__*/ __t.object("ResetChunkIndexTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   dimension: __t.u32(),
 });
 export type ResetChunkIndexTimer = __Infer<typeof ResetChunkIndexTimer>;
 
-export const ResetMobileEntityTimer = __t.object("ResetMobileEntityTimer", {
+export const ResetMobileEntityTimer = /*#__PURE__*/ __t.object("ResetMobileEntityTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   ownerEntityId: __t.u64(),
@@ -7481,7 +7481,7 @@ export const ResetMobileEntityTimer = __t.object("ResetMobileEntityTimer", {
 });
 export type ResetMobileEntityTimer = __Infer<typeof ResetMobileEntityTimer>;
 
-export const ResourceClumpDesc = __t.object("ResourceClumpDesc", {
+export const ResourceClumpDesc = /*#__PURE__*/ __t.object("ResourceClumpDesc", {
   id: __t.i32(),
   resourceId: __t.array(__t.i32()),
   x: __t.array(__t.i32()),
@@ -7490,7 +7490,7 @@ export const ResourceClumpDesc = __t.object("ResourceClumpDesc", {
 });
 export type ResourceClumpDesc = __Infer<typeof ResourceClumpDesc>;
 
-export const ResourceClumpInfo = __t.object("ResourceClumpInfo", {
+export const ResourceClumpInfo = /*#__PURE__*/ __t.object("ResourceClumpInfo", {
   clumpId: __t.i32(),
   get spawnInfo() {
     return __t.array(SpawnInfo);
@@ -7498,13 +7498,13 @@ export const ResourceClumpInfo = __t.object("ResourceClumpInfo", {
 });
 export type ResourceClumpInfo = __Infer<typeof ResourceClumpInfo>;
 
-export const ResourceCount = __t.object("ResourceCount", {
+export const ResourceCount = /*#__PURE__*/ __t.object("ResourceCount", {
   resourceId: __t.i32(),
   numInWorld: __t.i32(),
 });
 export type ResourceCount = __Infer<typeof ResourceCount>;
 
-export const ResourceDepletedEvent = __t.object("ResourceDepletedEvent", {
+export const ResourceDepletedEvent = /*#__PURE__*/ __t.object("ResourceDepletedEvent", {
   playerEntityId: __t.u64(),
   resourceEntityId: __t.u64(),
   get location() {
@@ -7514,7 +7514,7 @@ export const ResourceDepletedEvent = __t.object("ResourceDepletedEvent", {
 });
 export type ResourceDepletedEvent = __Infer<typeof ResourceDepletedEvent>;
 
-export const ResourceDesc = __t.object("ResourceDesc", {
+export const ResourceDesc = /*#__PURE__*/ __t.object("ResourceDesc", {
   id: __t.i32(),
   name: __t.string(),
   description: __t.string(),
@@ -7559,7 +7559,7 @@ export const ResourceDesc = __t.object("ResourceDesc", {
 });
 export type ResourceDesc = __Infer<typeof ResourceDesc>;
 
-export const ResourceDestroyBuildingOutcome = __t.object("ResourceDestroyBuildingOutcome", {
+export const ResourceDestroyBuildingOutcome = /*#__PURE__*/ __t.object("ResourceDestroyBuildingOutcome", {
   probability: __t.f32(),
   buildingId: __t.i32(),
   radiusMin: __t.i32(),
@@ -7567,7 +7567,7 @@ export const ResourceDestroyBuildingOutcome = __t.object("ResourceDestroyBuildin
 });
 export type ResourceDestroyBuildingOutcome = __Infer<typeof ResourceDestroyBuildingOutcome>;
 
-export const ResourceGrowthRecipeDesc = __t.object("ResourceGrowthRecipeDesc", {
+export const ResourceGrowthRecipeDesc = /*#__PURE__*/ __t.object("ResourceGrowthRecipeDesc", {
   id: __t.i32(),
   resourceId: __t.i32(),
   time: __t.array(__t.f32()),
@@ -7578,19 +7578,19 @@ export const ResourceGrowthRecipeDesc = __t.object("ResourceGrowthRecipeDesc", {
 });
 export type ResourceGrowthRecipeDesc = __Infer<typeof ResourceGrowthRecipeDesc>;
 
-export const ResourceHealthState = __t.object("ResourceHealthState", {
+export const ResourceHealthState = /*#__PURE__*/ __t.object("ResourceHealthState", {
   entityId: __t.u64(),
   health: __t.i32(),
 });
 export type ResourceHealthState = __Infer<typeof ResourceHealthState>;
 
-export const ResourceInfo = __t.object("ResourceInfo", {
+export const ResourceInfo = /*#__PURE__*/ __t.object("ResourceInfo", {
   resourceId: __t.i32(),
   worldTarget: __t.i32(),
 });
 export type ResourceInfo = __Infer<typeof ResourceInfo>;
 
-export const ResourcePlacement = __t.object("ResourcePlacement", {
+export const ResourcePlacement = /*#__PURE__*/ __t.object("ResourcePlacement", {
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -7598,7 +7598,7 @@ export const ResourcePlacement = __t.object("ResourcePlacement", {
 });
 export type ResourcePlacement = __Infer<typeof ResourcePlacement>;
 
-export const ResourcePlacementRecipeDesc = __t.object("ResourcePlacementRecipeDesc", {
+export const ResourcePlacementRecipeDesc = /*#__PURE__*/ __t.object("ResourcePlacementRecipeDesc", {
   id: __t.i32(),
   name: __t.string(),
   timeRequirement: __t.f32(),
@@ -7635,7 +7635,7 @@ export const ResourcePlacementRecipeDesc = __t.object("ResourcePlacementRecipeDe
 });
 export type ResourcePlacementRecipeDesc = __Infer<typeof ResourcePlacementRecipeDesc>;
 
-export const ResourceSpawnTimer = __t.object("ResourceSpawnTimer", {
+export const ResourceSpawnTimer = /*#__PURE__*/ __t.object("ResourceSpawnTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.option(__t.u64()),
@@ -7650,14 +7650,14 @@ export const ResourceSpawnTimer = __t.object("ResourceSpawnTimer", {
 });
 export type ResourceSpawnTimer = __Infer<typeof ResourceSpawnTimer>;
 
-export const ResourceState = __t.object("ResourceState", {
+export const ResourceState = /*#__PURE__*/ __t.object("ResourceState", {
   entityId: __t.u64(),
   resourceId: __t.i32(),
   directionIndex: __t.i32(),
 });
 export type ResourceState = __Infer<typeof ResourceState>;
 
-export const ResourcesLog = __t.object("ResourcesLog", {
+export const ResourcesLog = /*#__PURE__*/ __t.object("ResourcesLog", {
   version: __t.i32(),
   worldWidth: __t.u64(),
   worldHeight: __t.u64(),
@@ -7673,13 +7673,13 @@ export const ResourcesLog = __t.object("ResourcesLog", {
 });
 export type ResourcesLog = __Infer<typeof ResourcesLog>;
 
-export const ResourcesRegenLoopTimer = __t.object("ResourcesRegenLoopTimer", {
+export const ResourcesRegenLoopTimer = /*#__PURE__*/ __t.object("ResourcesRegenLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type ResourcesRegenLoopTimer = __Infer<typeof ResourcesRegenLoopTimer>;
 
-export const RespawnResourceInChunkTimer = __t.object("RespawnResourceInChunkTimer", {
+export const RespawnResourceInChunkTimer = /*#__PURE__*/ __t.object("RespawnResourceInChunkTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   chunkIndex: __t.u64(),
@@ -7690,7 +7690,7 @@ export const RespawnResourceInChunkTimer = __t.object("RespawnResourceInChunkTim
 });
 export type RespawnResourceInChunkTimer = __Infer<typeof RespawnResourceInChunkTimer>;
 
-export const RestoreSkillsMsg = __t.object("RestoreSkillsMsg", {
+export const RestoreSkillsMsg = /*#__PURE__*/ __t.object("RestoreSkillsMsg", {
   playerEntityId: __t.u64(),
   get experienceStacks() {
     return __t.array(ExperienceStack);
@@ -7698,13 +7698,13 @@ export const RestoreSkillsMsg = __t.object("RestoreSkillsMsg", {
 });
 export type RestoreSkillsMsg = __Infer<typeof RestoreSkillsMsg>;
 
-export const RezSickLongTermState = __t.object("RezSickLongTermState", {
+export const RezSickLongTermState = /*#__PURE__*/ __t.object("RezSickLongTermState", {
   entityId: __t.u64(),
 });
 export type RezSickLongTermState = __Infer<typeof RezSickLongTermState>;
 
 // The tagged union or sum type for the algebraic type `Role`.
-export const Role = __t.enum("Role", {
+export const Role = /*#__PURE__*/ __t.enum("Role", {
   Player: __t.unit(),
   Partner: __t.unit(),
   SkipQueue: __t.unit(),
@@ -7715,7 +7715,7 @@ export const Role = __t.enum("Role", {
 });
 export type Role = __Infer<typeof Role>;
 
-export const RuinsEntityValuePair = __t.object("RuinsEntityValuePair", {
+export const RuinsEntityValuePair = /*#__PURE__*/ __t.object("RuinsEntityValuePair", {
   entityId: __t.u64(),
   get coordinates() {
     return SmallHexTileMessage;
@@ -7723,25 +7723,25 @@ export const RuinsEntityValuePair = __t.object("RuinsEntityValuePair", {
 });
 export type RuinsEntityValuePair = __Infer<typeof RuinsEntityValuePair>;
 
-export const SatiationState = __t.object("SatiationState", {
+export const SatiationState = /*#__PURE__*/ __t.object("SatiationState", {
   entityId: __t.u64(),
   satiation: __t.f32(),
 });
 export type SatiationState = __Infer<typeof SatiationState>;
 
-export const SecondaryKnowledgeDesc = __t.object("SecondaryKnowledgeDesc", {
+export const SecondaryKnowledgeDesc = /*#__PURE__*/ __t.object("SecondaryKnowledgeDesc", {
   id: __t.i32(),
   name: __t.string(),
 });
 export type SecondaryKnowledgeDesc = __Infer<typeof SecondaryKnowledgeDesc>;
 
-export const ServerIdentity = __t.object("ServerIdentity", {
+export const ServerIdentity = /*#__PURE__*/ __t.object("ServerIdentity", {
   version: __t.u8(),
   identity: __t.identity(),
 });
 export type ServerIdentity = __Infer<typeof ServerIdentity>;
 
-export const ServerTeleportEvent = __t.object("ServerTeleportEvent", {
+export const ServerTeleportEvent = /*#__PURE__*/ __t.object("ServerTeleportEvent", {
   playerEntityId: __t.u64(),
   get reason() {
     return ServerTeleportReason;
@@ -7750,7 +7750,7 @@ export const ServerTeleportEvent = __t.object("ServerTeleportEvent", {
 export type ServerTeleportEvent = __Infer<typeof ServerTeleportEvent>;
 
 // The tagged union or sum type for the algebraic type `ServerTeleportReason`.
-export const ServerTeleportReason = __t.enum("ServerTeleportReason", {
+export const ServerTeleportReason = /*#__PURE__*/ __t.enum("ServerTeleportReason", {
   RuinCollapse: __t.unit(),
   InteriorDeconstructed: __t.unit(),
   PlayerDied: __t.unit(),
@@ -7761,7 +7761,7 @@ export const ServerTeleportReason = __t.enum("ServerTeleportReason", {
 });
 export type ServerTeleportReason = __Infer<typeof ServerTeleportReason>;
 
-export const SetHomeEvent = __t.object("SetHomeEvent", {
+export const SetHomeEvent = /*#__PURE__*/ __t.object("SetHomeEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerSetHomeRequest;
@@ -7769,17 +7769,17 @@ export const SetHomeEvent = __t.object("SetHomeEvent", {
 });
 export type SetHomeEvent = __Infer<typeof SetHomeEvent>;
 
-export const SignPlayerOutMsg = __t.object("SignPlayerOutMsg", {
+export const SignPlayerOutMsg = /*#__PURE__*/ __t.object("SignPlayerOutMsg", {
   playerIdentity: __t.identity(),
 });
 export type SignPlayerOutMsg = __Infer<typeof SignPlayerOutMsg>;
 
-export const SignedInPlayerState = __t.object("SignedInPlayerState", {
+export const SignedInPlayerState = /*#__PURE__*/ __t.object("SignedInPlayerState", {
   entityId: __t.u64(),
 });
 export type SignedInPlayerState = __Infer<typeof SignedInPlayerState>;
 
-export const SingleResourceClumpInfo = __t.object("SingleResourceClumpInfo", {
+export const SingleResourceClumpInfo = /*#__PURE__*/ __t.object("SingleResourceClumpInfo", {
   clumpId: __t.i32(),
   get resourceClumpInfo() {
     return ResourceClumpInfo;
@@ -7787,21 +7787,21 @@ export const SingleResourceClumpInfo = __t.object("SingleResourceClumpInfo", {
 });
 export type SingleResourceClumpInfo = __Infer<typeof SingleResourceClumpInfo>;
 
-export const SingleResourceToClumpDesc = __t.object("SingleResourceToClumpDesc", {
+export const SingleResourceToClumpDesc = /*#__PURE__*/ __t.object("SingleResourceToClumpDesc", {
   resourceId: __t.i32(),
   clumpId: __t.i32(),
 });
 export type SingleResourceToClumpDesc = __Infer<typeof SingleResourceToClumpDesc>;
 
 // The tagged union or sum type for the algebraic type `SkillCategory`.
-export const SkillCategory = __t.enum("SkillCategory", {
+export const SkillCategory = /*#__PURE__*/ __t.enum("SkillCategory", {
   None: __t.unit(),
   Profession: __t.unit(),
   Adventure: __t.unit(),
 });
 export type SkillCategory = __Infer<typeof SkillCategory>;
 
-export const SkillDesc = __t.object("SkillDesc", {
+export const SkillDesc = /*#__PURE__*/ __t.object("SkillDesc", {
   id: __t.i32(),
   skillType: __t.i32(),
   name: __t.string(),
@@ -7815,7 +7815,7 @@ export const SkillDesc = __t.object("SkillDesc", {
 });
 export type SkillDesc = __Infer<typeof SkillDesc>;
 
-export const SkillLevelKnowledgeDesc = __t.object("SkillLevelKnowledgeDesc", {
+export const SkillLevelKnowledgeDesc = /*#__PURE__*/ __t.object("SkillLevelKnowledgeDesc", {
   id: __t.i32(),
   skillId: __t.i32(),
   level: __t.i32(),
@@ -7824,7 +7824,7 @@ export const SkillLevelKnowledgeDesc = __t.object("SkillLevelKnowledgeDesc", {
 export type SkillLevelKnowledgeDesc = __Infer<typeof SkillLevelKnowledgeDesc>;
 
 // The tagged union or sum type for the algebraic type `SkillType`.
-export const SkillType = __t.enum("SkillType", {
+export const SkillType = /*#__PURE__*/ __t.enum("SkillType", {
   None: __t.unit(),
   Any: __t.unit(),
   Forestry: __t.unit(),
@@ -7851,7 +7851,7 @@ export const SkillType = __t.enum("SkillType", {
 });
 export type SkillType = __Infer<typeof SkillType>;
 
-export const SleepEvent = __t.object("SleepEvent", {
+export const SleepEvent = /*#__PURE__*/ __t.object("SleepEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerSleepRequest;
@@ -7859,14 +7859,14 @@ export const SleepEvent = __t.object("SleepEvent", {
 });
 export type SleepEvent = __Infer<typeof SleepEvent>;
 
-export const SmallHexTileMessage = __t.object("SmallHexTileMessage", {
+export const SmallHexTileMessage = /*#__PURE__*/ __t.object("SmallHexTileMessage", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
 });
 export type SmallHexTileMessage = __Infer<typeof SmallHexTileMessage>;
 
-export const SpawnInfo = __t.object("SpawnInfo", {
+export const SpawnInfo = /*#__PURE__*/ __t.object("SpawnInfo", {
   biomeIndex: __t.u64(),
   chance: __t.f32(),
   noiseOffsetX: __t.f32(),
@@ -7887,7 +7887,7 @@ export const SpawnInfo = __t.object("SpawnInfo", {
 });
 export type SpawnInfo = __Infer<typeof SpawnInfo>;
 
-export const StageRewardsDesc = __t.object("StageRewardsDesc", {
+export const StageRewardsDesc = /*#__PURE__*/ __t.object("StageRewardsDesc", {
   id: __t.i32(),
   chainDescId: __t.i32(),
   get rewards() {
@@ -7896,32 +7896,32 @@ export const StageRewardsDesc = __t.object("StageRewardsDesc", {
 });
 export type StageRewardsDesc = __Infer<typeof StageRewardsDesc>;
 
-export const StaminaState = __t.object("StaminaState", {
+export const StaminaState = /*#__PURE__*/ __t.object("StaminaState", {
   entityId: __t.u64(),
   lastStaminaDecreaseTimestamp: __t.timestamp(),
   stamina: __t.f32(),
 });
 export type StaminaState = __Infer<typeof StaminaState>;
 
-export const StarvingLoopTimer = __t.object("StarvingLoopTimer", {
+export const StarvingLoopTimer = /*#__PURE__*/ __t.object("StarvingLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type StarvingLoopTimer = __Infer<typeof StarvingLoopTimer>;
 
-export const StarvingPlayerState = __t.object("StarvingPlayerState", {
+export const StarvingPlayerState = /*#__PURE__*/ __t.object("StarvingPlayerState", {
   entityId: __t.u64(),
 });
 export type StarvingPlayerState = __Infer<typeof StarvingPlayerState>;
 
-export const StorageLogCleanupLoopTimer = __t.object("StorageLogCleanupLoopTimer", {
+export const StorageLogCleanupLoopTimer = /*#__PURE__*/ __t.object("StorageLogCleanupLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type StorageLogCleanupLoopTimer = __Infer<typeof StorageLogCleanupLoopTimer>;
 
 // The tagged union or sum type for the algebraic type `SurfaceType`.
-export const SurfaceType = __t.enum("SurfaceType", {
+export const SurfaceType = /*#__PURE__*/ __t.enum("SurfaceType", {
   Ground: __t.unit(),
   Lake: __t.unit(),
   River: __t.unit(),
@@ -7931,32 +7931,32 @@ export const SurfaceType = __t.enum("SurfaceType", {
 });
 export type SurfaceType = __Infer<typeof SurfaceType>;
 
-export const SystemChatBroadcastTimer = __t.object("SystemChatBroadcastTimer", {
+export const SystemChatBroadcastTimer = /*#__PURE__*/ __t.object("SystemChatBroadcastTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   message: __t.string(),
 });
 export type SystemChatBroadcastTimer = __Infer<typeof SystemChatBroadcastTimer>;
 
-export const TargetState = __t.object("TargetState", {
+export const TargetState = /*#__PURE__*/ __t.object("TargetState", {
   entityId: __t.u64(),
   targetEntityId: __t.u64(),
 });
 export type TargetState = __Infer<typeof TargetState>;
 
-export const TargetUpdateRequest = __t.object("TargetUpdateRequest", {
+export const TargetUpdateRequest = /*#__PURE__*/ __t.object("TargetUpdateRequest", {
   ownerEntityId: __t.u64(),
   targetEntityId: __t.u64(),
   generateAggro: __t.bool(),
 });
 export type TargetUpdateRequest = __Infer<typeof TargetUpdateRequest>;
 
-export const TargetableState = __t.object("TargetableState", {
+export const TargetableState = /*#__PURE__*/ __t.object("TargetableState", {
   entityId: __t.u64(),
 });
 export type TargetableState = __Infer<typeof TargetableState>;
 
-export const TargetingMatrixDesc = __t.object("TargetingMatrixDesc", {
+export const TargetingMatrixDesc = /*#__PURE__*/ __t.object("TargetingMatrixDesc", {
   id: __t.i32(),
   interact: __t.bool(),
   categoriesAttacked: __t.array(__t.i32()),
@@ -7964,14 +7964,14 @@ export const TargetingMatrixDesc = __t.object("TargetingMatrixDesc", {
 });
 export type TargetingMatrixDesc = __Infer<typeof TargetingMatrixDesc>;
 
-export const TeleportItemDesc = __t.object("TeleportItemDesc", {
+export const TeleportItemDesc = /*#__PURE__*/ __t.object("TeleportItemDesc", {
   id: __t.i32(),
   name: __t.string(),
   buffId: __t.i32(),
 });
 export type TeleportItemDesc = __Infer<typeof TeleportItemDesc>;
 
-export const TeleportLocation = __t.object("TeleportLocation", {
+export const TeleportLocation = /*#__PURE__*/ __t.object("TeleportLocation", {
   get location() {
     return OffsetCoordinatesSmallMessage;
   },
@@ -7982,7 +7982,7 @@ export const TeleportLocation = __t.object("TeleportLocation", {
 export type TeleportLocation = __Infer<typeof TeleportLocation>;
 
 // The tagged union or sum type for the algebraic type `TeleportLocationType`.
-export const TeleportLocationType = __t.enum("TeleportLocationType", {
+export const TeleportLocationType = /*#__PURE__*/ __t.enum("TeleportLocationType", {
   BirthLocation: __t.unit(),
   TradingPost: __t.unit(),
   HomeLocation: __t.unit(),
@@ -7991,7 +7991,7 @@ export const TeleportLocationType = __t.enum("TeleportLocationType", {
 });
 export type TeleportLocationType = __Infer<typeof TeleportLocationType>;
 
-export const TeleportPlayerTimer = __t.object("TeleportPlayerTimer", {
+export const TeleportPlayerTimer = /*#__PURE__*/ __t.object("TeleportPlayerTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   get location() {
@@ -8004,19 +8004,19 @@ export const TeleportPlayerTimer = __t.object("TeleportPlayerTimer", {
 });
 export type TeleportPlayerTimer = __Infer<typeof TeleportPlayerTimer>;
 
-export const TeleportationEnergyRegenLoopTimer = __t.object("TeleportationEnergyRegenLoopTimer", {
+export const TeleportationEnergyRegenLoopTimer = /*#__PURE__*/ __t.object("TeleportationEnergyRegenLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type TeleportationEnergyRegenLoopTimer = __Infer<typeof TeleportationEnergyRegenLoopTimer>;
 
-export const TeleportationEnergyState = __t.object("TeleportationEnergyState", {
+export const TeleportationEnergyState = /*#__PURE__*/ __t.object("TeleportationEnergyState", {
   entityId: __t.u64(),
   energy: __t.f32(),
 });
 export type TeleportationEnergyState = __Infer<typeof TeleportationEnergyState>;
 
-export const TerraformProgressState = __t.object("TerraformProgressState", {
+export const TerraformProgressState = /*#__PURE__*/ __t.object("TerraformProgressState", {
   entityId: __t.u64(),
   finalHeightTarget: __t.i16(),
   nextHeightTarget: __t.i16(),
@@ -8024,7 +8024,7 @@ export const TerraformProgressState = __t.object("TerraformProgressState", {
 });
 export type TerraformProgressState = __Infer<typeof TerraformProgressState>;
 
-export const TerraformRecipeDesc = __t.object("TerraformRecipeDesc", {
+export const TerraformRecipeDesc = /*#__PURE__*/ __t.object("TerraformRecipeDesc", {
   difference: __t.i16(),
   actionsCount: __t.i32(),
   get toolRequirement() {
@@ -8040,7 +8040,7 @@ export const TerraformRecipeDesc = __t.object("TerraformRecipeDesc", {
 });
 export type TerraformRecipeDesc = __Infer<typeof TerraformRecipeDesc>;
 
-export const TerraformStartEvent = __t.object("TerraformStartEvent", {
+export const TerraformStartEvent = /*#__PURE__*/ __t.object("TerraformStartEvent", {
   actorId: __t.u64(),
   get request() {
     return PlayerTerraformRequest;
@@ -8048,7 +8048,7 @@ export const TerraformStartEvent = __t.object("TerraformStartEvent", {
 });
 export type TerraformStartEvent = __Infer<typeof TerraformStartEvent>;
 
-export const TerrainCell = __t.object("TerrainCell", {
+export const TerrainCell = /*#__PURE__*/ __t.object("TerrainCell", {
   x: __t.i32(),
   z: __t.i32(),
   dimension: __t.u32(),
@@ -8062,7 +8062,7 @@ export const TerrainCell = __t.object("TerrainCell", {
 });
 export type TerrainCell = __Infer<typeof TerrainCell>;
 
-export const TerrainChunkState = __t.object("TerrainChunkState", {
+export const TerrainChunkState = /*#__PURE__*/ __t.object("TerrainChunkState", {
   chunkIndex: __t.u64(),
   chunkX: __t.i32(),
   chunkZ: __t.i32(),
@@ -8077,7 +8077,7 @@ export const TerrainChunkState = __t.object("TerrainChunkState", {
 });
 export type TerrainChunkState = __Infer<typeof TerrainChunkState>;
 
-export const TheGreatPlaceHolderTable = __t.object("TheGreatPlaceHolderTable", {
+export const TheGreatPlaceHolderTable = /*#__PURE__*/ __t.object("TheGreatPlaceHolderTable", {
   placeholderId: __t.u64(),
   get placeholderSkillType() {
     return SkillType;
@@ -8106,7 +8106,7 @@ export const TheGreatPlaceHolderTable = __t.object("TheGreatPlaceHolderTable", {
 });
 export type TheGreatPlaceHolderTable = __Infer<typeof TheGreatPlaceHolderTable>;
 
-export const ThreatState = __t.object("ThreatState", {
+export const ThreatState = /*#__PURE__*/ __t.object("ThreatState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   targetEntityId: __t.u64(),
@@ -8114,7 +8114,7 @@ export const ThreatState = __t.object("ThreatState", {
 });
 export type ThreatState = __Infer<typeof ThreatState>;
 
-export const ToolDesc = __t.object("ToolDesc", {
+export const ToolDesc = /*#__PURE__*/ __t.object("ToolDesc", {
   id: __t.i32(),
   itemId: __t.i32(),
   toolType: __t.i32(),
@@ -8123,21 +8123,21 @@ export const ToolDesc = __t.object("ToolDesc", {
 });
 export type ToolDesc = __Infer<typeof ToolDesc>;
 
-export const ToolRequirement = __t.object("ToolRequirement", {
+export const ToolRequirement = /*#__PURE__*/ __t.object("ToolRequirement", {
   toolType: __t.i32(),
   level: __t.i32(),
   power: __t.i32(),
 });
 export type ToolRequirement = __Infer<typeof ToolRequirement>;
 
-export const ToolTypeDesc = __t.object("ToolTypeDesc", {
+export const ToolTypeDesc = /*#__PURE__*/ __t.object("ToolTypeDesc", {
   id: __t.i32(),
   name: __t.string(),
   skillId: __t.i32(),
 });
 export type ToolTypeDesc = __Infer<typeof ToolTypeDesc>;
 
-export const ToolbarState = __t.object("ToolbarState", {
+export const ToolbarState = /*#__PURE__*/ __t.object("ToolbarState", {
   entityId: __t.u64(),
   ownerEntityId: __t.u64(),
   index: __t.u8(),
@@ -8145,7 +8145,7 @@ export const ToolbarState = __t.object("ToolbarState", {
 });
 export type ToolbarState = __Infer<typeof ToolbarState>;
 
-export const TradeOrderState = __t.object("TradeOrderState", {
+export const TradeOrderState = /*#__PURE__*/ __t.object("TradeOrderState", {
   entityId: __t.u64(),
   shopEntityId: __t.u64(),
   remainingStock: __t.i32(),
@@ -8161,7 +8161,7 @@ export const TradeOrderState = __t.object("TradeOrderState", {
 });
 export type TradeOrderState = __Infer<typeof TradeOrderState>;
 
-export const TradePocket = __t.object("TradePocket", {
+export const TradePocket = /*#__PURE__*/ __t.object("TradePocket", {
   inventoryPocketIndex: __t.i32(),
   inventoryIndex: __t.i32(),
   get contents() {
@@ -8170,13 +8170,13 @@ export const TradePocket = __t.object("TradePocket", {
 });
 export type TradePocket = __Infer<typeof TradePocket>;
 
-export const TradeSessionLoopTimer = __t.object("TradeSessionLoopTimer", {
+export const TradeSessionLoopTimer = /*#__PURE__*/ __t.object("TradeSessionLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type TradeSessionLoopTimer = __Infer<typeof TradeSessionLoopTimer>;
 
-export const TradeSessionState = __t.object("TradeSessionState", {
+export const TradeSessionState = /*#__PURE__*/ __t.object("TradeSessionState", {
   entityId: __t.u64(),
   get status() {
     return TradeSessionStatus;
@@ -8195,7 +8195,7 @@ export const TradeSessionState = __t.object("TradeSessionState", {
 export type TradeSessionState = __Infer<typeof TradeSessionState>;
 
 // The tagged union or sum type for the algebraic type `TradeSessionStatus`.
-export const TradeSessionStatus = __t.enum("TradeSessionStatus", {
+export const TradeSessionStatus = /*#__PURE__*/ __t.enum("TradeSessionStatus", {
   SessionOffered: __t.unit(),
   SessionAccepted: __t.unit(),
   InitiatorAccepted: __t.unit(),
@@ -8204,7 +8204,7 @@ export const TradeSessionStatus = __t.enum("TradeSessionStatus", {
 });
 export type TradeSessionStatus = __Infer<typeof TradeSessionStatus>;
 
-export const TransferPlayerHousingMsg = __t.object("TransferPlayerHousingMsg", {
+export const TransferPlayerHousingMsg = /*#__PURE__*/ __t.object("TransferPlayerHousingMsg", {
   playerEntityId: __t.u64(),
   networkEntityId: __t.u64(),
   interiorPortalEntityId: __t.u64(),
@@ -8212,7 +8212,7 @@ export const TransferPlayerHousingMsg = __t.object("TransferPlayerHousingMsg", {
 });
 export type TransferPlayerHousingMsg = __Infer<typeof TransferPlayerHousingMsg>;
 
-export const TransferPlayerMsg = __t.object("TransferPlayerMsg", {
+export const TransferPlayerMsg = /*#__PURE__*/ __t.object("TransferPlayerMsg", {
   get originalLocation() {
     return FloatHexTileMessage;
   },
@@ -8386,7 +8386,7 @@ export const TransferPlayerMsg = __t.object("TransferPlayerMsg", {
 });
 export type TransferPlayerMsg = __Infer<typeof TransferPlayerMsg>;
 
-export const TransferPlayerMsgV2 = __t.object("TransferPlayerMsgV2", {
+export const TransferPlayerMsgV2 = /*#__PURE__*/ __t.object("TransferPlayerMsgV2", {
   get originalLocation() {
     return FloatHexTileMessage;
   },
@@ -8560,7 +8560,7 @@ export const TransferPlayerMsgV2 = __t.object("TransferPlayerMsgV2", {
 });
 export type TransferPlayerMsgV2 = __Infer<typeof TransferPlayerMsgV2>;
 
-export const TransferPlayerMsgV3 = __t.object("TransferPlayerMsgV3", {
+export const TransferPlayerMsgV3 = /*#__PURE__*/ __t.object("TransferPlayerMsgV3", {
   get originalLocation() {
     return FloatHexTileMessage;
   },
@@ -8734,7 +8734,7 @@ export const TransferPlayerMsgV3 = __t.object("TransferPlayerMsgV3", {
 });
 export type TransferPlayerMsgV3 = __Infer<typeof TransferPlayerMsgV3>;
 
-export const TransferPlayerMsgV4 = __t.object("TransferPlayerMsgV4", {
+export const TransferPlayerMsgV4 = /*#__PURE__*/ __t.object("TransferPlayerMsgV4", {
   get originalLocation() {
     return FloatHexTileMessage;
   },
@@ -8908,7 +8908,7 @@ export const TransferPlayerMsgV4 = __t.object("TransferPlayerMsgV4", {
 });
 export type TransferPlayerMsgV4 = __Infer<typeof TransferPlayerMsgV4>;
 
-export const TransferPlayerMsgV5 = __t.object("TransferPlayerMsgV5", {
+export const TransferPlayerMsgV5 = /*#__PURE__*/ __t.object("TransferPlayerMsgV5", {
   get originalLocation() {
     return FloatHexTileMessage;
   },
@@ -9085,7 +9085,7 @@ export const TransferPlayerMsgV5 = __t.object("TransferPlayerMsgV5", {
 });
 export type TransferPlayerMsgV5 = __Infer<typeof TransferPlayerMsgV5>;
 
-export const TransferPlayerTimer = __t.object("TransferPlayerTimer", {
+export const TransferPlayerTimer = /*#__PURE__*/ __t.object("TransferPlayerTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
   entityId: __t.u64(),
@@ -9098,7 +9098,7 @@ export const TransferPlayerTimer = __t.object("TransferPlayerTimer", {
 });
 export type TransferPlayerTimer = __Infer<typeof TransferPlayerTimer>;
 
-export const TravelerTaskCreditState = __t.object("TravelerTaskCreditState", {
+export const TravelerTaskCreditState = /*#__PURE__*/ __t.object("TravelerTaskCreditState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   travelerId: __t.i32(),
@@ -9107,7 +9107,7 @@ export const TravelerTaskCreditState = __t.object("TravelerTaskCreditState", {
 });
 export type TravelerTaskCreditState = __Infer<typeof TravelerTaskCreditState>;
 
-export const TravelerTaskDesc = __t.object("TravelerTaskDesc", {
+export const TravelerTaskDesc = /*#__PURE__*/ __t.object("TravelerTaskDesc", {
   id: __t.i32(),
   get levelRequirement() {
     return CappedLevelRequirement;
@@ -9125,20 +9125,20 @@ export const TravelerTaskDesc = __t.object("TravelerTaskDesc", {
 });
 export type TravelerTaskDesc = __Infer<typeof TravelerTaskDesc>;
 
-export const TravelerTaskKnowledgeRequirementDesc = __t.object("TravelerTaskKnowledgeRequirementDesc", {
+export const TravelerTaskKnowledgeRequirementDesc = /*#__PURE__*/ __t.object("TravelerTaskKnowledgeRequirementDesc", {
   travelerTaskId: __t.i32(),
   requiredKnowledges: __t.array(__t.i32()),
   blockingKnowledges: __t.array(__t.i32()),
 });
 export type TravelerTaskKnowledgeRequirementDesc = __Infer<typeof TravelerTaskKnowledgeRequirementDesc>;
 
-export const TravelerTaskLoopTimer = __t.object("TravelerTaskLoopTimer", {
+export const TravelerTaskLoopTimer = /*#__PURE__*/ __t.object("TravelerTaskLoopTimer", {
   scheduledId: __t.u64(),
   scheduledAt: __t.scheduleAt(),
 });
 export type TravelerTaskLoopTimer = __Infer<typeof TravelerTaskLoopTimer>;
 
-export const TravelerTaskState = __t.object("TravelerTaskState", {
+export const TravelerTaskState = /*#__PURE__*/ __t.object("TravelerTaskState", {
   entityId: __t.u64(),
   playerEntityId: __t.u64(),
   travelerId: __t.i32(),
@@ -9147,7 +9147,7 @@ export const TravelerTaskState = __t.object("TravelerTaskState", {
 });
 export type TravelerTaskState = __Infer<typeof TravelerTaskState>;
 
-export const TravelerTradeOrderDesc = __t.object("TravelerTradeOrderDesc", {
+export const TravelerTradeOrderDesc = /*#__PURE__*/ __t.object("TravelerTradeOrderDesc", {
   id: __t.i32(),
   startingStock: __t.i32(),
   alwaysOffered: __t.bool(),
@@ -9174,7 +9174,7 @@ export const TravelerTradeOrderDesc = __t.object("TravelerTradeOrderDesc", {
 });
 export type TravelerTradeOrderDesc = __Infer<typeof TravelerTradeOrderDesc>;
 
-export const TravelerWeeklyTaskCredits = __t.object("TravelerWeeklyTaskCredits", {
+export const TravelerWeeklyTaskCredits = /*#__PURE__*/ __t.object("TravelerWeeklyTaskCredits", {
   get travelerType() {
     return NpcType;
   },
@@ -9183,7 +9183,7 @@ export const TravelerWeeklyTaskCredits = __t.object("TravelerWeeklyTaskCredits",
 export type TravelerWeeklyTaskCredits = __Infer<typeof TravelerWeeklyTaskCredits>;
 
 // The tagged union or sum type for the algebraic type `TraversalSettings`.
-export const TraversalSettings = __t.enum("TraversalSettings", {
+export const TraversalSettings = /*#__PURE__*/ __t.enum("TraversalSettings", {
   None: __t.unit(),
   FinishMove: __t.unit(),
   Walk: __t.unit(),
@@ -9196,26 +9196,26 @@ export const TraversalSettings = __t.enum("TraversalSettings", {
 });
 export type TraversalSettings = __Infer<typeof TraversalSettings>;
 
-export const UnclaimedCollectiblesState = __t.object("UnclaimedCollectiblesState", {
+export const UnclaimedCollectiblesState = /*#__PURE__*/ __t.object("UnclaimedCollectiblesState", {
   identity: __t.identity(),
   collectibles: __t.array(__t.i32()),
 });
 export type UnclaimedCollectiblesState = __Infer<typeof UnclaimedCollectiblesState>;
 
-export const UnclaimedShardsState = __t.object("UnclaimedShardsState", {
+export const UnclaimedShardsState = /*#__PURE__*/ __t.object("UnclaimedShardsState", {
   identity: __t.identity(),
   shards: __t.u32(),
 });
 export type UnclaimedShardsState = __Infer<typeof UnclaimedShardsState>;
 
-export const UserAuthenticationState = __t.object("UserAuthenticationState", {
+export const UserAuthenticationState = /*#__PURE__*/ __t.object("UserAuthenticationState", {
   identity: __t.identity(),
   timestamp: __t.timestamp(),
 });
 export type UserAuthenticationState = __Infer<typeof UserAuthenticationState>;
 
 // The tagged union or sum type for the algebraic type `UserAuthenticationStateOp`.
-export const UserAuthenticationStateOp = __t.enum("UserAuthenticationStateOp", {
+export const UserAuthenticationStateOp = /*#__PURE__*/ __t.enum("UserAuthenticationStateOp", {
   get Insert() {
     return UserAuthenticationState;
   },
@@ -9226,7 +9226,7 @@ export const UserAuthenticationStateOp = __t.enum("UserAuthenticationStateOp", {
 export type UserAuthenticationStateOp = __Infer<typeof UserAuthenticationStateOp>;
 
 // The tagged union or sum type for the algebraic type `UserModerationPolicy`.
-export const UserModerationPolicy = __t.enum("UserModerationPolicy", {
+export const UserModerationPolicy = /*#__PURE__*/ __t.enum("UserModerationPolicy", {
   PermanentBlockLogin: __t.unit(),
   TemporaryBlockLogin: __t.unit(),
   BlockChat: __t.unit(),
@@ -9235,7 +9235,7 @@ export const UserModerationPolicy = __t.enum("UserModerationPolicy", {
 });
 export type UserModerationPolicy = __Infer<typeof UserModerationPolicy>;
 
-export const UserModerationState = __t.object("UserModerationState", {
+export const UserModerationState = /*#__PURE__*/ __t.object("UserModerationState", {
   entityId: __t.u64(),
   targetIdentity: __t.identity(),
   createdByIdentity: __t.identity(),
@@ -9248,7 +9248,7 @@ export const UserModerationState = __t.object("UserModerationState", {
 export type UserModerationState = __Infer<typeof UserModerationState>;
 
 // The tagged union or sum type for the algebraic type `UserModerationStateOp`.
-export const UserModerationStateOp = __t.enum("UserModerationStateOp", {
+export const UserModerationStateOp = /*#__PURE__*/ __t.enum("UserModerationStateOp", {
   get Insert() {
     return UserModerationState;
   },
@@ -9258,7 +9258,7 @@ export const UserModerationStateOp = __t.enum("UserModerationStateOp", {
 });
 export type UserModerationStateOp = __Infer<typeof UserModerationStateOp>;
 
-export const UserPreviousRegionState = __t.object("UserPreviousRegionState", {
+export const UserPreviousRegionState = /*#__PURE__*/ __t.object("UserPreviousRegionState", {
   identity: __t.identity(),
   get previousRegionLocation() {
     return FloatHexTileMessage;
@@ -9269,7 +9269,7 @@ export const UserPreviousRegionState = __t.object("UserPreviousRegionState", {
 });
 export type UserPreviousRegionState = __Infer<typeof UserPreviousRegionState>;
 
-export const UserState = __t.object("UserState", {
+export const UserState = /*#__PURE__*/ __t.object("UserState", {
   identity: __t.identity(),
   entityId: __t.u64(),
   canSignIn: __t.bool(),
@@ -9277,7 +9277,7 @@ export const UserState = __t.object("UserState", {
 export type UserState = __Infer<typeof UserState>;
 
 // The tagged union or sum type for the algebraic type `UserStateOp`.
-export const UserStateOp = __t.enum("UserStateOp", {
+export const UserStateOp = /*#__PURE__*/ __t.enum("UserStateOp", {
   get Insert() {
     return UserState;
   },
@@ -9287,20 +9287,20 @@ export const UserStateOp = __t.enum("UserStateOp", {
 });
 export type UserStateOp = __Infer<typeof UserStateOp>;
 
-export const UserUpdateRegionMsg = __t.object("UserUpdateRegionMsg", {
+export const UserUpdateRegionMsg = /*#__PURE__*/ __t.object("UserUpdateRegionMsg", {
   identity: __t.identity(),
   regionId: __t.u8(),
 });
 export type UserUpdateRegionMsg = __Infer<typeof UserUpdateRegionMsg>;
 
-export const VaultCollectible = __t.object("VaultCollectible", {
+export const VaultCollectible = /*#__PURE__*/ __t.object("VaultCollectible", {
   id: __t.i32(),
   activated: __t.bool(),
   count: __t.i32(),
 });
 export type VaultCollectible = __Infer<typeof VaultCollectible>;
 
-export const VaultState = __t.object("VaultState", {
+export const VaultState = /*#__PURE__*/ __t.object("VaultState", {
   entityId: __t.u64(),
   get collectibles() {
     return __t.array(VaultCollectible);
@@ -9309,7 +9309,7 @@ export const VaultState = __t.object("VaultState", {
 export type VaultState = __Infer<typeof VaultState>;
 
 // The tagged union or sum type for the algebraic type `VfxAttachmentPoint`.
-export const VfxAttachmentPoint = __t.enum("VfxAttachmentPoint", {
+export const VfxAttachmentPoint = /*#__PURE__*/ __t.enum("VfxAttachmentPoint", {
   Origin: __t.unit(),
   Overhead: __t.unit(),
   Head: __t.unit(),
@@ -9321,7 +9321,7 @@ export const VfxAttachmentPoint = __t.enum("VfxAttachmentPoint", {
 });
 export type VfxAttachmentPoint = __Infer<typeof VfxAttachmentPoint>;
 
-export const WallDesc = __t.object("WallDesc", {
+export const WallDesc = /*#__PURE__*/ __t.object("WallDesc", {
   buildingId: __t.i32(),
   largePostAssetName: __t.string(),
   smallPostAssetName: __t.string(),
@@ -9329,7 +9329,7 @@ export const WallDesc = __t.object("WallDesc", {
 });
 export type WallDesc = __Infer<typeof WallDesc>;
 
-export const WaystoneState = __t.object("WaystoneState", {
+export const WaystoneState = /*#__PURE__*/ __t.object("WaystoneState", {
   buildingEntityId: __t.u64(),
   claimEntityId: __t.u64(),
   get coordinates() {
@@ -9338,7 +9338,7 @@ export const WaystoneState = __t.object("WaystoneState", {
 });
 export type WaystoneState = __Infer<typeof WaystoneState>;
 
-export const WeaponDesc = __t.object("WeaponDesc", {
+export const WeaponDesc = /*#__PURE__*/ __t.object("WeaponDesc", {
   itemId: __t.i32(),
   tier: __t.i32(),
   weaponType: __t.i32(),
@@ -9349,20 +9349,20 @@ export const WeaponDesc = __t.object("WeaponDesc", {
 });
 export type WeaponDesc = __Infer<typeof WeaponDesc>;
 
-export const WeaponTypeDesc = __t.object("WeaponTypeDesc", {
+export const WeaponTypeDesc = /*#__PURE__*/ __t.object("WeaponTypeDesc", {
   id: __t.i32(),
   name: __t.string(),
   hunting: __t.bool(),
 });
 export type WeaponTypeDesc = __Infer<typeof WeaponTypeDesc>;
 
-export const WindDbgDesc = __t.object("WindDbgDesc", {
+export const WindDbgDesc = /*#__PURE__*/ __t.object("WindDbgDesc", {
   id: __t.i32(),
   timeMultiplier: __t.f64(),
 });
 export type WindDbgDesc = __Infer<typeof WindDbgDesc>;
 
-export const WindParamsDesc = __t.object("WindParamsDesc", {
+export const WindParamsDesc = /*#__PURE__*/ __t.object("WindParamsDesc", {
   id: __t.i32(),
   scale: __t.f64(),
   weight: __t.f64(),
@@ -9370,7 +9370,7 @@ export const WindParamsDesc = __t.object("WindParamsDesc", {
 });
 export type WindParamsDesc = __Infer<typeof WindParamsDesc>;
 
-export const WorldEntityPlacement = __t.object("WorldEntityPlacement", {
+export const WorldEntityPlacement = /*#__PURE__*/ __t.object("WorldEntityPlacement", {
   entityId: __t.u64(),
   get coordinates() {
     return OffsetCoordinatesSmallMessage;
@@ -9382,7 +9382,7 @@ export const WorldEntityPlacement = __t.object("WorldEntityPlacement", {
 });
 export type WorldEntityPlacement = __Infer<typeof WorldEntityPlacement>;
 
-export const WorldEntityPlacementResults = __t.object("WorldEntityPlacementResults", {
+export const WorldEntityPlacementResults = /*#__PURE__*/ __t.object("WorldEntityPlacementResults", {
   entityId: __t.u64(),
   timestamp: __t.i32(),
   get placements() {
@@ -9393,14 +9393,14 @@ export const WorldEntityPlacementResults = __t.object("WorldEntityPlacementResul
 });
 export type WorldEntityPlacementResults = __Infer<typeof WorldEntityPlacementResults>;
 
-export const WorldGenAnimationCurve = __t.object("WorldGenAnimationCurve", {
+export const WorldGenAnimationCurve = /*#__PURE__*/ __t.object("WorldGenAnimationCurve", {
   get keyframes() {
     return __t.array(WorldGenAnimationCurveKeyframe);
   },
 });
 export type WorldGenAnimationCurve = __Infer<typeof WorldGenAnimationCurve>;
 
-export const WorldGenAnimationCurveKeyframe = __t.object("WorldGenAnimationCurveKeyframe", {
+export const WorldGenAnimationCurveKeyframe = /*#__PURE__*/ __t.object("WorldGenAnimationCurveKeyframe", {
   time: __t.f32(),
   value: __t.f32(),
   inTangent: __t.f32(),
@@ -9408,7 +9408,7 @@ export const WorldGenAnimationCurveKeyframe = __t.object("WorldGenAnimationCurve
 });
 export type WorldGenAnimationCurveKeyframe = __Infer<typeof WorldGenAnimationCurveKeyframe>;
 
-export const WorldGenBiomeDefinition = __t.object("WorldGenBiomeDefinition", {
+export const WorldGenBiomeDefinition = /*#__PURE__*/ __t.object("WorldGenBiomeDefinition", {
   get distanceToSeaCurve() {
     return WorldGenAnimationCurve;
   },
@@ -9438,7 +9438,7 @@ export const WorldGenBiomeDefinition = __t.object("WorldGenBiomeDefinition", {
 });
 export type WorldGenBiomeDefinition = __Infer<typeof WorldGenBiomeDefinition>;
 
-export const WorldGenBiomesMapDefinition = __t.object("WorldGenBiomesMapDefinition", {
+export const WorldGenBiomesMapDefinition = /*#__PURE__*/ __t.object("WorldGenBiomesMapDefinition", {
   get biomes() {
     return __t.array(WorldGenBiomeDefinition);
   },
@@ -9446,21 +9446,21 @@ export const WorldGenBiomesMapDefinition = __t.object("WorldGenBiomesMapDefiniti
 });
 export type WorldGenBiomesMapDefinition = __Infer<typeof WorldGenBiomesMapDefinition>;
 
-export const WorldGenBuildingDetails = __t.object("WorldGenBuildingDetails", {
+export const WorldGenBuildingDetails = /*#__PURE__*/ __t.object("WorldGenBuildingDetails", {
   index: __t.i32(),
   id: __t.i32(),
   direction: __t.i32(),
 });
 export type WorldGenBuildingDetails = __Infer<typeof WorldGenBuildingDetails>;
 
-export const WorldGenBuildingsMapDefinition = __t.object("WorldGenBuildingsMapDefinition", {
+export const WorldGenBuildingsMapDefinition = /*#__PURE__*/ __t.object("WorldGenBuildingsMapDefinition", {
   get buildings() {
     return __t.array(WorldGenBuildingDetails);
   },
 });
 export type WorldGenBuildingsMapDefinition = __Infer<typeof WorldGenBuildingsMapDefinition>;
 
-export const WorldGenGeneratedBuilding = __t.object("WorldGenGeneratedBuilding", {
+export const WorldGenGeneratedBuilding = /*#__PURE__*/ __t.object("WorldGenGeneratedBuilding", {
   x: __t.i32(),
   z: __t.i32(),
   get building() {
@@ -9470,7 +9470,7 @@ export const WorldGenGeneratedBuilding = __t.object("WorldGenGeneratedBuilding",
 });
 export type WorldGenGeneratedBuilding = __Infer<typeof WorldGenGeneratedBuilding>;
 
-export const WorldGenGeneratedResourceDeposit = __t.object("WorldGenGeneratedResourceDeposit", {
+export const WorldGenGeneratedResourceDeposit = /*#__PURE__*/ __t.object("WorldGenGeneratedResourceDeposit", {
   x: __t.i32(),
   z: __t.i32(),
   get deposit() {
@@ -9480,7 +9480,7 @@ export const WorldGenGeneratedResourceDeposit = __t.object("WorldGenGeneratedRes
 });
 export type WorldGenGeneratedResourceDeposit = __Infer<typeof WorldGenGeneratedResourceDeposit>;
 
-export const WorldGenLandShapeDefinition = __t.object("WorldGenLandShapeDefinition", {
+export const WorldGenLandShapeDefinition = /*#__PURE__*/ __t.object("WorldGenLandShapeDefinition", {
   get noiseSpecs() {
     return WorldGenNoiseSpecs;
   },
@@ -9491,7 +9491,7 @@ export const WorldGenLandShapeDefinition = __t.object("WorldGenLandShapeDefiniti
 });
 export type WorldGenLandShapeDefinition = __Infer<typeof WorldGenLandShapeDefinition>;
 
-export const WorldGenMountain = __t.object("WorldGenMountain", {
+export const WorldGenMountain = /*#__PURE__*/ __t.object("WorldGenMountain", {
   get center() {
     return WorldGenVector2;
   },
@@ -9506,14 +9506,14 @@ export const WorldGenMountain = __t.object("WorldGenMountain", {
 });
 export type WorldGenMountain = __Infer<typeof WorldGenMountain>;
 
-export const WorldGenMountainsMapDefinition = __t.object("WorldGenMountainsMapDefinition", {
+export const WorldGenMountainsMapDefinition = /*#__PURE__*/ __t.object("WorldGenMountainsMapDefinition", {
   get mountains() {
     return __t.array(WorldGenMountain);
   },
 });
 export type WorldGenMountainsMapDefinition = __Infer<typeof WorldGenMountainsMapDefinition>;
 
-export const WorldGenNoiseBasedElevationLayer = __t.object("WorldGenNoiseBasedElevationLayer", {
+export const WorldGenNoiseBasedElevationLayer = /*#__PURE__*/ __t.object("WorldGenNoiseBasedElevationLayer", {
   get blendingMode() {
     return WorldGenNoiseBasedElevationLayerBlendingMode;
   },
@@ -9528,13 +9528,13 @@ export const WorldGenNoiseBasedElevationLayer = __t.object("WorldGenNoiseBasedEl
 export type WorldGenNoiseBasedElevationLayer = __Infer<typeof WorldGenNoiseBasedElevationLayer>;
 
 // The tagged union or sum type for the algebraic type `WorldGenNoiseBasedElevationLayerBlendingMode`.
-export const WorldGenNoiseBasedElevationLayerBlendingMode = __t.enum("WorldGenNoiseBasedElevationLayerBlendingMode", {
+export const WorldGenNoiseBasedElevationLayerBlendingMode = /*#__PURE__*/ __t.enum("WorldGenNoiseBasedElevationLayerBlendingMode", {
   Add: __t.unit(),
   Override: __t.unit(),
 });
 export type WorldGenNoiseBasedElevationLayerBlendingMode = __Infer<typeof WorldGenNoiseBasedElevationLayerBlendingMode>;
 
-export const WorldGenNoiseSpecs = __t.object("WorldGenNoiseSpecs", {
+export const WorldGenNoiseSpecs = /*#__PURE__*/ __t.object("WorldGenNoiseSpecs", {
   seed: __t.i32(),
   scale: __t.f32(),
   octaves: __t.i32(),
@@ -9543,7 +9543,7 @@ export const WorldGenNoiseSpecs = __t.object("WorldGenNoiseSpecs", {
 });
 export type WorldGenNoiseSpecs = __Infer<typeof WorldGenNoiseSpecs>;
 
-export const WorldGenRectInt = __t.object("WorldGenRectInt", {
+export const WorldGenRectInt = /*#__PURE__*/ __t.object("WorldGenRectInt", {
   x: __t.i32(),
   y: __t.i32(),
   width: __t.i32(),
@@ -9551,7 +9551,7 @@ export const WorldGenRectInt = __t.object("WorldGenRectInt", {
 });
 export type WorldGenRectInt = __Infer<typeof WorldGenRectInt>;
 
-export const WorldGenResourceBiome = __t.object("WorldGenResourceBiome", {
+export const WorldGenResourceBiome = /*#__PURE__*/ __t.object("WorldGenResourceBiome", {
   biomeDefinitionIndex: __t.i32(),
   chance: __t.f32(),
   get noiseThreshold() {
@@ -9563,7 +9563,7 @@ export const WorldGenResourceBiome = __t.object("WorldGenResourceBiome", {
 });
 export type WorldGenResourceBiome = __Infer<typeof WorldGenResourceBiome>;
 
-export const WorldGenResourceDefinition = __t.object("WorldGenResourceDefinition", {
+export const WorldGenResourceDefinition = /*#__PURE__*/ __t.object("WorldGenResourceDefinition", {
   get resourceDetails() {
     return WorldGenResourceDetails;
   },
@@ -9573,7 +9573,7 @@ export const WorldGenResourceDefinition = __t.object("WorldGenResourceDefinition
 });
 export type WorldGenResourceDefinition = __Infer<typeof WorldGenResourceDefinition>;
 
-export const WorldGenResourceDetails = __t.object("WorldGenResourceDetails", {
+export const WorldGenResourceDetails = /*#__PURE__*/ __t.object("WorldGenResourceDetails", {
   clumpId: __t.i32(),
   spawnsOnLand: __t.bool(),
   get landElevationRange() {
@@ -9587,7 +9587,7 @@ export const WorldGenResourceDetails = __t.object("WorldGenResourceDetails", {
 });
 export type WorldGenResourceDetails = __Infer<typeof WorldGenResourceDetails>;
 
-export const WorldGenResourcesMapDefinition = __t.object("WorldGenResourcesMapDefinition", {
+export const WorldGenResourcesMapDefinition = /*#__PURE__*/ __t.object("WorldGenResourcesMapDefinition", {
   seed: __t.i32(),
   get resources() {
     return __t.array(WorldGenResourceDefinition);
@@ -9595,7 +9595,7 @@ export const WorldGenResourcesMapDefinition = __t.object("WorldGenResourcesMapDe
 });
 export type WorldGenResourcesMapDefinition = __Infer<typeof WorldGenResourcesMapDefinition>;
 
-export const WorldGenRiverGenerationSettings = __t.object("WorldGenRiverGenerationSettings", {
+export const WorldGenRiverGenerationSettings = /*#__PURE__*/ __t.object("WorldGenRiverGenerationSettings", {
   radius: __t.i32(),
   get depthCurve() {
     return WorldGenAnimationCurve;
@@ -9609,7 +9609,7 @@ export const WorldGenRiverGenerationSettings = __t.object("WorldGenRiverGenerati
 });
 export type WorldGenRiverGenerationSettings = __Infer<typeof WorldGenRiverGenerationSettings>;
 
-export const WorldGenRiverPathfindingCosts = __t.object("WorldGenRiverPathfindingCosts", {
+export const WorldGenRiverPathfindingCosts = /*#__PURE__*/ __t.object("WorldGenRiverPathfindingCosts", {
   get elevationDifferenceRange() {
     return WorldGenVector2Int;
   },
@@ -9617,19 +9617,19 @@ export const WorldGenRiverPathfindingCosts = __t.object("WorldGenRiverPathfindin
 });
 export type WorldGenRiverPathfindingCosts = __Infer<typeof WorldGenRiverPathfindingCosts>;
 
-export const WorldGenVector2 = __t.object("WorldGenVector2", {
+export const WorldGenVector2 = /*#__PURE__*/ __t.object("WorldGenVector2", {
   x: __t.f32(),
   y: __t.f32(),
 });
 export type WorldGenVector2 = __Infer<typeof WorldGenVector2>;
 
-export const WorldGenVector2Int = __t.object("WorldGenVector2Int", {
+export const WorldGenVector2Int = /*#__PURE__*/ __t.object("WorldGenVector2Int", {
   x: __t.i32(),
   y: __t.i32(),
 });
 export type WorldGenVector2Int = __Infer<typeof WorldGenVector2Int>;
 
-export const WorldGenWorldDefinition = __t.object("WorldGenWorldDefinition", {
+export const WorldGenWorldDefinition = /*#__PURE__*/ __t.object("WorldGenWorldDefinition", {
   get size() {
     return WorldGenVector2Int;
   },
@@ -9656,7 +9656,7 @@ export const WorldGenWorldDefinition = __t.object("WorldGenWorldDefinition", {
 });
 export type WorldGenWorldDefinition = __Infer<typeof WorldGenWorldDefinition>;
 
-export const WorldGenWorldMapDefinition = __t.object("WorldGenWorldMapDefinition", {
+export const WorldGenWorldMapDefinition = /*#__PURE__*/ __t.object("WorldGenWorldMapDefinition", {
   debugStep: __t.i32(),
   get shapes() {
     return __t.array(WorldGenLandShapeDefinition);
@@ -9664,7 +9664,7 @@ export const WorldGenWorldMapDefinition = __t.object("WorldGenWorldMapDefinition
 });
 export type WorldGenWorldMapDefinition = __Infer<typeof WorldGenWorldMapDefinition>;
 
-export const WorldPlaceBuildingRequest = __t.object("WorldPlaceBuildingRequest", {
+export const WorldPlaceBuildingRequest = /*#__PURE__*/ __t.object("WorldPlaceBuildingRequest", {
   get buildings() {
     return __t.array(BuildingPlacement);
   },
@@ -9681,7 +9681,7 @@ export const WorldPlaceBuildingRequest = __t.object("WorldPlaceBuildingRequest",
 });
 export type WorldPlaceBuildingRequest = __Infer<typeof WorldPlaceBuildingRequest>;
 
-export const WorldPlaceResourceRequest = __t.object("WorldPlaceResourceRequest", {
+export const WorldPlaceResourceRequest = /*#__PURE__*/ __t.object("WorldPlaceResourceRequest", {
   get resources() {
     return __t.array(ResourcePlacement);
   },
@@ -9696,20 +9696,20 @@ export const WorldPlaceResourceRequest = __t.object("WorldPlaceResourceRequest",
 export type WorldPlaceResourceRequest = __Infer<typeof WorldPlaceResourceRequest>;
 
 // The tagged union or sum type for the algebraic type `WorldPlacementType`.
-export const WorldPlacementType = __t.enum("WorldPlacementType", {
+export const WorldPlacementType = /*#__PURE__*/ __t.enum("WorldPlacementType", {
   Resource: __t.unit(),
   Building: __t.unit(),
 });
 export type WorldPlacementType = __Infer<typeof WorldPlacementType>;
 
-export const WorldRegionNameState = __t.object("WorldRegionNameState", {
+export const WorldRegionNameState = /*#__PURE__*/ __t.object("WorldRegionNameState", {
   id: __t.u16(),
   playerFacingName: __t.string(),
   moduleNamePrefix: __t.string(),
 });
 export type WorldRegionNameState = __Infer<typeof WorldRegionNameState>;
 
-export const WorldRegionState = __t.object("WorldRegionState", {
+export const WorldRegionState = /*#__PURE__*/ __t.object("WorldRegionState", {
   id: __t.u8(),
   regionMinChunkX: __t.u16(),
   regionMinChunkZ: __t.u16(),
